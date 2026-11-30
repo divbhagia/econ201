@@ -52,14 +52,14 @@ The marginal external cost is the gap between the two lines: $\text{MEC} = \text
 
 </details>
 
-**(d)** *Solution 4, compensation.* Instead, the city makes the airport pay the neighbors the MEC of every flight. How many flights does the airport run? On the graph, shade the total compensation it pays.
+**(d)** *Solution 4, compensation.* Instead, the city makes the airport pay the neighbors the MEC of every flight. How many flights does the airport run? On the graph, shade the total compensation it pays. How much does it pay each day?
 
 <details class="solution">
 <summary>Solution</summary>
 
 ![](../slides/img/airport-compensation.svg){width="600" fig-align="center" fig-alt="The airport graph with the MPC line, the MSC line, and the price line at 800 dollars, meeting the MSC line at B, 200 flights, with a dashed guide down to the horizontal axis. The triangle between the MPC line and the MSC line, from zero to 200 flights, where the lines are 200 dollars apart, is shaded green and labelled Total compensation."}
 
-The airport's cost of a flight becomes $\text{MPC} + \text{MEC} = \text{MSC}$, so it stops where $P = \text{MSC}$: **200 flights a day**. The total compensation is the MEC of every flight it still runs: the area between the MSC and MPC lines, out to 200 flights.
+The airport's cost of a flight becomes $\text{MPC} + \text{MEC} = \text{MSC}$, so it stops where $P = \text{MSC}$: **200 flights a day**. The total compensation is the MEC of every flight it still runs: the area between the MSC and MPC lines, out to 200 flights. Using the area of a triangle: $\tfrac{1}{2} \times 200 \times (800 - 600) = 20{,}000$. The airport pays the neighbors **\$20,000 a day**.
 
 </details>
 
@@ -72,7 +72,7 @@ The airport's cost of a flight becomes $\text{MPC} + \text{MEC} = \text{MSC}$, s
 - **\$200 tax:** the airport loses that profit and pays \$40,000. The neighbors' noise cost falls. The city gets \$40,000.
 - **Compensation:** the airport loses that profit and pays \$20,000. The neighbors are fully compensated. The city gets nothing.
 
-All three reach 200 flights, and in all three the polluter pays. The **airport is worst off with the tax**: it loses the same profit under each policy, and the tax takes the most on top. The compensation is the shaded triangle in part (d), $\tfrac{1}{2} \times 200 \times 200 = 20{,}000$. The **neighbors are best off with compensation**: the noise falls as much as under the other two, and they are also paid for the noise that remains. **None is a Pareto improvement**: the airport ends up worse off than at 400 flights under every one.
+All three reach 200 flights, and in all three the polluter pays. The **airport is worst off with the tax**: it loses the same profit under each policy, and the tax takes the most on top. The **neighbors are best off with compensation**: the noise falls as much as under the other two, and they are also paid for the noise that remains. **None is a Pareto improvement**: the airport ends up worse off than at 400 flights under every one.
 
 </details>
 
