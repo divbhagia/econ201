@@ -12,13 +12,13 @@ format: html
 .class-page h3 { font-size: 1.3rem; margin-top: 1.8rem; }
 .class-page figure.pie { margin: 0.4rem 0 1.6rem 0; max-width: 46em; }
 .class-page figure.pie svg.pie-wide { width: 100%; height: auto; display: block; }
-.class-page figure.pie svg.pie-narrow { display: none; width: 220px; max-width: 100%; height: auto; margin: 0 auto 0.6rem auto; }
-.class-page .pie-key { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; list-style: none; }
-.class-page .pie-key li { margin: 0.25rem 0; line-height: 1.3; }
+.class-page .pie-bars { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; list-style: none; }
+.class-page .pie-bars li { margin: 0 0 0.75rem 0; line-height: 1.3; }
+.class-page .pb-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; }
+.class-page .pb-bar { display: block; flex: 0 0 auto; height: 14px; border: 1px solid transparent; border-radius: 0 4px 4px 0; }
 @media (max-width: 575.98px) {
   .class-page figure.pie svg.pie-wide { display: none; }
-  .class-page figure.pie svg.pie-narrow { display: block; }
-  .class-page .pie-key { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
+  .class-page .pie-bars { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
 }
 .class-page .sw { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 2px; margin-right: 0.45em; }
 .class-page .pct { font-weight: 700; font-variant-numeric: tabular-nums; margin-left: 0.4em; }
@@ -73,25 +73,15 @@ For the writing assignment, each of you found something surprising in everyday l
 <polyline points="298.2,92.7 291.2,79.6 230.0,79.6" fill="none" stroke="#747576" stroke-width="1"/>
 <text text-anchor="end"><tspan x="225" y="84.6">Shopping and groceries <tspan font-weight="700">19%</tspan></tspan></text>
 </svg>
-<svg class="pie-narrow" viewBox="0 0 240 240" aria-hidden="true">
-<path d="M120,120 L120.0,8.0 A112,112 0 0 1 231.5,109.7 Z" fill="#6b2f00" stroke="#fff" stroke-width="2"></path>
-<path d="M120,120 L231.5,109.7 A112,112 0 0 1 217.0,176.0 Z" fill="#a24900" stroke="#fff" stroke-width="2"></path>
-<path d="M120,120 L217.0,176.0 A112,112 0 0 1 173.0,218.7 Z" fill="#ce7219" stroke="#fff" stroke-width="2"></path>
-<path d="M120,120 L173.0,218.7 A112,112 0 0 1 126.9,231.8 Z" fill="#e9a63c" stroke="#fff" stroke-width="2"></path>
-<path d="M120,120 L126.9,231.8 A112,112 0 0 1 30.6,187.5 Z" fill="#9b9c9d" stroke="#fff" stroke-width="2"></path>
-<path d="M120,120 L30.6,187.5 A112,112 0 0 1 10.6,144.0 Z" fill="#dc8c2c" stroke="#fff" stroke-width="2"></path>
-<path d="M120,120 L10.6,144.0 A112,112 0 0 1 14.4,82.8 Z" fill="#bf5700" stroke="#fff" stroke-width="2"></path>
-<path d="M120,120 L14.4,82.8 A112,112 0 0 1 120.0,8.0 Z" fill="#863c00" stroke="#fff" stroke-width="2"></path>
-</svg>
-<ul class="pie-key">
-<li><span class="sw" aria-hidden="true" style="background-color:#6b2f00"></span>Restaurants and coffee<span class="pct">23%</span></li>
-<li><span class="sw" aria-hidden="true" style="background-color:#863c00"></span>Shopping and groceries<span class="pct">19%</span></li>
-<li><span class="sw" aria-hidden="true" style="background-color:#a24900"></span>Campus parking<span class="pct">10%</span></li>
-<li><span class="sw" aria-hidden="true" style="background-color:#bf5700"></span>Gas stations<span class="pct">9%</span></li>
-<li><span class="sw" aria-hidden="true" style="background-color:#ce7219"></span>Games, collectibles and tech<span class="pct">9%</span></li>
-<li><span class="sw" aria-hidden="true" style="background-color:#dc8c2c"></span>Food delivery<span class="pct">7%</span></li>
-<li><span class="sw" aria-hidden="true" style="background-color:#e9a63c"></span>Concerts, movies and going out<span class="pct">7%</span></li>
-<li><span class="sw" aria-hidden="true" style="background-color:#9b9c9d"></span>Everything else<span class="pct">16%</span></li>
+<ul class="pie-bars">
+<li>Restaurants and coffee<span class="pb-row"><span class="pb-bar" aria-hidden="true" style="width: calc((100% - 3.2em) * 1.000); background-color: #BF5700"></span><span class="pct">23%</span></span></li>
+<li>Shopping and groceries<span class="pb-row"><span class="pb-bar" aria-hidden="true" style="width: calc((100% - 3.2em) * 0.826); background-color: #BF5700"></span><span class="pct">19%</span></span></li>
+<li>Campus parking<span class="pb-row"><span class="pb-bar" aria-hidden="true" style="width: calc((100% - 3.2em) * 0.435); background-color: #BF5700"></span><span class="pct">10%</span></span></li>
+<li>Gas stations<span class="pb-row"><span class="pb-bar" aria-hidden="true" style="width: calc((100% - 3.2em) * 0.391); background-color: #BF5700"></span><span class="pct">9%</span></span></li>
+<li>Games, collectibles and tech<span class="pb-row"><span class="pb-bar" aria-hidden="true" style="width: calc((100% - 3.2em) * 0.391); background-color: #BF5700"></span><span class="pct">9%</span></span></li>
+<li>Food delivery<span class="pb-row"><span class="pb-bar" aria-hidden="true" style="width: calc((100% - 3.2em) * 0.304); background-color: #BF5700"></span><span class="pct">7%</span></span></li>
+<li>Concerts, movies and going out<span class="pb-row"><span class="pb-bar" aria-hidden="true" style="width: calc((100% - 3.2em) * 0.304); background-color: #BF5700"></span><span class="pct">7%</span></span></li>
+<li>Everything else<span class="pb-row"><span class="pb-bar" aria-hidden="true" style="width: calc((100% - 3.2em) * 0.696); background-color: #9b9c9d"></span><span class="pct">16%</span></span></li>
 </ul>
 <figcaption id="topics-cap" class="visually-hidden">Share of questions on each topic</figcaption>
 </figure>
@@ -130,27 +120,16 @@ For the writing assignment, each of you found something surprising in everyday l
 <polyline points="312.3,84.2 307.0,69.9 230.0,69.9" fill="none" stroke="#747576" stroke-width="1"/>
 <text text-anchor="end"><tspan x="225" y="74.9">Price discrimination <tspan font-weight="700">14%</tspan></tspan></text>
 </svg>
-<svg class="pie-narrow" viewBox="0 0 240 240" aria-hidden="true">
-<path d="M120,120 L120.0,8.0 A112,112 0 0 1 231.5,109.7 Z" fill="#6b2f00" stroke="#fff" stroke-width="2"></path>
-<path d="M120,120 L231.5,109.7 A112,112 0 0 1 200.4,198.0 Z" fill="#9a4500" stroke="#fff" stroke-width="2"></path>
-<path d="M120,120 L200.4,198.0 A112,112 0 0 1 147.3,228.6 Z" fill="#c5630c" stroke="#fff" stroke-width="2"></path>
-<path d="M120,120 L147.3,228.6 A112,112 0 0 1 92.7,228.6 Z" fill="#de902e" stroke="#fff" stroke-width="2"></path>
-<path d="M120,120 L92.7,228.6 A112,112 0 0 1 55.3,211.4 Z" fill="#9b9c9d" stroke="#fff" stroke-width="2"></path>
-<path d="M120,120 L55.3,211.4 A112,112 0 0 1 34.9,192.9 Z" fill="#e9a63c" stroke="#fff" stroke-width="2"></path>
-<path d="M120,120 L34.9,192.9 A112,112 0 0 1 10.6,144.0 Z" fill="#d2791f" stroke="#fff" stroke-width="2"></path>
-<path d="M120,120 L10.6,144.0 A112,112 0 0 1 30.6,52.5 Z" fill="#b25100" stroke="#fff" stroke-width="2"></path>
-<path d="M120,120 L30.6,52.5 A112,112 0 0 1 120.0,8.0 Z" fill="#823a00" stroke="#fff" stroke-width="2"></path>
-</svg>
-<ul class="pie-key">
-<li><span class="sw" aria-hidden="true" style="background-color:#6b2f00"></span>Opportunity cost<span class="pct">23%</span></li>
-<li><span class="sw" aria-hidden="true" style="background-color:#823a00"></span>Price discrimination<span class="pct">14%</span></li>
-<li><span class="sw" aria-hidden="true" style="background-color:#9a4500"></span>Excess demand (shortages)<span class="pct">14%</span></li>
-<li><span class="sw" aria-hidden="true" style="background-color:#b25100"></span>Price setting and product differentiation<span class="pct">14%</span></li>
-<li><span class="sw" aria-hidden="true" style="background-color:#c5630c"></span>Law of demand and elasticity<span class="pct">9%</span></li>
-<li><span class="sw" aria-hidden="true" style="background-color:#d2791f"></span>Supply and demand<span class="pct">8%</span></li>
-<li><span class="sw" aria-hidden="true" style="background-color:#de902e"></span>Fixed costs and economies of scale<span class="pct">8%</span></li>
-<li><span class="sw" aria-hidden="true" style="background-color:#e9a63c"></span>Sunk cost<span class="pct">4%</span></li>
-<li><span class="sw" aria-hidden="true" style="background-color:#9b9c9d"></span>Other ideas<span class="pct">6%</span></li>
+<ul class="pie-bars">
+<li>Opportunity cost<span class="pb-row"><span class="pb-bar" aria-hidden="true" style="width: calc((100% - 3.2em) * 1.000); background-color: #BF5700"></span><span class="pct">23%</span></span></li>
+<li>Price discrimination<span class="pb-row"><span class="pb-bar" aria-hidden="true" style="width: calc((100% - 3.2em) * 0.609); background-color: #BF5700"></span><span class="pct">14%</span></span></li>
+<li>Excess demand (shortages)<span class="pb-row"><span class="pb-bar" aria-hidden="true" style="width: calc((100% - 3.2em) * 0.609); background-color: #BF5700"></span><span class="pct">14%</span></span></li>
+<li>Price setting and product differentiation<span class="pb-row"><span class="pb-bar" aria-hidden="true" style="width: calc((100% - 3.2em) * 0.609); background-color: #BF5700"></span><span class="pct">14%</span></span></li>
+<li>Law of demand and elasticity<span class="pb-row"><span class="pb-bar" aria-hidden="true" style="width: calc((100% - 3.2em) * 0.391); background-color: #BF5700"></span><span class="pct">9%</span></span></li>
+<li>Supply and demand<span class="pb-row"><span class="pb-bar" aria-hidden="true" style="width: calc((100% - 3.2em) * 0.348); background-color: #BF5700"></span><span class="pct">8%</span></span></li>
+<li>Fixed costs and economies of scale<span class="pb-row"><span class="pb-bar" aria-hidden="true" style="width: calc((100% - 3.2em) * 0.348); background-color: #BF5700"></span><span class="pct">8%</span></span></li>
+<li>Sunk cost<span class="pb-row"><span class="pb-bar" aria-hidden="true" style="width: calc((100% - 3.2em) * 0.174); background-color: #BF5700"></span><span class="pct">4%</span></span></li>
+<li>Other ideas<span class="pb-row"><span class="pb-bar" aria-hidden="true" style="width: calc((100% - 3.2em) * 0.261); background-color: #9b9c9d"></span><span class="pct">6%</span></span></li>
 </ul>
 <figcaption id="ideas-cap" class="visually-hidden">Share of questions explained mainly by each course concept</figcaption>
 </figure>
