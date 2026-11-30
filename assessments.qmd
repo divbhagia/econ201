@@ -14,6 +14,7 @@ A two-part economic naturalist assignment: find a pattern of events or behavior 
 
 -   [Part 1: Proposal (PDF)](writing/writing1.pdf): due Monday, November 16, worth 5% of your grade. One paragraph of no more than 150 words that describes what you observed, states your question, and gives your first guess at the answer. You will get feedback on it before Part 2.
 -   [Part 2: Essay (PDF)](writing/writing2.pdf): due Monday, December 7, worth 10%. An essay of no more than 400 words that answers your question, following that feedback.
+-   [What the class asked](class-questions.qmd): the topics you chose, the course concepts used most often, and five highlighted questions.
 
 ## Midterm 2
 

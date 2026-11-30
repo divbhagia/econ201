@@ -93,6 +93,10 @@ format:
     toc: true
     link-external-newwindow: true
     css: assets/styles.css
+    # A neutral theme-color so Safari and Android Chrome do not tint the
+    # browser's tab and address bars with the orange navbar.
+    include-in-header:
+      - text: '<meta name="theme-color" content="#ffffff">'
     # site-a11y makes equations that overflow a narrow viewport scrollable
     # and keyboard-reachable (WCAG 1.4.10, 2.1.1). Keep. practice-quiz turns
     # div.mcq blocks on practice pages into checkable questions.

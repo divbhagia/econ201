@@ -1,0 +1,237 @@
+---
+title: "What the Class Asked"
+subtitle: "Your questions from the writing assignment"
+toc: false
+sidebar: false
+body-classes: class-page
+format: html
+---
+
+```{=html}
+<style>
+.class-page h3 { font-size: 1.3rem; margin-top: 1.8rem; }
+.class-page figure.pie { margin: 0.4rem 0 1.6rem 0; max-width: 46em; }
+.class-page figure.pie svg.pie-wide { width: 100%; height: auto; display: block; }
+.class-page figure.pie svg.pie-narrow { display: none; width: 220px; max-width: 100%; height: auto; margin: 0 auto 0.6rem auto; }
+.class-page .pie-key { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; list-style: none; }
+.class-page .pie-key li { margin: 0.25rem 0; line-height: 1.3; }
+@media (max-width: 575.98px) {
+  .class-page figure.pie svg.pie-wide { display: none; }
+  .class-page figure.pie svg.pie-narrow { display: block; }
+  .class-page .pie-key { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
+}
+.class-page .sw { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 2px; margin-right: 0.45em; }
+.class-page .pct { font-weight: 700; font-variant-numeric: tabular-nums; margin-left: 0.4em; }
+.class-page .idea { color: #8f4100; font-weight: 700; }
+.class-page .idea-wrap { border: 1px solid #cfcfcf; border-radius: 8px; overflow: hidden; margin: 0.6rem 0 1.8rem 0; }
+.class-page table.idea-table { border: none; border-radius: 0; width: 100%; margin: 0; }
+.class-page .idea-table th, .class-page .idea-table td { text-align: left; vertical-align: top; border: none; border-radius: 0; border-bottom: 1px solid #dcdcdc; padding: 0.85rem 1.25rem 0.85rem 1rem; color: #393A3B; }
+.class-page .idea-table thead th { border-bottom: 1px solid #cfcfcf; font-size: 0.95rem; padding-top: 0.6rem; padding-bottom: 0.6rem; background-color: #FDF3EA !important; }
+.class-page .idea-table tbody th { width: 31%; font-weight: 700; border-left: 6px solid #BF5700; }
+.class-page .idea-table tbody tr:last-child th, .class-page .idea-table tbody tr:last-child td { border-bottom: none; }
+.class-page .idea-table ul { list-style: none; margin: 0; padding: 0; }
+.class-page .idea-table li { margin: 0 0 0.4rem 0; line-height: 1.35; }
+.class-page .idea-table li:last-child { margin-bottom: 0; }
+@media (max-width: 575.98px) {
+  .class-page .idea-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .class-page .idea-table tbody, .class-page .idea-table tr, .class-page .idea-table tbody th, .class-page .idea-table td { display: block; width: auto; }
+  .class-page .idea-table tbody th { border-bottom: none; padding-bottom: 0.2rem; }
+  .class-page .idea-table td { padding-top: 0.2rem; padding-left: calc(1rem + 6px); }
+}
+</style>
+```
+
+For the writing assignment, each of you found something surprising in everyday life and asked why it happens. Here is what you wrote about, the course ideas behind your questions, and five highlighted questions.
+
+## What you wrote about
+
+```{=html}
+<figure class="pie" role="group" aria-labelledby="topics-cap">
+<svg class="pie-wide" viewBox="0 0 720 360" role="img" aria-label="Pie chart. The largest slices are restaurants and coffee 23%, shopping and groceries 19%, campus parking 10%. Every slice and its share is listed after the chart." font-family="Lato, Helvetica, sans-serif" font-size="14" fill="#393A3B">
+<path d="M360,180 L360.0,75.0 A105,105 0 0 1 464.6,170.3 Z" fill="#6b2f00" stroke="#fff" stroke-width="2"><title>Restaurants and coffee: 23%</title></path>
+<path d="M360,180 L464.6,170.3 A105,105 0 0 1 450.9,232.5 Z" fill="#a24900" stroke="#fff" stroke-width="2"><title>Campus parking: 10%</title></path>
+<path d="M360,180 L450.9,232.5 A105,105 0 0 1 409.7,272.5 Z" fill="#ce7219" stroke="#fff" stroke-width="2"><title>Games, collectibles and tech: 9%</title></path>
+<path d="M360,180 L409.7,272.5 A105,105 0 0 1 366.5,284.8 Z" fill="#e9a63c" stroke="#fff" stroke-width="2"><title>Concerts, movies and going out: 7%</title></path>
+<path d="M360,180 L366.5,284.8 A105,105 0 0 1 276.2,243.3 Z" fill="#9b9c9d" stroke="#fff" stroke-width="2"><title>Everything else: 16%</title></path>
+<path d="M360,180 L276.2,243.3 A105,105 0 0 1 257.4,202.5 Z" fill="#dc8c2c" stroke="#fff" stroke-width="2"><title>Food delivery: 7%</title></path>
+<path d="M360,180 L257.4,202.5 A105,105 0 0 1 261.0,145.1 Z" fill="#bf5700" stroke="#fff" stroke-width="2"><title>Gas stations: 9%</title></path>
+<path d="M360,180 L261.0,145.1 A105,105 0 0 1 360.0,75.0 Z" fill="#863c00" stroke="#fff" stroke-width="2"><title>Shopping and groceries: 19%</title></path>
+<polyline points="432.1,100.9 440.2,89.1 490.0,89.1" fill="none" stroke="#747576" stroke-width="1"/>
+<text text-anchor="start"><tspan x="495" y="94.1">Restaurants and coffee <tspan font-weight="700">23%</tspan></tspan></text>
+<polyline points="464.5,202.9 476.2,206.3 490.0,206.3" fill="none" stroke="#747576" stroke-width="1"/>
+<text text-anchor="start"><tspan x="495" y="211.3">Campus parking <tspan font-weight="700">10%</tspan></tspan></text>
+<polyline points="434.5,256.8 442.8,268.3 490.0,268.3" fill="none" stroke="#747576" stroke-width="1"/>
+<text text-anchor="start"><tspan x="495" y="264.8">Games, collectibles and</tspan><tspan x="495" y="281.8">tech <tspan font-weight="700">9%</tspan></tspan></text>
+<polyline points="389.3,282.9 392.6,308.3 490.0,308.3" fill="none" stroke="#747576" stroke-width="1"/>
+<text text-anchor="start"><tspan x="495" y="304.8">Concerts, movies and</tspan><tspan x="495" y="321.8">going out <tspan font-weight="700">7%</tspan></tspan></text>
+<polyline points="315.3,277.2 310.3,291.7 230.0,291.7" fill="none" stroke="#747576" stroke-width="1"/>
+<text text-anchor="end"><tspan x="225" y="296.7">Everything else <tspan font-weight="700">16%</tspan></tspan></text>
+<polyline points="262.8,224.7 251.9,231.4 230.0,231.4" fill="none" stroke="#747576" stroke-width="1"/>
+<text text-anchor="end"><tspan x="225" y="236.4">Food delivery <tspan font-weight="700">7%</tspan></tspan></text>
+<polyline points="253.2,173.4 241.2,172.4 230.0,172.4" fill="none" stroke="#747576" stroke-width="1"/>
+<text text-anchor="end"><tspan x="225" y="177.4">Gas stations <tspan font-weight="700">9%</tspan></tspan></text>
+<polyline points="298.2,92.7 291.2,79.6 230.0,79.6" fill="none" stroke="#747576" stroke-width="1"/>
+<text text-anchor="end"><tspan x="225" y="84.6">Shopping and groceries <tspan font-weight="700">19%</tspan></tspan></text>
+</svg>
+<svg class="pie-narrow" viewBox="0 0 240 240" aria-hidden="true">
+<path d="M120,120 L120.0,8.0 A112,112 0 0 1 231.5,109.7 Z" fill="#6b2f00" stroke="#fff" stroke-width="2"></path>
+<path d="M120,120 L231.5,109.7 A112,112 0 0 1 217.0,176.0 Z" fill="#a24900" stroke="#fff" stroke-width="2"></path>
+<path d="M120,120 L217.0,176.0 A112,112 0 0 1 173.0,218.7 Z" fill="#ce7219" stroke="#fff" stroke-width="2"></path>
+<path d="M120,120 L173.0,218.7 A112,112 0 0 1 126.9,231.8 Z" fill="#e9a63c" stroke="#fff" stroke-width="2"></path>
+<path d="M120,120 L126.9,231.8 A112,112 0 0 1 30.6,187.5 Z" fill="#9b9c9d" stroke="#fff" stroke-width="2"></path>
+<path d="M120,120 L30.6,187.5 A112,112 0 0 1 10.6,144.0 Z" fill="#dc8c2c" stroke="#fff" stroke-width="2"></path>
+<path d="M120,120 L10.6,144.0 A112,112 0 0 1 14.4,82.8 Z" fill="#bf5700" stroke="#fff" stroke-width="2"></path>
+<path d="M120,120 L14.4,82.8 A112,112 0 0 1 120.0,8.0 Z" fill="#863c00" stroke="#fff" stroke-width="2"></path>
+</svg>
+<ul class="pie-key">
+<li><span class="sw" aria-hidden="true" style="background-color:#6b2f00"></span>Restaurants and coffee<span class="pct">23%</span></li>
+<li><span class="sw" aria-hidden="true" style="background-color:#863c00"></span>Shopping and groceries<span class="pct">19%</span></li>
+<li><span class="sw" aria-hidden="true" style="background-color:#a24900"></span>Campus parking<span class="pct">10%</span></li>
+<li><span class="sw" aria-hidden="true" style="background-color:#bf5700"></span>Gas stations<span class="pct">9%</span></li>
+<li><span class="sw" aria-hidden="true" style="background-color:#ce7219"></span>Games, collectibles and tech<span class="pct">9%</span></li>
+<li><span class="sw" aria-hidden="true" style="background-color:#dc8c2c"></span>Food delivery<span class="pct">7%</span></li>
+<li><span class="sw" aria-hidden="true" style="background-color:#e9a63c"></span>Concerts, movies and going out<span class="pct">7%</span></li>
+<li><span class="sw" aria-hidden="true" style="background-color:#9b9c9d"></span>Everything else<span class="pct">16%</span></li>
+</ul>
+<figcaption id="topics-cap" class="visually-hidden">Share of questions on each topic</figcaption>
+</figure>
+```
+
+## The course concepts used most often
+
+```{=html}
+<figure class="pie" role="group" aria-labelledby="ideas-cap">
+<svg class="pie-wide" viewBox="0 0 720 360" role="img" aria-label="Pie chart. The largest slices are opportunity cost 23%, price discrimination 14%, excess demand (shortages) 14%. Every slice and its share is listed after the chart." font-family="Lato, Helvetica, sans-serif" font-size="14" fill="#393A3B">
+<path d="M360,180 L360.0,75.0 A105,105 0 0 1 464.6,170.3 Z" fill="#6b2f00" stroke="#fff" stroke-width="2"><title>Opportunity cost: 23%</title></path>
+<path d="M360,180 L464.6,170.3 A105,105 0 0 1 435.4,253.1 Z" fill="#9a4500" stroke="#fff" stroke-width="2"><title>Excess demand (shortages): 14%</title></path>
+<path d="M360,180 L435.4,253.1 A105,105 0 0 1 385.6,281.8 Z" fill="#c5630c" stroke="#fff" stroke-width="2"><title>Law of demand and elasticity: 9%</title></path>
+<path d="M360,180 L385.6,281.8 A105,105 0 0 1 334.4,281.8 Z" fill="#de902e" stroke="#fff" stroke-width="2"><title>Fixed costs and economies of scale: 8%</title></path>
+<path d="M360,180 L334.4,281.8 A105,105 0 0 1 299.3,265.7 Z" fill="#9b9c9d" stroke="#fff" stroke-width="2"><title>Other ideas: 6%</title></path>
+<path d="M360,180 L299.3,265.7 A105,105 0 0 1 280.3,248.3 Z" fill="#e9a63c" stroke="#fff" stroke-width="2"><title>Sunk cost: 4%</title></path>
+<path d="M360,180 L280.3,248.3 A105,105 0 0 1 257.4,202.5 Z" fill="#d2791f" stroke="#fff" stroke-width="2"><title>Supply and demand: 8%</title></path>
+<path d="M360,180 L257.4,202.5 A105,105 0 0 1 276.2,116.7 Z" fill="#b25100" stroke="#fff" stroke-width="2"><title>Price setting and product differentiation: 14%</title></path>
+<path d="M360,180 L276.2,116.7 A105,105 0 0 1 360.0,75.0 Z" fill="#823a00" stroke="#fff" stroke-width="2"><title>Price discrimination: 14%</title></path>
+<polyline points="432.1,100.9 440.2,89.1 490.0,89.1" fill="none" stroke="#747576" stroke-width="1"/>
+<text text-anchor="start"><tspan x="495" y="94.1">Opportunity cost <tspan font-weight="700">23%</tspan></tspan></text>
+<polyline points="460.9,215.6 472.2,220.9 490.0,220.9" fill="none" stroke="#747576" stroke-width="1"/>
+<text text-anchor="start"><tspan x="495" y="217.4">Excess demand</tspan><tspan x="495" y="234.4">(shortages) <tspan font-weight="700">14%</tspan></tspan></text>
+<polyline points="413.5,272.7 419.5,286.5 490.0,286.5" fill="none" stroke="#747576" stroke-width="1"/>
+<text text-anchor="start"><tspan x="495" y="283.0">Law of demand and</tspan><tspan x="495" y="300.0">elasticity <tspan font-weight="700">9%</tspan></tspan></text>
+<polyline points="360.0,287.0 360.0,326.5 490.0,326.5" fill="none" stroke="#747576" stroke-width="1"/>
+<text text-anchor="start"><tspan x="495" y="323.0">Fixed costs and</tspan><tspan x="495" y="340.0">economies of scale <tspan font-weight="700">8%</tspan></tspan></text>
+<polyline points="315.3,277.2 310.3,293.9 230.0,293.9" fill="none" stroke="#747576" stroke-width="1"/>
+<text text-anchor="end"><tspan x="225" y="298.9">Other ideas <tspan font-weight="700">6%</tspan></tspan></text>
+<polyline points="287.9,259.1 279.8,270.9 230.0,270.9" fill="none" stroke="#747576" stroke-width="1"/>
+<text text-anchor="end"><tspan x="225" y="275.9">Sunk cost <tspan font-weight="700">4%</tspan></tspan></text>
+<polyline points="264.2,227.7 253.5,234.8 230.0,234.8" fill="none" stroke="#747576" stroke-width="1"/>
+<text text-anchor="end"><tspan x="225" y="239.8">Supply and demand <tspan font-weight="700">8%</tspan></tspan></text>
+<polyline points="255.5,157.1 243.8,153.7 230.0,153.7" fill="none" stroke="#747576" stroke-width="1"/>
+<text text-anchor="end"><tspan x="225" y="150.2">Price setting and</tspan><tspan x="225" y="167.2">product differentiation <tspan font-weight="700">14%</tspan></tspan></text>
+<polyline points="312.3,84.2 307.0,69.9 230.0,69.9" fill="none" stroke="#747576" stroke-width="1"/>
+<text text-anchor="end"><tspan x="225" y="74.9">Price discrimination <tspan font-weight="700">14%</tspan></tspan></text>
+</svg>
+<svg class="pie-narrow" viewBox="0 0 240 240" aria-hidden="true">
+<path d="M120,120 L120.0,8.0 A112,112 0 0 1 231.5,109.7 Z" fill="#6b2f00" stroke="#fff" stroke-width="2"></path>
+<path d="M120,120 L231.5,109.7 A112,112 0 0 1 200.4,198.0 Z" fill="#9a4500" stroke="#fff" stroke-width="2"></path>
+<path d="M120,120 L200.4,198.0 A112,112 0 0 1 147.3,228.6 Z" fill="#c5630c" stroke="#fff" stroke-width="2"></path>
+<path d="M120,120 L147.3,228.6 A112,112 0 0 1 92.7,228.6 Z" fill="#de902e" stroke="#fff" stroke-width="2"></path>
+<path d="M120,120 L92.7,228.6 A112,112 0 0 1 55.3,211.4 Z" fill="#9b9c9d" stroke="#fff" stroke-width="2"></path>
+<path d="M120,120 L55.3,211.4 A112,112 0 0 1 34.9,192.9 Z" fill="#e9a63c" stroke="#fff" stroke-width="2"></path>
+<path d="M120,120 L34.9,192.9 A112,112 0 0 1 10.6,144.0 Z" fill="#d2791f" stroke="#fff" stroke-width="2"></path>
+<path d="M120,120 L10.6,144.0 A112,112 0 0 1 30.6,52.5 Z" fill="#b25100" stroke="#fff" stroke-width="2"></path>
+<path d="M120,120 L30.6,52.5 A112,112 0 0 1 120.0,8.0 Z" fill="#823a00" stroke="#fff" stroke-width="2"></path>
+</svg>
+<ul class="pie-key">
+<li><span class="sw" aria-hidden="true" style="background-color:#6b2f00"></span>Opportunity cost<span class="pct">23%</span></li>
+<li><span class="sw" aria-hidden="true" style="background-color:#823a00"></span>Price discrimination<span class="pct">14%</span></li>
+<li><span class="sw" aria-hidden="true" style="background-color:#9a4500"></span>Excess demand (shortages)<span class="pct">14%</span></li>
+<li><span class="sw" aria-hidden="true" style="background-color:#b25100"></span>Price setting and product differentiation<span class="pct">14%</span></li>
+<li><span class="sw" aria-hidden="true" style="background-color:#c5630c"></span>Law of demand and elasticity<span class="pct">9%</span></li>
+<li><span class="sw" aria-hidden="true" style="background-color:#d2791f"></span>Supply and demand<span class="pct">8%</span></li>
+<li><span class="sw" aria-hidden="true" style="background-color:#de902e"></span>Fixed costs and economies of scale<span class="pct">8%</span></li>
+<li><span class="sw" aria-hidden="true" style="background-color:#e9a63c"></span>Sunk cost<span class="pct">4%</span></li>
+<li><span class="sw" aria-hidden="true" style="background-color:#9b9c9d"></span>Other ideas<span class="pct">6%</span></li>
+</ul>
+<figcaption id="ideas-cap" class="visually-hidden">Share of questions explained mainly by each course concept</figcaption>
+</figure>
+```
+
+## Course ideas and the questions they explain
+
+```{=html}
+<div class="idea-wrap">
+<table class="idea-table" data-quarto-disable-processing="true">
+<caption class="visually-hidden">Course ideas, each with questions from the class that it explains</caption>
+<thead><tr><th scope="col">Course idea</th><th scope="col">Questions it explains</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="border-left-color: #6b2f00">Opportunity cost</th><td><ul><li>Why do people pay double for delivery from a restaurant ten minutes away?</li><li>Why do students with no time to spare wait 25 minutes for a free coffee?</li><li>Why do drivers wait in a long line at the cheaper gas station?</li></ul></td></tr>
+<tr><th scope="row" style="border-left-color: #823a00">Price discrimination</th><td><ul><li>Why is a movie ticket cheaper on Tuesdays?</li><li>Why is the same meal cheaper when you order through the app?</li><li>Why does a hardcover cost so much more than the paperback of the same book?</li></ul></td></tr>
+<tr><th scope="row" style="border-left-color: #9a4500">Excess demand (shortages)</th><td><ul><li>Why is parking so hard to find when everyone has paid for a permit?</li><li>Why do concert tickets resell for far more than their original price?</li><li>Why do packs of trading cards sell out the day they arrive?</li></ul></td></tr>
+<tr><th scope="row" style="border-left-color: #b25100">Price setting and product differentiation</th><td><ul><li>Why does food cost so much more inside a theme park?</li><li>Why does the same burrito bowl cost more at the mall?</li><li>Why do people pay more for a name brand when a similar product costs less?</li></ul></td></tr>
+<tr><th scope="row" style="border-left-color: #c5630c">Law of demand and elasticity</th><td><ul><li>Why do people keep buying gas when the price goes up?</li><li>Why did a shop&#x27;s revenue fall after it raised its prices?</li><li>Why do people buy more than they planned when there is a sale?</li></ul></td></tr>
+<tr><th scope="row" style="border-left-color: #d2791f">Supply and demand</th><td><ul><li>Why does a discontinued game console cost more now than when it was new?</li><li>Why does a delivery app charge higher fees at dinner time?</li><li>Why does a luxury car lose so much of its value in three years?</li></ul></td></tr>
+<tr><th scope="row" style="border-left-color: #de902e">Fixed costs and economies of scale</th><td><ul><li>Why do cafes let students stay for hours on one drink?</li><li>Why does a burger chain with a line around the lot keep such a small menu?</li><li>Why does a sandwich with twice the food cost less than twice as much?</li></ul></td></tr>
+<tr><th scope="row" style="border-left-color: #e9a63c">Sunk cost</th><td><ul><li>Why do students with a prepaid meal plan still pay for delivery?</li><li>Why do people keep paying to repair an old car?</li></ul></td></tr>
+</tbody>
+</table>
+</div>
+```
+
+## Five highlighted questions
+
+Think about each one before you open the explanation.
+
+### 1. Why do stores cut prices when the most people are shopping?
+
+Shoes and backpacks sell at full price in July and go on sale in August, right when back-to-school shopping peaks. Black Friday works the same way.
+
+<details class="solution">
+<summary>What explains the puzzle?</summary>
+
+You might expect high demand to push prices up. But in the busy season shoppers compare prices across many stores, which raises the [price elasticity of demand]{.idea} at each store: a store that keeps its price high loses customers to the one next door. A store's markup depends on how sensitive its customers are to price, so markups fall just when the crowds arrive.
+
+</details>
+
+### 2. Why does a free giveaway resell for $80?
+
+At one baseball game, the first fans through the gates got a free keychain with their ticket. The same keychain later resold online for $80 to $200.
+
+<details class="solution">
+<summary>What explains the puzzle?</summary>
+
+The team handed out a fixed number of keychains at a price of zero. At that price, more fans wanted one than there were keychains. That is [excess demand]{.idea}, also called a shortage. Since the price did not decide who got one, something else did: whoever showed up first. The fans who missed out were still willing to pay, and the resale price shows how much.
+
+</details>
+
+### 3. Why does adding a pizza topping cost extra, when removing one saves you nothing?
+
+At a pizza restaurant, an extra topping adds $1.50 to the bill. Taking a topping off does not lower it.
+
+<details class="solution">
+<summary>What explains the puzzle?</summary>
+
+If prices only followed costs, a pizza with fewer toppings would be cheaper. But a price also reflects what customers are willing to pay. A customer who asks for an extra topping shows that the pizza is worth more to them, and the restaurant charges them more. Charging customers different prices based on what they are willing to pay is [price discrimination]{.idea}.
+
+</details>
+
+### 4. Why can different places charge different prices for the same product?
+
+Gas costs about 40 cents more a gallon at a station right off the freeway than at one a mile away. The same snack costs more at a convenience store than at a big grocery store.
+
+<details class="solution">
+<summary>What explains the puzzle?</summary>
+
+If the product were all that mattered, the cheaper seller would get every customer. But the sellers differ by location and convenience, so buyers do not treat them as the same. This is [product differentiation]{.idea}. Each seller can charge a markup over its cost, and the size of the markup depends on how sensitive its customers are to price.
+
+</details>
+
+### 5. Why does everyone rush to the parking lot, only to sit in a traffic jam?
+
+At 3 p.m. students hurry to their cars and sit in a 15-minute jam on the way out. Someone who waited ten minutes inside would get home at about the same time.
+
+<details class="solution">
+<summary>What explains the puzzle?</summary>
+
+Each driver weighs only their own benefit and cost of leaving right away. Nobody counts the delay they add for everyone behind them. A cost that falls on other people is a [negative externality]{.idea}, and because no one takes it into account, too many cars leave at once.
+
+</details>
