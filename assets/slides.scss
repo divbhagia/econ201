@@ -275,6 +275,8 @@ $presentation-font-size-root: 37px;
 }
 // Header row bold (the default), first column bold in the accent (Div's call).
 .reveal .gridtable table td:first-child { color: #BF5700; font-weight: 700; }
+// ::: {.gridtable .inkhead}: first column bold in ink, matching the header row.
+.reveal .gridtable.inkhead table td:first-child { color: inherit; }
 // A table in groups: ::: {.fixedtable .wide .grouptable}. A row whose only
 // filled cell is the first is a heading for the rows under it; it loses its
 // rule and gains air above. Keep in step with grouptable in beamer-deck.lua.

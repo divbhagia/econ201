@@ -1,0 +1,140 @@
+---
+title: "Free Riders and Empty Oceans:<br>Public Goods and Common Resources"
+subtitle: "ECON 201: Principles of Microeconomics<br>Lecture 23"
+author: "Div Bhagia"
+format:
+  revealjs:
+    theme: [default, ../assets/slides.scss]
+    slide-number: true
+    footer: "ECON 201 · Lecture 23"
+    filters:
+      - ../assets/strip-notes.lua
+# CORE 10.6 and 10.7, a quiz day (Quiz 8), so a short deck: public goods and
+# non-rivalry, excludability and CORE's classification (Figure 10.9, cut to
+# two by two), free-riding between two roommates, then CORE's radio model
+# (Figures 10.7 and 10.8) retold for a public park with CORE's numbers, drawn
+# in slides/figures/make_lecture23.py (the park's cost of 36,000 is ours), a
+# summary of CORE's three closing points, and open access in one slide. Div
+# cut public bads, common land, and congestion.
+---
+
+## A Role for Government
+
+::: plain
+So far: private and social costs or benefits can differ.
+:::
+
+-   *Negative externality*: an external cost imposed on others.
+    -   Private cost is below social cost, so too much is produced.
+    -   *Examples*: carbon emissions, traffic congestion, smoking.
+    -   *Solutions*: bargaining, regulation, or a tax.
+-   *Positive externality*: an external benefit conferred on others.
+    -   Private benefit is below social benefit, so too little is done.
+    -   *Examples*: vaccinations, a firm's R&D, worker training.
+    -   *Solutions*: a requirement or a subsidy.
+
+::: plain
+*Today*: *public goods*, which private markets may fail to provide.
+:::
+
+## Public Goods
+
+-   So far we have considered only *private goods*: food, clothes, phones, houses.
+    -   They are *rival*: one person's use leaves less for everyone else. If you eat a slice of pizza, nobody else can eat it.
+-   A *public good* is *non-rival*: one person's use leaves just as much for everyone else.
+    -   A street light lights your way just as well if a hundred others walk under it.
+    -   *Examples*: national defense, clean air, knowledge, crime prevention, mosquito control, flood control.
+-   In economic terms: once a public good is available to anyone, the marginal cost of making it available to one more person is zero.
+
+## Classifying Goods
+
+::: plain
+Public goods can be excludable or non-excludable.
+:::
+
+-   *Non-excludable*: people who do not pay cannot be kept from using it.
+-   *Non-rival*: one person's use leaves just as much for others.
+
+::: {.fixedtable .wide .gridtable .fullsize .inkhead}
+| &nbsp; | Rival | Non-rival |
+|:--|:--|:--|
+| Excludable | *Private goods*: food, clothes, phones, houses | *Excludable public goods* (club goods): a toll bridge, an uncrowded cinema |
+| Non-excludable | *Open-access resources*: ocean fish, wildlife, rainforests | *Pure public goods*: street lights, national defense, knowledge |
+
+: {tbl-colwidths="[24,38,38]"}
+:::
+
+::: plain
+Who will pay for a good that everyone can use?
+:::
+
+## The Free-Rider Problem
+
+::: plain
+Two roommates share an apartment. A clean kitchen is there for both of them, whoever cleaned it.
+:::
+
+-   Each would rather the other did the cleaning, and still have a clean kitchen. This is *free-riding*: benefiting without contributing.
+-   If both free-ride, the kitchen stays dirty, though both would be better off with it clean.
+-   The same happens with any public good: each person waits for someone else to pay.
+-   So markets are unlikely to provide public goods efficiently, and some will not be provided at all.
+
+## Who Will Pay for a Park?
+
+::: plain
+*Demand* for a park (non-rival, non-excludable) is the willingness to pay.
+:::
+
+:::::: columns
+:::: {.column width="46%"}
+-   One more visitor costs nothing, so all 10,000 should use it.
+-   The park costs \$36,000 to run, so the net social benefit is $75{,}000 - 36{,}000 = \$39{,}000$.
+-   How can the city get people to pay for the park? Asked to chip in, many would free-ride. So the city pays with taxes.
+::::
+
+::: {.column width="54%"}
+![](img/park-demand.svg){fig-alt="A graph with the number of visitors from 0 to 12,000 on the horizontal axis and dollars a visitor from 0 to 15 on the vertical axis. A straight downward-sloping demand line runs from 15 dollars at zero visitors to zero dollars at 10,000 visitors, where a point marks all 10,000 using the park. A thick line along the horizontal axis is labelled MC equals 0. The whole triangle under the demand line is shaded blue and labelled Benefit to visitors, 75,000 dollars."}
+:::
+::::::
+
+::: {.takeaway}
+*Pure public goods* are paid for by taxes, because people free-ride.
+:::
+
+## What If People Can Be Kept Out?
+
+::: plain
+Now suppose the park is excludable: a firm puts up a gate and charges \$6.
+:::
+
+:::::: columns
+:::: {.column width="46%"}
+-   6,000 people pay, and revenue is $6 \times 6{,}000 = \$36{,}000$, just enough to cover the cost.
+-   The other 4,000 are kept out, though letting them in would cost nothing. This is a *deadweight loss*.
+::::
+
+::: {.column width="54%"}
+![](img/park-price.svg){fig-alt="The same graph of the demand for the park. A horizontal line at 6 dollars, labelled Entry fee, meets the demand line at 6,000 visitors. The triangle above the fee line and below the demand line is shaded blue and labelled Benefit to visitors, 27,000 dollars. The rectangle below the fee line out to 6,000 visitors is shaded orange and labelled Revenue, 36,000 dollars. The triangle below the demand line between 6,000 and 10,000 visitors is shaded grey and labelled Deadweight loss, 12,000 dollars."}
+:::
+::::::
+
+::: {.takeaway}
+Firms can sell *excludable public goods*, but the price keeps some out.
+:::
+
+## Markets and Public Goods
+
+-   *Public goods* are non-rival: the marginal cost is zero, so the efficient price is zero, which needs a subsidy.
+-   If public goods are *excludable*, firms may provide them, but the allocation is unlikely to be Pareto efficient.
+-   If public goods are *non-excludable*, nobody can be charged, so the government provides them, through taxes.
+
+## Empty Oceans
+
+::: plain
+Ocean fish are rival but non-excludable: an *open-access resource*.
+:::
+
+-   One boat's catch leaves fewer fish for the others, but nobody can be kept from fishing.
+-   The cost of depleting the stock is shared by everyone who fishes, now and in the future. The private cost of fishing is below the social cost, so there is too much fishing.
+-   This overuse of an open-access resource is the *tragedy of the commons*.
+-   Governments can limit use by agreement: the EU sets total allowable catches for over 200 fish stocks.

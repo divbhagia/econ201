@@ -315,12 +315,15 @@ local function fixedtable(div)
       tex = tex:gsub('\\begin{minipage}%[b%]', '\\begin{minipage}[t]')
       -- Header row bold and first column in the accent, as on the web deck.
       tex = tex:gsub('(\\begin{minipage}%[t%]{\\linewidth}\\%a+)\n', '%1\\bfseries\n')
+      -- {.inkhead}: the first column bold in ink, to match the header row,
+      -- where rows and columns are the same kind of label (Div, lecture 23).
+      local first = div.classes:includes('inkhead') and '\\leavevmode\\bfseries{}' or '\\leavevmode\\bfseries\\color{accent}'
       local h, b = tex:match('^(.-\\endlastfoot\n)(.*)$')
       if b then
         b = b:gsub('([^\n]-) &', function(cell)
-          return '{\\leavevmode\\bfseries\\color{accent}' .. cell .. '} &'
+          return '{' .. first .. cell .. '} &'
         end, 1)
-        b = b:gsub('(\\hline\n)([^\n&]-) &', '%1{\\leavevmode\\bfseries\\color{accent}%2} &')
+        b = b:gsub('(\\hline\n)([^\n&]-) &', '%1{' .. first .. '%2} &')
         tex = h .. b
       end
       return pandoc.RawBlock('latex', tex)

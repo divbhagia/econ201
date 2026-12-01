@@ -30,7 +30,9 @@ Materials are posted as we go. See the [Schedule](../schedule.qmd) for dates and
 <h2>Lecture 23: Free riders and empty oceans: Public goods and common resources</h2>
 
 <p><strong>Reading:</strong> 10.6&ndash;10.7</p>
-<p class="lecture-links dim">Materials posted closer to the date.</p>
+<p class="lecture-links"><a class="btn btn-outline-primary" href="../slides/lecture23.html" target="_blank" rel="noopener" role="button" aria-label="Lecture 23 slides (opens in a new tab)">Slides</a>
+<a class="btn btn-outline-primary" href="../slides/lecture23.pdf" target="_blank" rel="noopener" role="button" aria-label="Lecture 23 slides as a tagged PDF (opens in a new tab)">Slides (PDF)</a>
+<a class="btn btn-outline-primary" href="../practice/practice23.html" target="_blank" rel="noopener" role="button" aria-label="Lecture 23 practice problems (opens in a new tab)">Practice problems</a></p>
 :::
 
 ::: {.lecture}

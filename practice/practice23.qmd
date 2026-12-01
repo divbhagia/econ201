@@ -1,0 +1,255 @@
+---
+title: "Lecture 23: Practice"
+subtitle: "Public goods and free riders"
+sidebar: false
+toc: true
+toc-title: "On this page"
+format: html
+---
+
+::: {.practice-links}
+[Lecture 23 slides](../slides/lecture23.html) · [Module V: Market Successes and Failures](../content/market-successes-and-failures.qmd)
+:::
+
+Work through each problem on paper before you open its **Solution**.
+
+## 1. A city museum
+
+A city museum asks for a suggested donation at the door and turns nobody away. One more visitor costs the museum nothing. The graph shows the demand for visits, which is each person's willingness to pay for a visit. The museum costs \$9,000 a week to run.
+
+![](../slides/img/museum-grid.svg){width="600" fig-align="center" fig-alt="A plotting grid, dollars a visit from 0 to 12 with gridlines every 2 dollars, and visitors a week from 0 to 6,000 with gridlines every 1,000 visitors. The demand line falls in a straight line from 10 dollars at zero visitors to 4 dollars at 3,000 visitors and zero dollars at 5,000 visitors. A thick line along the horizontal axis is labelled MC equals 0."}
+
+**(a)** How many people should visit the museum each week? What is the total benefit to them? Use the area of a triangle, $\tfrac{1}{2} \times \text{base} \times \text{height}$. What is the net social benefit after the cost?
+
+<details class="solution">
+<summary>Solution</summary>
+
+![](../slides/img/museum-benefit.svg){width="600" fig-align="center" fig-alt="The museum graph with the demand line and the thick line labelled MC equals 0. A point marks 5,000 visitors at zero dollars, where the demand line meets the horizontal axis. The whole triangle under the demand line, from 10 dollars at zero visitors down to zero dollars at 5,000 visitors, is shaded blue and labelled Benefit to visitors."}
+
+The museum is non-rival: one more visitor takes nothing from the others and adds nothing to the \$9,000, so the marginal cost is zero. Everyone who values a visit at more than zero should come: **all 5,000 people**. Each visitor's benefit is their willingness to pay, the height of the demand line. Added up over all 5,000, that is the triangle under the demand line: $\tfrac{1}{2} \times 5{,}000 \times 10 = 25{,}000$. The total benefit is **\$25,000 a week**. The net social benefit is the benefit minus the cost: $25{,}000 - 9{,}000 = 16{,}000$, or **\$16,000 a week**.
+
+</details>
+
+**(b)** With a suggested donation, each visitor chooses what to pay. Would you expect the donations to cover the \$9,000? Why or why not?
+
+<details class="solution">
+<summary>Solution</summary>
+
+Probably not, because of **free-riding**. The museum is open to everyone who walks in, whether they paid or not. So each visitor would rather the others paid, and still see the museum. If many visitors think this way, the donations do not cover the cost.
+
+</details>
+
+**(c)** Suppose the museum switches to a required \$4 ticket, and keeps out anyone without one. What kind of good is the museum? How many people visit each week? What is the museum's revenue, and does it cover the cost?
+
+<details class="solution">
+<summary>Solution</summary>
+
+![](../slides/img/museum-ticket.svg){width="600" fig-align="center" fig-alt="The museum graph with the demand line and the thick line labelled MC equals 0. A horizontal line at 4 dollars, labelled Ticket price, meets the demand line at a point at 3,000 visitors, with a dashed guide down to the horizontal axis. The rectangle below the ticket price line, out to 3,000 visitors, is shaded orange and labelled Revenue."}
+
+The museum is **excludable**, and it is non-rival, so it is an **excludable public good**, also called a club good. A person visits if a visit is worth at least \$4 to them, and the ticket price line meets the demand line at **3,000 visitors a week**. Revenue is the price times the number of visitors: $4 \times 3{,}000 = 12{,}000$, or **\$12,000 a week**. That covers the \$9,000 cost, with \$3,000 left over.
+
+</details>
+
+**(d)** How many people who value a visit does the ticket keep out? On the graph, shade the deadweight loss, and calculate it.
+
+<details class="solution">
+<summary>Solution</summary>
+
+![](../slides/img/museum-loss.svg){width="600" fig-align="center" fig-alt="The museum graph with the ticket price line at 4 dollars meeting the demand line at 3,000 visitors. The triangle above the ticket price line and below the demand line is shaded blue and labelled Benefit to visitors. The rectangle below the ticket price line, out to 3,000 visitors, is shaded orange and labelled Revenue. The triangle below the demand line between 3,000 and 5,000 visitors, 4 dollars high at 3,000 visitors, is shaded grey and labelled Deadweight loss."}
+
+At a price of zero, 5,000 people would visit, so the ticket keeps out $5{,}000 - 3{,}000 =$ **2,000 people**. Each of them values a visit at more than zero, and letting them in would cost nothing. The benefit they miss is the deadweight loss: the triangle under the demand line between 3,000 and 5,000 visitors. Using the area of a triangle: $\tfrac{1}{2} \times 2{,}000 \times 4 = 4{,}000$. The deadweight loss is **\$4,000 a week**.
+
+</details>
+
+**(e)** What ticket price would make the outcome Pareto efficient? What would the museum need in order to charge it?
+
+<details class="solution">
+<summary>Solution</summary>
+
+A price of **zero**. The efficient price equals the marginal cost, and the marginal cost of one more visitor is zero. At that price all 5,000 people visit and there is no deadweight loss. But a price of zero brings in no revenue, and the museum still costs \$9,000 a week. A free museum needs a **subsidy**: the government would have to pay for it, through taxes.
+
+*A real case:* the Metropolitan Museum of Art in New York asked for a suggested donation for decades. The share of visitors paying the full amount fell from 63 percent in 2004 to 17 percent, and in 2018 the museum made its \$25 ticket required for visitors from outside New York State.
+
+</details>
+
+## 2. Multiple choice
+
+::: {.mcq answer="a,c,d"}
+
+**Q1.** A public good is *non-rival*: one person's use leaves just as much for everyone else. Select all the public goods.
+
+  a. National defense.
+  b. A slice of pizza.
+  c. Mosquito control.
+  d. Knowledge.
+
+<details class="solution">
+<summary>Solution</summary>
+
+Defending or spraying a city protects one more resident just as well, and an idea is not used up when one more person learns it. A slice of pizza is rival: once somebody eats it, nobody else can.
+
+</details>
+
+:::
+
+::: {.mcq answer="a"}
+
+**Q2.** A city has put up street lights along a street. What does it cost the city when one more person walks under them?
+
+  a. Nothing, because the lights are non-rival.
+  b. The price each resident pays for the lights.
+  c. The cost of the lights divided by the people using them.
+  d. More than for the last person, because the street is busier.
+
+<details class="solution">
+<summary>Solution</summary>
+
+A street light lights the way just as well however many people walk under it, so nothing more has to be spent for one more person. The marginal cost is zero, whatever the lights cost to put up.
+
+</details>
+
+:::
+
+::: {.mcq answer="d"}
+
+**Q3.** A city puts on a fireworks show over its harbor on the Fourth of July. Anyone in the city can look up and watch. The show is:
+
+  a. A private good.
+  b. An open-access resource.
+  c. An excludable public good.
+  d. A pure public good.
+
+<details class="solution">
+<summary>Solution</summary>
+
+One person watching takes nothing away from anyone else's view, so the show is non-rival. There is no way to stop a person who has not paid from looking at the sky, so it is non-excludable.
+
+</details>
+
+:::
+
+::: {.mcq answer="b"}
+
+**Q4.** Which of these is an excludable public good?
+
+  a. A sandwich from a deli.
+  b. An uncrowded toll bridge.
+  c. The fish in the open ocean.
+  d. A street light on a public road.
+
+<details class="solution">
+<summary>Solution</summary>
+
+One more car on an uncrowded bridge takes nothing from the other drivers, so the bridge is non-rival, but the toll gate keeps out anyone who does not pay. A sandwich and ocean fish are rival, and nobody can be kept from using a street light.
+
+</details>
+
+:::
+
+::: {.mcq answer="c"}
+
+**Q5.** The residents of a street are asked to chip in for a block party that everyone on the street can come to. Marco plans to come but not to chip in. Marco is:
+
+  a. Paying a Pigouvian tax, because he bears an external cost.
+  b. Using a rival good, because he leaves less for the others.
+  c. Free-riding, because he benefits without contributing.
+  d. Creating a deadweight loss, because he is kept out.
+
+<details class="solution">
+<summary>Solution</summary>
+
+The party is there for everyone on the street, whoever paid for it, so Marco can enjoy it and leave the cost to his neighbors. If everyone did the same, there would be no party.
+
+</details>
+
+:::
+
+::: {.mcq answer="b"}
+
+**Q6.** Why are firms unlikely to provide a pure public good such as street lights?
+
+  a. One more user adds to the cost of running the lights.
+  b. Nobody can be charged, so a firm earns no revenue.
+  c. The government does not allow firms to sell them.
+  d. People place no value on goods that they share.
+
+<details class="solution">
+<summary>Solution</summary>
+
+A street light cannot be kept from people who have not paid, and each person would rather someone else paid. A firm with no way to charge has no way to cover its cost.
+
+</details>
+
+:::
+
+::: {.mcq answer="d"}
+
+**Q7.** How do taxes solve the free-rider problem for a pure public good?
+
+  a. Taxes keep out the people who value the good least.
+  b. Taxes raise the marginal cost of one more user above zero.
+  c. Taxes turn the public good into a private good.
+  d. Everyone must pay, so nobody can wait for others to pay.
+
+<details class="solution">
+<summary>Solution</summary>
+
+Free-riding happens when paying is a choice: each person hopes the others will pay. A tax is not a choice, so the good is paid for, and everyone can still use it at a price of zero.
+
+</details>
+
+:::
+
+::: {.mcq answer="b"}
+
+**Q8.** An uncrowded toll road charges \$8. 100 drivers pay the toll. Another 60 drivers would have paid something to use the road, but less than \$8. The deadweight loss comes from:
+
+  a. The 100 drivers who pay more than it costs to let them on.
+  b. The 60 drivers kept off, who could use the road at no cost.
+  c. The owner's revenue, which is taken from the drivers.
+  d. The empty lanes, which the owner still has to maintain.
+
+<details class="solution">
+<summary>Solution</summary>
+
+Each of the 60 values the trip at more than zero, and one more car on an uncrowded road costs nothing, so letting them on would be a gain with no cost. The 100 who paid still use the road, and what they pay goes to the owner, so nothing is lost there.
+
+</details>
+
+:::
+
+::: {.mcq answer="c"}
+
+**Q9.** A good is non-rival. What price makes the outcome Pareto efficient, and what is the problem with that price?
+
+  a. A price equal to average cost, which leaves the firm no profit.
+  b. A price of zero, which lets too many people use the good.
+  c. A price of zero, which brings in no revenue to cover the cost.
+  d. The highest price people will pay, which leaves them no surplus.
+
+<details class="solution">
+<summary>Solution</summary>
+
+The efficient price equals the marginal cost, and one more user of a non-rival good costs nothing. But the good still has to be paid for, and a price of zero raises no money, so the provider needs a subsidy.
+
+</details>
+
+:::
+
+::: {.mcq answer="b"}
+
+**Q10.** What is the *tragedy of the commons*?
+
+  a. A public good is not provided because people free-ride.
+  b. An open-access resource is overused, like ocean fish.
+  c. A firm charges for a good that costs nothing to share.
+  d. A tax is set on a good that causes harm to other people.
+
+<details class="solution">
+<summary>Solution</summary>
+
+Ocean fish are rival, but nobody can be kept from fishing. One boat's catch leaves fewer fish for the others, and the boat bears only part of that cost, so there is too much fishing.
+
+</details>
+
+:::
