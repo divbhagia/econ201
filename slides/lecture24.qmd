@@ -1,0 +1,246 @@
+---
+title: "The Limits of Markets:<br>Asymmetric Information and Merit Goods"
+subtitle: "ECON 201: Principles of Microeconomics<br>Lecture 24"
+author: "Div Bhagia"
+format:
+  revealjs:
+    theme: [default, ../assets/slides.scss]
+    slide-number: true
+    footer: "ECON 201 · Lecture 24"
+    filters:
+      - ../assets/strip-notes.lua
+# CORE 10.8 to 10.11. Hidden actions (principal and agent, moral hazard in
+# insurance and credit), hidden attributes (the market for lemons with two
+# types of cars in place of CORE's ten cars and days, numbers ours, checked in
+# slides/figures/make_lecture24.py, and health insurance), then repugnant markets and merit goods. No figures. Unit 6 was
+# not taught, so principal and agent are introduced here. CORE's insurance
+# "excess" is called a deductible, the US term.
+---
+
+## Why Markets Fail
+
+::: plain
+*Market failure* occurs when the market outcome is not Pareto efficient: someone could be made better off without making anyone worse off.
+:::
+
+-   So far, two reasons for market failure:
+    -   *External effects*: people ignore costs and benefits to others.
+    -   *Public goods*: non-rival, so any price above zero causes a deadweight loss. If non-excludable, people free-ride.
+
+::: plain
+*Today*: a third reason, *asymmetric information*, and then goods that are not bought and sold in markets.
+:::
+
+## Asymmetric Information
+
+::: plain
+*Asymmetric information*: one party to an economic interaction has relevant information that the other party does not have.
+:::
+
+::: plain
+There are two kinds of problems, which lead to different consequences:
+:::
+
+-   *Hidden actions*: one side does something the other cannot see.
+    -   A car insurer cannot see how carefully its customers drive.
+    -   An employer cannot see how hard an employee is working.
+-   *Hidden attributes*: one side knows more about the good being traded.
+    -   The seller of a used car knows its condition. The buyer does not.
+    -   A person buying insurance knows if they smoke. The insurer does not.
+
+## Hidden Actions
+
+::: plain
+When one side takes actions that the other cannot see, we can think of it as a *principal-agent problem*.
+:::
+
+-   The *agent* is the person taking the action, which affects the *principal*.
+-   There is a conflict of interest: the action that benefits the *principal* is costly for the *agent*, and it cannot be observed.
+-   *Moral hazard*: the *agent* can use the hidden action to benefit themselves, at the expense of the *principal*.
+
+::: plain
+*Example*: an employer (*principal*) pays a worker (*agent*) a fixed wage, and cannot see how hard they work. So the worker might not work as much.
+:::
+
+## Moral Hazard in Insurance
+
+::: plain
+You insure your car against theft and accidents. The chance of a claim depends on bad luck, and also on how careful you are.
+:::
+
+-   Once you are insured, you have less reason to take care: to lock the car every time, or to drive slowly.
+-   The insurer cannot tell whether a car was stolen because it was left unlocked, or because its owner was unlucky.
+-   The policy can say who may drive the car and where it is parked. It cannot say how fast you drive.
+-   The term *moral hazard* comes from the insurance industry: people with insurance take less care, so the risk goes up.
+
+## Hidden Actions Everywhere
+
+::: plain
+In each case the agent's action matters to the principal, but cannot be written into a contract.
+:::
+
+::: {.fixedtable .wide .gridtable .fullsize}
+| Principal | Agent | Hidden action | Consequence |
+|:--|:--|:--|:--|
+| Employer | Employee | Quality and quantity of work | Too little effort |
+| Bank | Borrower | Careful use of the loan | Too much risk |
+| Landlord | Tenant | Care of the apartment | More damage |
+| Insurance company | Insured person | Behavior that reduces the risk of a claim | More claims |
+| Car owner | Mechanic | Quality of the repair | Poor repairs |
+
+: {tbl-colwidths="[21,20,36,23]"}
+:::
+
+## What Can the Principal Do?
+
+::: plain
+A partial solution is to give the agent something to lose.
+:::
+
+-   *Insurance*: a *deductible*, an amount you pay yourself on any claim. With full insurance you would have no reason to take care.
+-   *Loans*: a borrower may take more risks when the bank bears the cost of failure. So lenders ask for:
+    -   *Equity*: some of the borrower's own money in the project.
+    -   *Collateral*: something the lender keeps if the loan is not repaid, like the house in a mortgage.
+-   *Jobs*: a wage high enough that the worker does not want to lose the job.
+
+## Why Is This a Market Failure?
+
+::: plain
+Taking care is a private cost for the agent and an *external benefit* for the principal, so too little care is taken.
+:::
+
+-   Bad outcomes are more likely, so insurers charge higher premiums and banks charge higher interest rates.
+-   Too little insurance is bought, and nobody can buy full insurance.
+-   Fewer loans are made, and some projects worth doing are never funded.
+-   Some markets are *missing* altogether: private firms rarely insure against unemployment, and you cannot insure against a low grade on an exam.
+
+::: plain
+Trades that would benefit both sides do not happen, so the outcome is not Pareto efficient.
+:::
+
+## Who Gets a Loan?
+
+::: plain
+This market failure can also sometimes mean unequal outcomes for rich and poor.
+:::
+
+-   Lenders ask for equity or collateral, which only people with wealth can provide.
+-   People with little wealth may be refused a loan, or pay a higher interest rate, even for a good project: a new business, a license to practice a trade, or training.
+-   A poor borrower with a high-quality project may be turned down, while a rich borrower with a middling project gets a loan.
+-   Going without insurance is also more serious for people who cannot afford to replace what they lose.
+
+## Hidden Attributes
+
+::: plain
+*Hidden attribute*: one side knows something about the good being traded that the other side does not.
+:::
+
+-   The seller of a used car knows its quality. The buyer does not.
+-   A person buying health insurance knows their own health. The insurance company does not.
+
+::: plain
+*The problem of lemons*: a "lemon" is slang for a used car that turns out to be defective after you buy it.
+:::
+
+-   The economist George Akerlof studied this problem in 1970. Three journals rejected his paper, two of them for being trivial. In 2001 it won him the Nobel Prize.
+
+## The Market for Lemons
+
+::: plain
+In a used-car market, half the cars are good and half are lemons.
+:::
+
+::: {.fixedtable .wide .gridtable .fullsize}
+| &nbsp; | Seller accepts at least | Buyer pays up to |
+|:--|:-:|:-:|
+| Good car | \$8,000 | \$10,000 |
+| Lemon | \$2,000 | \$4,000 |
+
+: {tbl-colwidths="[28,36,36]"}
+:::
+
+-   If buyers could see quality, both types would sell.
+    -   A good car would sell for between \$8,000 and \$10,000.
+    -   A lemon would sell for between \$2,000 and \$4,000.
+-   Each sale would create a gain of \$2,000, shared by buyer and seller.
+
+::: plain
+However, buyers cannot perfectly observe the quality of these cars.
+:::
+
+## Buyers Cannot See Quality
+
+::: plain
+Suppose buyers only know that half the cars are good and half are lemons. So a buyer thinks about the average value of a car:
+:::
+
+::: plain
+$$\text{Average value} = \frac{10{,}000 + 4{,}000}{2} = 7{,}000$$
+:::
+
+-   At a price of \$7,000, do sellers of good cars sell? No, they accept at least \$8,000. Only lemons sell.
+-   Over time, buyers realize that only lemons are in the market. They pay at most \$4,000 for a lemon.
+-   In the end, only lemons are sold, for between \$2,000 and \$4,000.
+
+## The Market Unravels
+
+::: plain
+This is called the *unraveling* of the market. You can also imagine this more generally, with different qualities of cars.
+:::
+
+-   The price reflects the average quality of the cars in the market.
+-   At that price, sellers of the best cars drop out.
+-   Buyers realize that only worse cars are left, so the price falls.
+-   At the lower price, more of the better cars drop out.
+-   In the end, only the worst cars are sold.
+
+## Adverse Selection
+
+::: plain
+Hidden attributes lead to *adverse selection*: the price decides which goods stay in the market, and the ones that stay are the worst.
+:::
+
+-   The market for good cars disappears: a *missing market*.
+-   Yet a good car is worth more to a buyer than to its seller. Those gains from trade are lost: a market failure.
+-   Which cars are sold depends on the share of good and bad cars. With enough good cars, all of them are sold (see practice problem 1).
+-   What helps buyers trust sellers: ratings and reviews, dealers with a reputation to protect, buying from friends.
+
+## Adverse Selection in Health Insurance
+
+::: plain
+People know more about their own health than an insurer does.
+:::
+
+-   Suppose the premium is set to cover the medical costs of the average person.
+-   People who expect to be ill are the most likely to buy. So the buyers are less healthy than the average, and the premium has to rise.
+-   At the higher premium, healthier people drop out, and the premium rises again.
+-   The market unravels: healthier people are priced out, like the better cars, and many people end up uninsured.
+-   *Remedies*: many countries require everyone to enroll, or provide coverage paid for by taxes.
+
+## Asymmetric Information: A Summary
+
+::: plain
+*Asymmetric information*: one party to an economic interaction has relevant information that the other party does not have.
+:::
+
+-   Hidden action problems lead to *moral hazard*.
+    -   The agent can use the hidden action to benefit themselves, at the expense of the principal.
+-   Hidden attribute problems lead to *adverse selection*.
+    -   The price decides which goods stay in the market, and the ones that stay are the worst.
+
+## The Limits of Markets
+
+::: plain
+So far: markets can work well, but they need very ideal conditions. When these do not hold, we have *market failures*.
+:::
+
+::: plain
+For ethical reasons, there are also goods we do not want markets for.
+:::
+
+-   *Repugnant markets*: buying and selling the good is seen as wrong.
+    -   *Examples*: human organs, babies, votes.
+    -   *Why not?* Poverty can force people to sell. It may violate dignity.
+-   *Merit goods*: everyone should have them, whatever their ability to pay.
+    -   *Examples*: primary school, emergency health care, fire protection.
+    -   *Why not?* A market leaves out people who cannot pay.

@@ -1,0 +1,250 @@
+---
+title: "Lecture 24: Practice"
+subtitle: "Asymmetric information and the limits of markets"
+sidebar: false
+toc: true
+toc-title: "On this page"
+format: html
+---
+
+::: {.practice-links}
+[Lecture 24 slides](../slides/lecture24.html) · [Module V: Market Successes and Failures](../content/market-successes-and-failures.qmd)
+:::
+
+Work through each problem on paper before you open its **Solution**.
+
+## 1. Used laptops
+
+Ten students each want to sell a used laptop. Five of the laptops are good, and five are faulty. There are many buyers. The table shows the least the seller of each type accepts, and the most a buyer would pay if they knew the type.
+
+| &nbsp; | Seller accepts at least | Buyer pays up to |
+|:--|:-:|:-:|
+| Good laptop | \$500 | \$650 |
+| Faulty laptop | \$100 | \$200 |
+
+**(a)** Suppose buyers can see the quality of each laptop. Which laptops are sold? What is the total gain from trade on all ten?
+
+<details class="solution">
+<summary>Solution</summary>
+
+**All ten are sold**, because a buyer values each type at more than its seller accepts. The gain from a sale is the most the buyer pays minus the least the seller accepts: $650 - 500 = 150$ on a good laptop and $200 - 100 = 100$ on a faulty one. The total is $5 \times 150 + 5 \times 100 = 1{,}250$, or **\$1,250**.
+
+</details>
+
+**(b)** Now suppose only the seller knows the quality of a laptop. Buyers only know that half are good and half are faulty, and pay at most the average value. What is the most a buyer will pay? Which sellers accept that price?
+
+<details class="solution">
+<summary>Solution</summary>
+
+The average value is $(650 + 200)/2 = 425$, so a buyer pays at most **\$425**. Sellers of good laptops accept no less than \$500, so they drop out. **Only sellers of faulty laptops accept.**
+
+</details>
+
+**(c)** Over time, buyers realize which laptops are left. What happens to the price? Which laptops are sold in the end, and for how much?
+
+<details class="solution">
+<summary>Solution</summary>
+
+Only faulty laptops are left, so the price falls: a buyer pays at most \$200. Sellers of faulty laptops accept \$100 or more. **In the end only the five faulty laptops are sold, for between \$100 and \$200.** This is the unraveling of the market, and the problem is **adverse selection**: the laptops that stay in the market are the worst ones.
+
+</details>
+
+**(d)** How much of the gain from trade in part (a) is lost? Is the outcome Pareto efficient?
+
+<details class="solution">
+<summary>Solution</summary>
+
+The five good laptops are not sold, so the gain on them is lost: $5 \times 150 = 750$, or **\$750**. The outcome is **not Pareto efficient**. Selling a good laptop for a price between \$500 and \$650 would make both the seller and the buyer better off. This is a market failure.
+
+</details>
+
+**(e)** Suppose instead that eight of the ten laptops are good. What is the most a buyer will pay? Which laptops are sold?
+
+<details class="solution">
+<summary>Solution</summary>
+
+The average value is $(8 \times 650 + 2 \times 200)/10 = 560$, so a buyer pays at most **\$560**. That is more than the \$500 the seller of a good laptop accepts, so **all ten laptops are sold**. Which laptops are sold depends on the share of good and faulty laptops: with enough good ones, buyers pay enough to keep them in the market.
+
+</details>
+
+## 2. Multiple choice
+
+::: {.mcq answer="a,c"}
+
+**Q1.** Select all the *hidden action* problems.
+
+  a. A dog owner cannot see how long a dog walker walks the dog.
+  b. The seller of a used phone knows that it often overheats.
+  c. A parent cannot see whether a babysitter watches the baby.
+  d. A person buying life insurance knows that they are ill.
+
+<details class="solution">
+<summary>Solution</summary>
+
+The walk and the babysitting are actions that one side takes after the deal is made, and the other side cannot see them. The phone's fault and the illness are facts that one side knows before the deal is made.
+
+</details>
+
+:::
+
+::: {.mcq answer="b,d"}
+
+**Q2.** Select all the *hidden attribute* problems.
+
+  a. A store owner cannot see whether a night guard is asleep.
+  b. The seller of a house knows that its basement often floods.
+  c. A bike shop cannot see how carefully a renter rides the bike.
+  d. The seller of a handbag online knows that it is a fake.
+
+<details class="solution">
+<summary>Solution</summary>
+
+The flooding and the fake are facts about the good that the seller knows before the sale and the buyer does not. Staying awake and riding carefully are actions that one side takes and the other cannot see.
+
+</details>
+
+:::
+
+::: {.mcq answer="c"}
+
+**Q3.** A company pays a remote worker a fixed salary. Why might the worker work less than the company would like?
+
+  a. The worker knew before being hired that they were not skilled.
+  b. The company pays a salary that is higher than other companies pay.
+  c. Effort is costly for the worker, and the company cannot see it.
+  d. The work benefits other companies, which do not pay for it.
+
+<details class="solution">
+<summary>Solution</summary>
+
+There is a conflict of interest: the company wants more effort, and effort is costly for the worker. If the company could see the effort, it could pay for it. Because it cannot, the worker can do less without losing pay. This is moral hazard.
+
+</details>
+
+:::
+
+::: {.mcq answer="a"}
+
+**Q4.** Which of these is *moral hazard*?
+
+  a. A person with phone insurance stops using a phone case.
+  b. A person who often drops phones buys phone insurance.
+  c. A person sells a phone without saying that it overheats.
+  d. A person with a new phone decides not to buy insurance.
+
+<details class="solution">
+<summary>Solution</summary>
+
+Once the phone is insured, the insurer pays for a broken one, so there is less reason to take care, and the insurer cannot see it. Someone who often drops phones is a hidden attribute, known before they buy the insurance.
+
+</details>
+
+:::
+
+::: {.mcq answer="d"}
+
+**Q5.** A phone insurance plan has a \$100 *deductible*: the customer pays the first \$100 of any repair. How does this reduce moral hazard?
+
+  a. The insurer can now see how each customer treats the phone.
+  b. The plan is now sold only to customers who are careful.
+  c. The insurer now pays the full cost of every repair.
+  d. The customer now loses money when the phone breaks.
+
+<details class="solution">
+<summary>Solution</summary>
+
+With full insurance a broken phone costs the customer nothing, so there is no reason to be careful. A deductible leaves part of the cost with the person whose care matters. The insurer still cannot see what they do.
+
+</details>
+
+:::
+
+::: {.mcq answer="b"}
+
+**Q6.** Banks cannot see how carefully borrowers use their loans, so they make fewer loans. Why is this a market failure?
+
+  a. Some banks earn less profit than they would like to earn.
+  b. Some loans that would benefit both sides are not made.
+  c. Some borrowers pay a higher interest rate than others do.
+  d. Some people have to save before they can buy a house.
+
+<details class="solution">
+<summary>Solution</summary>
+
+A market failure is an outcome that is not Pareto efficient. If a loan would leave both the bank and the borrower better off and it is not made, somebody could be made better off without making anyone worse off. Earning less or paying more is not a market failure by itself.
+
+</details>
+
+:::
+
+::: {.mcq answer="b"}
+
+**Q7.** A health insurer sets its premium to cover the medical costs of the average person, and cannot see who is ill. What happens next?
+
+  a. Less healthy people drop out, and the premium falls.
+  b. Healthier people drop out, and the premium rises.
+  c. Everyone buys insurance, and the premium stays put.
+  d. Everyone drops out, because the premium is too low.
+
+<details class="solution">
+<summary>Solution</summary>
+
+People who expect to be ill are the most likely to buy at that premium, so the insurer's costs are above average. It has to raise the premium, and the healthier buyers no longer find it worth paying.
+
+</details>
+
+:::
+
+::: {.mcq answer="c"}
+
+**Q8.** Many countries require everyone to enroll in health insurance. How does this solve adverse selection?
+
+  a. The insurer can see how healthy each person is.
+  b. Insured people have more reason to stay healthy.
+  c. Healthier people cannot drop out of the market.
+  d. People who are already ill cannot buy insurance.
+
+<details class="solution">
+<summary>Solution</summary>
+
+The premium rises when the healthy leave and only the ill are left to pay it. If everyone has to enroll, the people insured are as healthy as the average, so the premium can stay at the average cost. The insurer still does not know who is ill.
+
+</details>
+
+:::
+
+::: {.mcq answer="a"}
+
+**Q9.** Almost all countries ban the sale of human kidneys. Which is an argument that this is a *repugnant market*?
+
+  a. Putting a price on a body part violates human dignity.
+  b. A buyer cannot tell the quality of the kidney for sale.
+  c. Kidneys are non-rival, so the price should be zero.
+  d. People wait for somebody else to pay for the kidney.
+
+<details class="solution">
+<summary>Solution</summary>
+
+A market is repugnant when buying and selling the good is itself seen as wrong, even if both sides agree to the trade. The other options describe hidden attributes and public goods.
+
+</details>
+
+:::
+
+::: {.mcq answer="d"}
+
+**Q10.** Why is primary school a *merit good*?
+
+  a. It is non-rival, so one more student costs nothing.
+  b. Nobody can be kept out of a school, so people free-ride.
+  c. Parents cannot see how well a teacher is teaching.
+  d. Everyone should have it, whatever their ability to pay.
+
+<details class="solution">
+<summary>Solution</summary>
+
+The argument is about who should have the good. A market leaves out families who cannot pay, and school matters too much for a child's future life for that to be acceptable.
+
+</details>
+
+:::

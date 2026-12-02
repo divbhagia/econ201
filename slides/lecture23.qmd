@@ -76,7 +76,7 @@ Two roommates share an apartment. A clean kitchen is there for both of them, who
 
 -   Each would rather the other did the cleaning, and still have a clean kitchen. This is *free-riding*: benefiting without contributing.
 -   If both free-ride, the kitchen stays dirty, though both would be better off with it clean.
--   The same happens with any public good: each person waits for someone else to pay.
+-   The same happens with any non-excludable public good: each person waits for someone else to pay.
 -   So markets are unlikely to provide public goods efficiently, and some will not be provided at all.
 
 ## Who Will Pay for a Park?
