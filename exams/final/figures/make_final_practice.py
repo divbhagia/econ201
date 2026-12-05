@@ -12,7 +12,9 @@ Long-form question 1, Campus Threads, a price-setting firm:
     MC = $30 a hoodie, no fixed cost in the story
     profit maximum E: 100 hoodies at $50, where MR = MC
     the shop as a price-taker C: P = MC = $30, Q = 200, where demand meets MC
-    elasticity 2.5 at E (stated, not calculated), markup 0.4; elasticity 4 gives $40
+    markups 0.4 at E and 0 for a price-taker; the markup rule gives elasticity 2.5 at E
+    MC rises to $50, drawn on a reprint of the first figure: the only shop goes to
+    50 hoodies at $60 (up 20%), the competitive market to 100 hoodies at $50 (up 67%)
 
 Long-form question 2, a quarry and an inn, an external cost:
 
@@ -32,8 +34,10 @@ The quarry graphs are drawn at 4.6 by 3.4 inches. Two to a row they print about 
 inches wide, so their 14 point tick labels print at about 10 points.
 
 Output, in exams/final/figures/:
-  hoodies.pdf          demand, MR, and MC on a grid, nothing marked
+  hoodies.pdf          demand, MR, and MC on a grid, nothing marked;
+                       printed on the front of sheet 2 and again on the back for part (e)
   hoodies-key.pdf      adds E, C, the price line, and the three shaded areas with a key
+  hoodies-cost-key.pdf  part (e) key: adds the new MC line at $50 and E' (50, $60)
   quarry.pdf           the price, the MPC line, and the MSC line, nothing marked
   quarry-ab.pdf        key for Graph 1: points A and B
   quarry-external.pdf  key for Graph 2: the total external cost at A
@@ -46,6 +50,7 @@ from pathlib import Path
 
 import matplotlib
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib import font_manager
 from matplotlib.patches import Patch, Polygon
 from matplotlib.ticker import FuncFormatter
@@ -105,12 +110,27 @@ assert revenue(101) - revenue(100) < MC < revenue(100) - revenue(99)
 assert F(1, 2) * Q_STAR * (A0 - P_STAR) == 1000 and (P_STAR - MC) * Q_STAR == 2000
 # the shop as a price-taker: P = MC, and demand gives the quantity
 assert quantity(MC) == Q_F == 200 and 350 - 5 * 30 == 200
-# the elasticity the question states at E, 2.5 (students are not asked to calculate it)
-assert P_STAR / Q_STAR * (1 / SLOPE) == F(5, 2)
-# markup and the markup rule
-assert (P_STAR - MC) / P_STAR == F(2, 5) == 1 / F(5, 2)
-P_RIVAL = MC / (1 - F(1, 4))                                 # elasticity 4 once a second shop opens
-assert P_RIVAL == 40 and (P_RIVAL - MC) / P_RIVAL == F(1, 4)
+# Part 2 (d): the markup in each case, and the elasticity the markup rule gives
+assert (P_STAR - MC) / P_STAR == F(2, 5) and 1 / F(2, 5) == F(5, 2)
+assert P_STAR / Q_STAR * (1 / SLOPE) == F(5, 2)              # the same 2.5 from the demand curve
+assert (MC - MC) / MC == 0                                   # a price-taker's markup
+assert P_STAR - MC == 20                                     # the shop's margin, $20 a hoodie
+# Part 2 (e): the marginal cost of a hoodie rises from $30 to $50. Students draw the new MC
+# line on a reprint of the first figure, so every value is on its grid.
+MC1 = F(50)
+Q1_STAR = (A0 - MC1) / (2 * SLOPE)                           # where the same MR, 70 - 2Q/5, meets the new MC
+P1_STAR = price(Q1_STAR)
+assert (Q1_STAR, P1_STAR) == (50, 60)
+assert A0 - 2 * SLOPE * Q1_STAR == MC1                       # MR is $50 at 50 hoodies
+assert (P1_STAR - MC1) / P1_STAR == F(1, 6)                  # the new markup, about 0.17, down from 0.4
+assert 1 / ((P1_STAR - MC1) / P1_STAR) == 6                  # so by the markup rule the elasticity is 6
+assert F(P1_STAR, Q1_STAR) * 5 == 6                          # and from the demand curve: (P/Q) x 5
+assert (F(5, 50), F(5, 100)) == (F(1, 10), F(1, 20))         # a $1 rise loses 5 of 50, against 5 of 100
+assert (MC1 - MC, P1_STAR - P_STAR) == (20, 10)              # the shop passes on $10 of the $20
+assert (P_STAR - MC, P1_STAR - MC1) == (20, 10)              # its margin falls from $20 to $10 a hoodie
+assert quantity(70) == 0                                     # at $70 it would sell nothing
+for q, p in ((Q1_STAR, P1_STAR), (Q1_STAR, MC1)):   # on the first figure's grid
+    assert q % 50 == 0 and p % 10 == 0
 for q, p in ((0, 70), (Q_STAR, P_STAR), (Q_F, MC), (350, 0)):   # every value read is on a labelled tick
     assert price(q) == p and q % 50 == 0 and p % 10 == 0
 
@@ -140,7 +160,8 @@ assert TAX == 30 and PRICE - TAX == mpc(Q_B) == 60           # after the tax the
 for q in (0, Q_B, Q_A):                                      # every value read is on a labelled tick
     assert q % 20 == 0 and mpc(q) % 30 == 0 and msc(q) % 30 == 0
 print("Campus Threads:", dict(q_star=Q_STAR, p_star=P_STAR, competitive_q=Q_F,
-                              markup=(P_STAR - MC) / P_STAR, price_with_rival=P_RIVAL))
+                              markup=(P_STAR - MC) / P_STAR, cost_up_q_star=Q1_STAR, cost_up_p_star=P1_STAR,
+                              cost_up_markup=(P1_STAR - MC1) / P1_STAR))
 print("quarry:", dict(a=Q_A, b=Q_B, mec_a=mec(Q_A), mec_b=mec(Q_B), tax=TAX))
 
 # Part 1, multiple choice.
@@ -213,9 +234,13 @@ def key(ax, entries, loc):
     leg.set_zorder(10)
 
 
+def hoodie_axes():
+    return axes(range(0, 351, 50), range(0, 71, 10), 368, 75,
+                "Q (hoodies a week)", "P (dollars a hoodie)")
+
+
 def draw_hoodies(out, solution):
-    fig, ax = axes(range(0, 351, 50), range(0, 71, 10), 368, 75,
-                   "Q (hoodies a week)", "P (dollars a hoodie)")
+    fig, ax = hoodie_axes()
     if solution:
         fill(ax, [(0, A0), (Q_STAR, P_STAR), (0, P_STAR)], CS_AREA)
         fill(ax, [(0, MC), (Q_STAR, MC), (Q_STAR, P_STAR), (0, P_STAR)], PS_AREA)
@@ -231,6 +256,23 @@ def draw_hoodies(out, solution):
         point(ax, Q_F, MC, "C", dx=-7, dy=-6, ha="right", va="top", across=False)
         key(ax, [("Consumer surplus", CS_AREA), ("Producer surplus", PS_AREA),
                  ("Deadweight loss", DWL_AREA)], "upper right")
+    save(fig, out)
+
+
+def draw_cost_key(out):
+    """Part 2 (e) key: the first figure reprinted, with the new MC line at $50 drawn and
+    E' (50, $60) marked. The old MC line is light."""
+    fig, ax = hoodie_axes()
+    seg(ax, 0, A0, 350, 0, BLUE)
+    seg(ax, 0, A0, 175, 0, BLUE, ls=DASH, lw=2.8)
+    seg(ax, 0, MC, 368, MC, "#c9a07e", lw=2.6)
+    seg(ax, 0, MC1, 368, MC1, RUST)
+    label(ax, 262, 21, "Demand", BLUE, ha="left", va="bottom")
+    label(ax, 150, 12, "MR", BLUE, ha="left", va="bottom")
+    label(ax, 366, 31.5, "MC", "#8f6a4a", ha="right", va="bottom", fs=TICK)
+    label(ax, 366, 51.5, "New MC", RUST, ha="right", va="bottom")
+    point(ax, Q1_STAR, P1_STAR, "E\u2032", dx=7, dy=5)
+    ax.plot(float(Q1_STAR), float(MC1), marker="o", ms=6, color=INK, zorder=9)
     save(fig, out)
 
 
@@ -273,6 +315,7 @@ def draw_quarry(out, kind):
 if __name__ == "__main__":
     draw_hoodies(OUT / "hoodies.pdf", solution=False)
     draw_hoodies(OUT / "hoodies-key.pdf", solution=True)
+    draw_cost_key(OUT / "hoodies-cost-key.pdf")
     draw_quarry(OUT / "quarry.pdf", None)
     for kind in ("ab", "external", "profit"):
         draw_quarry(OUT / f"quarry-{kind}.pdf", kind)

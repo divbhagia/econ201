@@ -4,20 +4,25 @@
 % front and back, with name and CWID boxes on every sheet: ten multiple-choice
 % questions, then two long-form questions. Each long-form question has five
 % parts at 2 points each, like the real Midterm 2 long-form (Div, 2026-12-04).
-% Part 2 is a price-setting firm built around the markup and how price-sensitive
-% its buyers are, compared with the same shop acting as a price-taker; Part 3 is
-% an external cost, worked on copies of one graph, one thing per copy, ending
-% with a Pigouvian tax. Areas are calculated in one long-form question only:
-% Part 2 (b) asks for the consumer and producer surplus, and Part 3 is shading
-% only. No question asks students to calculate a price elasticity (where one is
-% needed, the question states it), and bargaining is not asked (Div,
-% 2026-12-04). The
-% multiple choice leans toward competitive markets, since the long-form
-% questions cover the other two parts of the course: questions 1 and 2 are on
-% price-setting firms, 3 to 7 on competitive markets, 8 to 10 on public goods
-% and asymmetric information. Every question can be done with the final help
-% sheet and a basic calculator. This repo is public: keep notes about the real
-% exam out of this file. Numbers are checked in figures/make_final_practice.py.
+% Part 2 is a price-setting firm: its choice, the surpluses, the same market
+% with many price-taking shops, the markup in each case read through the markup
+% rule, and a rise in marginal cost: students draw the new MC line on a reprint
+% of the first figure, find the shop's new markup, and explain why it fell.
+% The solutions spell out every step: where to look on the graph, which lines
+% meet, how each number is read or calculated, and what it means (Div,
+% 2026-12-04). Part 3 is an external cost, worked
+% on copies of one graph, one thing per copy, ending with a Pigouvian tax, in
+% the words of the Module V notes (private choice, Pareto-efficient output,
+% external cost of a unit, MEC at the efficient output). Areas are calculated in
+% one long-form question only: Part 2 (b) asks for the consumer and producer
+% surplus, and Part 3 is shading only. No question asks students to calculate a
+% price elasticity from a price change, and bargaining is not asked (Div,
+% 2026-12-04). The multiple choice leans toward competitive markets, since the
+% long-form questions cover the other two parts of the course: questions 1 and 2
+% are on price-setting firms, 3 to 7 on competitive markets, 8 to 10 on public
+% goods and asymmetric information. Every question can be done with the final
+% help sheet and a basic calculator. This repo is public: keep notes about the
+% real exam out of this file. Numbers are checked in figures/make_final_practice.py.
 
 % Points per question, but no breakdown within an answer in the solutions.
 
@@ -46,70 +51,70 @@
   {\$19.50, since the other 20 cakes now sell for 50 cents less each.}
   {\$30, the price before the cut.}
   {\$0.50, the cut in the price.}
-\sol{(B). $\text{MR} = R(21) - R(20) = 29.50 \times 21 - 30 \times 20 = 619.50 - 600 = 19.50$. The 21st cake brings in \$29.50, but the bakery gives up 50 cents on each of the other 20 cakes, \$10 in all. This is why marginal revenue is below the price for a firm that sets its price.}
+\sol{(B). Marginal revenue is the extra revenue from one more unit, $\text{MR} = R(21) - R(20)$. Revenue from 20 cakes is $R(20) = 30 \times 20 = 600$. Revenue from 21 cakes is $R(21) = 29.50 \times 21 = 619.50$. So $\text{MR} = 619.50 - 600 = 19.50$. The 21st cake itself brings in \$29.50. But to sell it, the bakery takes 50 cents less on each of the other 20 cakes, which costs it $0.50 \times 20 = 10$. That is why marginal revenue, \$19.50, is below the price, \$29.50.}
 
 \mcq{Which seller is likely to face the most elastic demand?}
   {The only gas station for 60 miles along a desert highway.}
   {A drug company selling a patented medicine that has no alternative.}
   {A singer selling concert tickets to fans who would not miss the show.}
   {One of ten coffee carts on the same block, all selling similar coffee.}
-\sol{(D). Demand is more elastic when buyers have close substitutes. If one cart raises its price a little, many of its buyers walk to the next cart, so it loses a large share of its sales. The buyers of the other three sellers have nowhere else to go, so they keep buying when the price rises.}
+\sol{(D). Demand is elastic when a small rise in the price loses a seller a large share of its buyers. That happens when buyers have close substitutes. The ten carts sell similar coffee on the same block, so if one cart raises its price, its buyers can walk a few steps to another cart. In (A), (B), and (C) buyers have no close substitute: the next gas station is 60 miles away, the medicine has no alternative, and the fans want that singer. Those buyers keep buying when the price rises, so demand is less elastic.}
 
 \mcq{Many sellers offer the same T-shirts at a street market. At a price of \$12, buyers want 80 shirts and sellers offer 50. What do we expect to happen?}
   {The price falls, since sellers want to sell more shirts.}
   {The price stays at \$12, since 50 shirts are sold at that price.}
   {The price rises until buyers want exactly what sellers offer.}
   {The price rises until all 80 buyers get a shirt.}
-\sol{(C). At \$12 there is excess demand of $80 - 50 = 30$ shirts. Buyers who go without would pay more, so the price rises. As it rises, sellers offer more shirts and some buyers decide a shirt is no longer worth it. The price stops rising when buyers want exactly what sellers offer, somewhere between 50 and 80 shirts, so not all 80 buyers end up with one.}
+\sol{(C). Compare the two quantities at \$12. Buyers want 80 shirts and sellers offer 50, so there is excess demand of $80 - 50 = 30$ shirts. Some buyers go without, and they would pay more than \$12 to get a shirt, so the price rises. As it rises, two things happen: sellers offer more shirts, and some buyers decide a shirt is no longer worth it. The price stops rising when buyers want exactly what sellers offer. That quantity is between 50 and 80 shirts, so (D) is wrong: not all 80 buyers get one.}
 
 \mcq{At the equilibrium of a competitive market there is no deadweight loss, but a firm that sets its own price creates one. Why?}
   {Price-takers sell until the price equals marginal cost. A price-setting firm stops earlier, with its price above marginal cost.}
   {Sellers in a competitive market have lower costs.}
   {A price-setting firm sells more units than is efficient.}
   {Buyers in a competitive market have a higher willingness to pay.}
-\sol{(A). A price-taker sells every unit that costs less than the price, so every unit worth more than it costs is sold. A price-setting firm stops where $\text{MR} = \text{MC}$, since selling more would mean a lower price on every unit. Its price is above marginal cost, so some buyers who value the good at more than its cost go without. The surplus lost on those trades is the deadweight loss.}
+\sol{(A). A price-taker can sell any amount at the going price, so it sells every unit whose marginal cost is below the price and stops where $P = \text{MC}$. Every unit worth more to a buyer than it costs is then sold, so there is no deadweight loss. A price-setting firm is different. To sell one more unit it has to lower its price on every unit, so its marginal revenue is below its price. It stops where $\text{MR} = \text{MC}$, and there its price is above MC. Some buyers value the good at more than MC but at less than the price, so they do not buy. The surplus lost on those sales is the deadweight loss.}
 
 \mcq{Over a year, the price of avocados rises and the quantity sold falls. Which change explains both?}
   {A new diet makes more people want avocados.}
   {A health scare makes fewer people want avocados.}
   {A new fertilizer lowers the cost of growing avocados.}
   {A drought raises the cost of growing avocados.}
-\sol{(D). A shift in demand moves the price and the quantity in the same direction, and a shift in supply moves them in opposite directions. Here they move in opposite directions, so supply shifted, and since the price rose, it shifted left: growing avocados became more costly. With (A) both would rise, with (B) both would fall, and with (C) the price would fall and the quantity would rise.}
+\sol{(D). Ask which curve shifted. When demand shifts, the price and the quantity move in the same direction: both rise or both fall. When supply shifts, they move in opposite directions. Here the price rises and the quantity falls, so supply shifted. It shifted left, since less is sold at a higher price. A drought raises growers' costs, and that shifts supply left. (A) and (B) are shifts in demand. (C) lowers costs, which shifts supply right and lowers the price.}
 
 \mcq{After a storm, a city caps the price of a case of bottled water at \$2, below the equilibrium price of \$3. At \$2, sellers offer 300 cases and buyers want 500. What happens?}
   {300 cases are sold, and some gains from trade are lost.}
   {500 cases are sold, since more buyers want water at \$2.}
   {400 cases are sold, halfway between the two quantities.}
   {300 cases are sold, and total surplus rises, since buyers pay less.}
-\sol{(A). Nobody can be made to sell, so the quantity sold is what sellers offer at \$2, 300 cases, and buyers who want the other 200 go without. At the equilibrium more than 300 cases were sold, and each of those extra cases was worth more to a buyer than it cost to supply. Those trades no longer happen, so there is a deadweight loss. Buyers who get water at \$2 gain, but total surplus falls.}
+\sol{(A). At the capped price of \$2, sellers offer 300 cases and buyers want 500. Nobody can be made to sell, so the quantity sold is the smaller of the two, 300 cases. Without the cap, at \$3, more than 300 cases were sold. Each of those extra cases was worth more to its buyer than it cost to supply, and under the cap it is no longer sold. The surplus lost on those cases is a deadweight loss. So total surplus falls, which rules out (D).}
 
 \mcq{A state puts a \$3 tax on each gallon of paint, paid by sellers. Before the tax, a gallon sold for \$20. With the tax, buyers pay \$22 and sellers keep \$19. Who bears more of the tax, and why?}
   {Sellers, since the law says they pay it.}
   {Buyers. They bear \$2 of the \$3, since they respond less to the price.}
   {Buyers and sellers bear it equally, since every sale has one of each.}
   {Buyers. They bear all \$3, since the price they pay went up.}
-\sol{(B). Buyers pay $22 - 20 = 2$ more than before, and sellers keep $20 - 19 = 1$ less, so buyers bear two thirds of the tax. Who hands the money to the state does not matter. The side that responds less to the price bears more: here buyers keep buying paint when it gets more expensive, so sellers can pass most of the tax on to them.}
+\sol{(B). Compare each side's price with the \$20 before the tax. Buyers now pay \$22, which is $22 - 20 = 2$ more. Sellers now keep \$19, which is $20 - 19 = 1$ less. The two add up to the \$3 tax, and buyers bear \$2 of it. The law says sellers pay the tax, but that does not decide who bears it. What decides it is how much each side responds to the price. Buyers respond less here: they keep buying paint when it costs more, so sellers can pass most of the tax on to them.}
 
 \mcq{A company offers to spray a neighborhood for mosquitoes if the residents pay for it. Spraying protects every house, whether or not its owner paid. What is likely to happen?}
   {Every resident pays, since every house benefits.}
   {The company charges each house and covers its costs.}
   {Many do not pay, hoping the others will, so it may not happen.}
   {Too much spraying is done, since residents ignore its cost.}
-\sol{(C). Nobody can be kept from benefiting, and one more protected house costs nothing extra, so the spraying is a pure public good. Each resident would rather let the others pay and be protected anyway. This is the free-rider problem. If enough residents think this way, the company cannot cover its costs and does not spray. This is why goods like this are usually paid for with taxes, which nobody can opt out of.}
+\sol{(C). The spraying has the two features of a pure public good. It is non-rival: protecting one more house costs nothing extra. It is non-excludable: a house is protected whether or not its owner paid. So each resident can get the benefit without paying, and would rather let the others pay. This is the free-rider problem. If many residents do this, the company does not collect enough to cover its costs, and the spraying may not happen, even though the residents would be better off with it. This is why pure public goods are usually paid for with taxes.}
 
 \mcq{A store pays its salespeople a fixed wage and cannot watch them all day. Why might it switch to paying part of their pay as a commission on what they sell?}
   {To pay its salespeople less in total.}
   {To give them a reason to work hard when nobody is watching.}
   {Because salespeople know the products better than the store.}
   {Because the store can easily see how hard each salesperson works.}
-\sol{(B). How hard a salesperson works is a hidden action: the store cannot see it. On a fixed wage, working hard is tiring and pays the same, so a salesperson has little reason to do it. A commission gives the salesperson a stake in the outcome: part of the pay now depends on the result, so they share in what their effort brings in. A deductible in insurance works the same way.}
+\sol{(B). The store cannot see how hard a salesperson works, so effort is a hidden action. On a fixed wage, the salesperson is paid the same whether they work hard or not, and working hard is tiring, so they have little reason to do it. With a commission, each sale raises their own pay. That gives them a stake in the outcome, and so a reason to work hard when nobody is watching. A deductible in insurance works the same way.}
 
 \mcq{Half the used bikes on a website are good, and half have hidden problems. Owners of good bikes accept \$240 or more, and buyers would pay up to \$300. For bad bikes, the numbers are \$60 and \$100. Buyers cannot tell them apart. What happens?}
   {Only bad bikes are sold, since buyers will pay at most \$200.}
   {All the bikes sell for \$200, the average value.}
   {Only good bikes are sold, since those are the ones buyers want.}
   {Good bikes sell for \$300 and bad bikes for \$100.}
-\sol{(A). A buyer has one chance in two of getting each kind, so the most they will pay is the average value, $\tfrac{1}{2} \times 300 + \tfrac{1}{2} \times 100 = 200$. That is less than the \$240 the owner of a good bike needs, so good bikes are not offered. Buyers work out that only bad bikes are left and pay at most \$100. Every good bike is worth more to a buyer than to its owner, but none is sold. This is adverse selection.}
+\sol{(A). Start with what a buyer will pay. A buyer cannot tell the bikes apart, so there is one chance in two of getting a good bike, worth \$300 to them, and one chance in two of getting a bad one, worth \$100. The most they will pay is the average value: $\tfrac{1}{2} \times 300 + \tfrac{1}{2} \times 100 = 200$. Now look at the owners. The owner of a good bike needs at least \$240, so at \$200 they do not sell. Only bad bikes are offered. Buyers work this out and pay at most \$100. Good bikes are worth more to buyers than to their owners, but none is sold. This is adverse selection.}
 
 \end{enumerate}
 
@@ -132,38 +137,61 @@ where $P$ is the price of a hoodie and $Q$ is hoodies sold per week. Each hoodie
 
 \qpart{a}{2} What are the shop's profit-maximizing quantity and price? Mark that point, $E$, on the demand curve, and explain how you found it.
 \ifsolutions\else\vspace{\stretch{3}}\fi
-\sol{100 hoodies at \$50. One more hoodie raises profit as long as it adds more to revenue than to cost, so the shop sells up to the point where MR meets MC, at 100 hoodies. The price that sells 100 hoodies is on the demand curve straight above: $P = 70 - 100/5 = 50$. So $E$ is at 100 hoodies and \$50.}
+\sol{100 hoodies at \$50. Each extra hoodie raises profit as long as its marginal revenue is above its marginal cost, so the shop sells up to the quantity where $\text{MR} = \text{MC}$. On the graph, the dashed MR line crosses the MC line at 100 hoodies. To find the price, go straight up from 100 hoodies to the demand curve, which gives the highest price at which 100 hoodies sell: $P = 70 - 100/5 = 50$. So point $E$ is on the demand curve at 100 hoodies and \$50.}
 
 \qpart{b}{2} On the graph, shade and label the consumer surplus, the producer surplus, and the deadweight loss. Then calculate the consumer surplus and the producer surplus.
 \ifsolutions\else\vspace{\stretch{3}}\fi
-\sol{See the graph above. Consumer surplus is the triangle between the demand curve and the \$50 price, out to 100 hoodies: what buyers would have paid above the price. Producer surplus is the rectangle between the price and the \$30 marginal cost, out to 100 hoodies: what the shop earns above its cost. The deadweight loss is the triangle between the demand curve and marginal cost, from 100 to 200 hoodies: hoodies worth more to buyers than they cost to make, which are not sold at \$50.
-\[ \text{CS} = \tfrac{1}{2} \times Q^* \times (P_0 - P^*) = \tfrac{1}{2} \times 100 \times (70 - 50) = 1{,}000, \]
-\[ \text{PS} = (P^* - \text{MC}) \times Q^* = (50 - 30) \times 100 = 2{,}000. \]
-Buyers gain \$1,000 a week and the shop \$2,000 a week.}
+\sol{See the graph above. All three areas are read at the shop's choice, 100 hoodies at \$50.
+
+Consumer surplus is what buyers would have paid above the \$50 they do pay. It is the triangle below the demand curve and above the \$50 price line, from 0 to 100 hoodies.
+
+Producer surplus is what the shop earns above its cost on each hoodie. It is the rectangle between the \$50 price line and the MC line at \$30, from 0 to 100 hoodies.
+
+The deadweight loss is the surplus lost on hoodies that are worth more to buyers than the \$30 they cost but are not sold. It is the triangle below the demand curve and above the MC line, from 100 hoodies to 200, where the demand curve meets MC.
+
+For the consumer surplus, the base of the triangle is the 100 hoodies sold, and its height runs from the \$50 price up to \$70, where the demand curve starts:
+\[ \text{CS} = \tfrac{1}{2} \times Q^* \times (P_0 - P^*) = \tfrac{1}{2} \times 100 \times (70 - 50) = 1{,}000. \]
+For the producer surplus, the rectangle is 100 hoodies wide, and its height is the \$20 between the price and MC:
+\[ \text{PS} = (P^* - \text{MC}) \times Q^* = (50 - 30) \times 100 = 2{,}000. \]}
 
 \ifsolutions\else\clearpage\fi
-\qpart{c}{2} Suppose instead that Campus Threads acted as a price-taker, like a seller in a competitive market: it took the price as given, ignoring that selling more hoodies lowers the price. Where would it stop? What would the price and the quantity sold be? Compare them with the shop's choice in part (a), and explain the difference.
+\qpart{c}{2} Now suppose Campus Threads were not the only seller, but one of many shops in a competitive market, each a price-taker with the same \$30 marginal cost. What would the price and the quantity sold in the market be? Compare them with the shop's choice in part (a).
 \ifsolutions\else\vspace{\stretch{1}}\fi
-\sol{A price-taker keeps selling as long as the price is above its marginal cost, since each extra hoodie adds the price to its revenue. So it stops where the price equals marginal cost, \$30. At \$30, buyers want $Q = 350 - 5 \times 30 = 200$ hoodies: point C on the graph, where demand meets MC. The shop charges \$50 and sells only 100, because to sell more it would have to lower the price on every hoodie, so it stops where MR meets MC. As a price-taker, the shop would charge a lower price and sell twice as many hoodies. Every hoodie worth more than its \$30 cost is sold, so there is no deadweight loss.}
+\sol{A price-taker takes the market price as given and sells every hoodie that costs less than the price, so it stops where $P = \text{MC}$. With many such shops, the market price is \$30. To find the quantity, put \$30 into the demand curve: $Q = 350 - 5 \times 30 = 200$ hoodies. On the graph this is point C, where the demand curve meets the MC line.
 
-\qpart{d}{2} At \$50, the price elasticity of demand for the shop's hoodies is 2.5. Calculate the shop's markup at \$50. What does an elasticity of 2.5 mean in words, and how does it fit the markup rule?
+Now compare with part (a). On its own, Campus Threads charges \$50 and sells 100 hoodies, because selling more would mean a lower price on every hoodie. So the competitive market has a lower price, \$30 against \$50, and sells twice as many hoodies, 200 against 100. Every hoodie worth more than its \$30 cost is sold, so there is no deadweight loss.}
+
+\qpart{d}{2} Calculate the markup in each case, in part (a) and in part (c). Using the markup rule, what does each markup tell you about how sensitive to the price the buyers of each seller are?
 \ifsolutions\else\vspace{\stretch{1}}\fi
-\sol{
-\[ \text{Markup} = \frac{P - \text{MC}}{P} = \frac{50 - 30}{50} = 0.4. \]
-So 40\% of the price is above the cost of a hoodie. An elasticity of 2.5 means that a 1\% rise in the price lowers the quantity of hoodies demanded by 2.5\%. It is above 1, so demand is elastic. The markup rule says that at the profit-maximizing price the markup equals $1/\varepsilon = 1/2.5 = 0.4$, the markup we found, so the \$50 price follows the rule.}
+\sol{The markup is the margin, $P - \text{MC}$, as a share of the price:
+\[ \text{Markup in (a)} = \frac{P - \text{MC}}{P} = \frac{50 - 30}{50} = 0.4, \qquad \text{Markup in (c)} = \frac{P - \text{MC}}{P} = \frac{30 - 30}{30} = 0. \]
+In part (a), the margin is \$20 on a \$50 hoodie, so 40\% of the price is margin. As the only seller, Campus Threads can charge this markup. In part (c), the price equals marginal cost, so there is no margin and the markup is zero. A shop in a competitive market cannot charge a markup: if it charged more than the others, its buyers would go to them.
 
-\qpart{e}{2} The university now licenses a second shop to print the same logo. Does demand for Campus Threads' hoodies become more elastic or less elastic? Explain why. If the elasticity becomes 4, use the markup rule to find the shop's new price.
-\ifsolutions\else\vspace{\stretch{1.3}}\fi
-\sol{More elastic. Before, a student who wanted a hoodie with the logo had to buy it from Campus Threads or go without. Now there is a close substitute next door, so if Campus Threads raises its price, many of its buyers go to the other shop. With an elasticity of 4, the markup rule gives a markup of $1/4 = 0.25$, so
-\[ \frac{P - 30}{P} = 0.25 \quad\Longrightarrow\quad P - 30 = 0.25P \quad\Longrightarrow\quad 0.75P = 30 \quad\Longrightarrow\quad P = 40. \]
-The price falls from \$50 to \$40, though the cost of a hoodie has not changed: the shop has less market power, so it sets a lower markup.}
+The markup rule says the markup equals $1/\varepsilon$, where $\varepsilon$ is the price elasticity of demand. So a markup tells us how sensitive a seller's buyers are to its price. For Campus Threads, $0.4 = 1/\varepsilon$ gives $\varepsilon = 1/0.4 = 2.5$: a 1\% rise in its price loses it 2.5\% of its sales. For a price-taker, a markup of zero means the elasticity is as large as it can be: even a slightly higher price loses all its buyers.}
 
-\ifsolutions\par\vspace{16pt}\else\sheet{Sheet 3 of 3. Show your work and explain your answers.}\fi
+\qpart{e}{2} The price of blank hoodies rises, so the marginal cost of a hoodie rises from \$30 to \$50. On the graph below, a copy of the one on the front, draw the new MC line. With Campus Threads as the only shop, as in part (a), find its new price and quantity, and calculate its new markup. Is the markup higher or lower than the one you found for the shop in part (d)? Explain the intuition.
+\begin{center}
+\ifsolutions
+\includegraphics[width=0.6\linewidth, alt={A copy of the graph on the front with the answer drawn: price from 0 to 70 dollars a hoodie on the vertical axis with gridlines every 10 dollars, and hoodies a week from 0 to 350 on the horizontal axis with gridlines every 50. Demand falls in a straight line from 70 dollars at zero hoodies to zero dollars at 350, and the dashed marginal revenue line falls from the same point to zero at 175. The old marginal cost line at 30 dollars is drawn light, and a new marginal cost line, labelled New MC, is flat at 50 dollars. A dot marks where the marginal revenue line meets the new marginal cost line, at 50 hoodies. Straight above it, point E prime is on the demand curve at 50 hoodies and 60 dollars, with dashed guides to both axes.}]{figures/hoodies-cost-key.pdf}
+\else
+\includegraphics[width=0.62\linewidth, alt={A copy of the graph on the front: a plotting grid, price from 0 to 70 dollars a hoodie on the vertical axis with gridlines every 10 dollars, and hoodies a week from 0 to 350 on the horizontal axis with gridlines every 50. Demand falls in a straight line from 70 dollars at zero hoodies to zero dollars at 350. A dashed marginal revenue line falls twice as steeply from the same point, reaching zero at 175. Marginal cost is a flat line at 30 dollars. Nothing is marked.}]{figures/hoodies.pdf}
+\fi
+\end{center}
+\ifsolutions\else\vspace{\stretch{1.2}}\fi
+\sol{See the graph above. The new MC line is horizontal at \$50.
+
+Campus Threads still sells where $\text{MR} = \text{MC}$. Its MR line has not moved, and it meets the new MC line at 50 hoodies. The price is on the demand curve straight above: $P = 70 - 50/5 = 60$ (point E$'$). So it now sells 50 hoodies at \$60, and
+\[ \text{Markup} = \frac{P - \text{MC}}{P} = \frac{60 - 50}{60} = \frac{1}{6} \approx 0.17. \]
+The markup is lower than the 0.4 in part (d). The cost of a hoodie rose by \$20, but the shop raised its price by only \$10, so its margin fell from $50 - 30 = 20$ to $60 - 50 = 10$ dollars a hoodie. It does not pass on the whole \$20 because each rise in its price loses it buyers: at \$70 it would sell nothing.
+
+At the higher price, its buyers are also more sensitive to the price. A \$1 rise still loses 5 hoodies, but that is now 5 out of 50, a larger share of its sales than 5 out of 100. By the markup rule, more price-sensitive buyers mean a lower markup: with a markup of $1/6$, the elasticity is now 6, up from 2.5.}
+
+\ifsolutions\clearpage\else\sheet{Sheet 3 of 3. Show your work and explain your answers.}\fi
 \section{Part 3: Long-Form Question \pts{10}}
 
 \subsection{A Quarry and an Inn}
 
-A quarry sits next to a country inn. Blasting at the quarry covers the inn in dust and noise, which costs the inn guests. That cost falls on the inn, not on the quarry. We assume gravel cannot be dug without the blasting. The quarry sells gravel at the market price of \$90 a truckload, and it can sell any amount at that price. Each graph in this question shows that price, the quarry's marginal private cost (MPC) of a truckload, and the marginal social cost (MSC), which adds what that truckload costs the inn. The graphs are copies of one another, so that nothing you mark sits on top of something else: use the copy each part names.
+A quarry sits next to a country inn. Blasting at the quarry covers the inn in dust and noise, which costs the inn guests. That cost falls on the inn, not on the quarry. We assume gravel cannot be dug without the blasting. The quarry is a price-taker, so it takes the market price of gravel, \$90 a truckload, as given. Each graph in this question shows that price, the quarry's marginal private cost (MPC), and the marginal social cost (MSC), which adds the cost of each unit to the inn. The graphs are copies of one another, so that nothing you mark sits on top of something else: use the copy each part names.
 
 % Heading and graph in one box, so the heading never sits alone at the foot of a page.
 \par\vspace{4pt}
@@ -178,15 +206,22 @@ A quarry sits next to a country inn. Blasting at the quarry covers the inn in du
 \end{minipage}\par}
 \vspace{4pt}
 
-\qpart{a}{2} On Graph 1, mark the quantity the quarry chooses if it thinks only about its own profit as point $A$. How many truckloads is that, and why does the quarry stop there?
+\qpart{a}{2} On Graph 1, mark the quarry's private choice, the output it chooses if it thinks only about its own profit, as point $A$. How many truckloads is that, and why does the quarry stop there?
 \ifsolutions\else\vspace{\stretch{1}}\fi
-\sol{120 truckloads, where the price meets the MPC line. Each truckload up to 120 sells for more than it costs the quarry, so it adds to the quarry's profit, and each one after 120 would cost the quarry more than the \$90 it brings in. The quarry does not count the cost to the inn, because the inn bears it.}
+\sol{120 truckloads. On Graph 1, find where the price line at \$90 meets the MPC line. That is at 120 truckloads, point $A$. This is the quarry's private choice because the quarry compares the price, its marginal benefit from one more unit, with its marginal private cost, and produces up to the point where $P = \text{MPC}$. Each unit before $A$ adds to its profit, since the price is above its MPC. Each unit after $A$ would lose it money, since its MPC is above the price. So it stops at $A$. The dust and noise do not enter this choice, because their cost falls on the inn.}
 
-\qpart{b}{2} On Graph 1, mark the Pareto-efficient quantity as point $B$. How many truckloads is that? Explain why the quarry's choice at $A$ is not Pareto efficient.
+\qpart{b}{2} On Graph 1, mark the Pareto-efficient output as point $B$. How many truckloads is that? Explain why the quarry's private choice at $A$ is not Pareto efficient.
 \ifsolutions\else\vspace{\stretch{1.3}}\fi
-\sol{60 truckloads, where the price meets the MSC line. The price is what buyers pay for one more truckload, so it is what that truckload is worth. Every truckload from 60 to 120 costs society more than the \$90 it is worth: the 120th, for example, costs the quarry \$90 and the inn another \$60. Cutting those truckloads would save the inn more than the quarry would lose, so the inn could make up the quarry's loss and still be better off. That is why $A$ is not Pareto efficient. At $B$, the last truckload costs society exactly the \$90 it is worth.}
+\sol{60 truckloads. On Graph 1, find where the price line meets the MSC line. That is at 60 truckloads, point $B$.
+
+To see why $A$ is not Pareto efficient, take the 120th unit. At 120 truckloads the MPC line is at \$90 and the MSC line is at \$150. The quarry earns almost nothing on this unit, since the price only just covers its MPC. But the unit costs the inn $\text{MSC} - \text{MPC} = 150 - 90 = 60$ dollars. If the quarry produced 119 units instead, the inn would save \$60, and it could pay the quarry part of that. Both would be better off, so $A$ is not Pareto efficient.
+
+The same deal works for each unit down to $B$. There the price, which we can think of as the marginal social benefit, equals the marginal social cost: $P = \text{MSC}$. Producing 120 where 60 would be efficient is overproduction.}
 
 \ifsolutions\par\vspace{4pt}\else\clearpage\fi
+% The note and the two copies in one box, so the note never sits alone at the foot of a page.
+\noindent\begin{minipage}{\linewidth}
+\noindent Graphs 2 and 3 are copies of Graph 1.\par\vspace{2pt}
 \noindent
 \begin{minipage}[t]{0.48\linewidth}\centering
 {\small\bfseries Graph 2}\par\vspace{2pt}
@@ -204,15 +239,18 @@ A quarry sits next to a country inn. Blasting at the quarry covers the inn in du
 \includegraphics[width=\linewidth, alt={Graph 3, a plotting grid: dollars a truckload from 0 to 180 on the vertical axis with gridlines every 30 dollars, and truckloads a week from 0 to 140 on the horizontal axis with gridlines every 20. A horizontal line at 90 dollars is labelled Price. The MPC line rises in a straight line from 30 dollars at zero truckloads to 60 dollars at 60 truckloads and 90 dollars at 120. The MSC line starts at the same 30 dollars and rises twice as fast, to 90 dollars at 60 truckloads and 150 dollars at 120. Nothing is marked.}]{figures/quarry.pdf}
 \fi
 \end{minipage}\par
+\end{minipage}\par
 
-\qpart{c}{2} On Graph 2, mark $A$ again and shade the total external cost of the quarry's choice at $A$. In a sentence, what does this area add up?
+\qpart{c}{2} On Graph 2, mark $A$ again and shade the total external cost of the quarry's private choice. In a sentence, what does this area add up?
 \ifsolutions\else\vspace{\stretch{1}}\fi
-\sol{See Graph 2 above. The marginal external cost of a truckload is the gap between the MSC line and the MPC line. The total external cost adds that gap up over every truckload the quarry sells, so it is the triangle between the two lines from zero out to $A$: the whole cost the quarry's choice puts on the inn.}
+\sol{See Graph 2 above. First mark $A$ at 120 truckloads on the price line. The external cost of a unit is the gap between the MSC line and the MPC line at that unit: it is what that unit costs the inn. The total external cost adds up this gap over each of the 120 units the quarry sells. On the graph, that is the triangle between the MPC line and the MSC line, from zero, where the two lines start together, out to 120 truckloads.}
 
 \qpart{d}{2} On Graph 3, mark $A$ again and shade the quarry's profit at $A$. In a sentence, what does this area add up?
 \ifsolutions\else\vspace{\stretch{1}}\fi
-\sol{See Graph 3 above. On each truckload the quarry earns the price minus its MPC, so its profit adds up that gap over every truckload it sells: the triangle between the price line and the MPC line, from zero out to $A$.}
+\sol{See Graph 3 above. First mark $A$ at 120 truckloads on the price line. On each unit, the quarry earns the price minus its MPC, which is the gap between the price line and the MPC line at that unit. Its profit adds up this gap over each of the 120 units it sells. On the graph, that is the triangle below the price line and above the MPC line, from zero out to 120 truckloads.}
 
 \qpart{e}{2} The county puts a Pigouvian tax on each truckload. How large should the tax be, and how many truckloads does the quarry then sell? Explain.
 \ifsolutions\else\vspace{\stretch{1.4}}\fi
-\sol{The tax should equal the marginal external cost at the efficient quantity, $B$. At 60 truckloads the MSC is \$90 and the MPC is \$60, so the MEC is $90 - 60 = 30$ and the tax is \$30 a truckload. The quarry then keeps $90 - 30 = 60$ dollars from each truckload, and it sells up to the point where that equals its MPC: 60 truckloads. The tax makes the quarry count the cost it puts on the inn, so it chooses $B$ on its own.}
+\sol{A Pigouvian tax is a tax on each unit equal to the MEC at the efficient output. The efficient output is $B$, 60 truckloads. At 60 truckloads the MSC line is at \$90 and the MPC line is at \$60, so $\text{MEC} = \text{MSC} - \text{MPC} = 90 - 60 = 30$, and the tax is \$30 a truckload.
+
+With the tax, the quarry keeps $90 - 30 = 60$ dollars a unit. It produces up to the point where that equals its MPC, and the MPC line is at \$60 at 60 truckloads. So the quarry now chooses 60 truckloads, the efficient output. The tax makes it count the cost it puts on the inn.}
