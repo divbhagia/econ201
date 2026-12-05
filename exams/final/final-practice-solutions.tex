@@ -1,0 +1,20 @@
+% !TEX program = lualatex
+% ECON 201, Final Practice Exam: Solutions. The content is in final-practice-content.tex.
+% Build from the course root:
+%   latexmk -lualatex -cd exams/final/final-practice-solutions.tex && latexmk -c -cd exams/final/final-practice-solutions.tex
+\DocumentMetadata{
+  pdfstandard=UA-2,
+  pdfversion=2.0,
+  lang=en-US,
+  tagging=on
+}
+\documentclass[11pt]{article}
+\input{../midterm1/exam-style}
+% One accent throughout (Div, 2026-12-04): the rust, #8F4100.
+\colorlet{accent}{accentdark}
+\hypersetup{pdftitle={ECON 201 Final Practice Exam: Solutions}, pdfauthor={Div Bhagia}}
+\pagestyle{plain}
+\solutionstrue
+\begin{document}
+\input{final-practice-content}
+\end{document}

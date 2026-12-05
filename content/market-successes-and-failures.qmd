@@ -7,6 +7,10 @@ format: html
 
 Materials are posted as we go. See the [Schedule](../schedule.qmd) for dates and assessments.
 
+<p class="lecture-links">
+<a class="btn btn-outline-primary" href="../notes/module5/notes-module5.pdf" target="_blank" rel="noopener" role="button" aria-label="Notes for this module, PDF (opens in a new tab)">Module notes (PDF)</a>
+</p>
+
 ::: {.lecture}
 <h2>Lecture 21: Bananas, fish, and cancer: Private vs. social value wedge</h2>
 

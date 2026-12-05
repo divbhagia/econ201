@@ -433,14 +433,14 @@ function Div(el)
   end
 end
 
--- The web deck colours a term inside an equation with \color{#BF5700}, which
+-- The web deck colours a term inside an equation with \color{#8f4100}, which
 -- MathJax reads as a CSS colour; xcolor does not, so point it at accent, and
 -- any other #RRGGBB at xcolor's HTML model.
 -- A label under a brace set as \style{font-size:90%}{\text{...}} (or 80%;
 -- MathJax has no \footnotesize) becomes \text{\small ...} (or \footnotesize).
 function Math(el)
   local t = el.text
-  t = t:gsub('\\color{#BF5700}', '\\color{accent}')
+  t = t:gsub('\\color{#8f4100}', '\\color{accent}')
   t = t:gsub('\\color{#(%x%x%x%x%x%x)}', '\\color[HTML]{%1}')
   t = t:gsub('\\style{font%-size:%s*80%%}{\\text{([^}]*)}}', '\\text{\\footnotesize %1}')
   t = t:gsub('\\style{font%-size:%s*90%%}{\\text{([^}]*)}}', '\\text{\\small %1}')

@@ -27,7 +27,7 @@ format: html
 .class-page table.idea-table { border: none; border-radius: 0; width: 100%; margin: 0; }
 .class-page .idea-table th, .class-page .idea-table td { text-align: left; vertical-align: top; border: none; border-radius: 0; border-bottom: 1px solid #dcdcdc; padding: 0.85rem 1.25rem 0.85rem 1rem; color: #393A3B; }
 .class-page .idea-table thead th { border-bottom: 1px solid #cfcfcf; font-size: 0.95rem; padding-top: 0.6rem; padding-bottom: 0.6rem; background-color: #FDF3EA !important; }
-.class-page .idea-table tbody th { width: 31%; font-weight: 700; border-left: 6px solid #BF5700; }
+.class-page .idea-table tbody th { width: 31%; font-weight: 700; border-left: 6px solid #8f4100; }
 .class-page .idea-table tbody tr:last-child th, .class-page .idea-table tbody tr:last-child td { border-bottom: none; }
 .class-page .idea-table ul { list-style: none; margin: 0; padding: 0; }
 .class-page .idea-table li { margin: 0 0 0.4rem 0; line-height: 1.35; }

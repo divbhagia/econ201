@@ -3,7 +3,7 @@
 // Fira Sans Condensed headings, Lato body, burnt orange accent.
 @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;600;700&family=Lato:wght@400;700&display=swap');
 
-$accent: #BF5700;
+$accent: #8f4100;
 $ink: #1a1a1a;
 $muted: #6b6b6b;
 
@@ -28,7 +28,7 @@ $presentation-font-size-root: 37px;
 // Slide headings: near-black with an accent rule. Orange is reserved for
 // emphasis and section dividers, which keeps contrast high on a projector.
 .reveal h2 {
-  color: #BF5700;
+  color: #8f4100;
   text-align: center;
   font-size: 1.42em;
   font-weight: 700;
@@ -93,7 +93,7 @@ $presentation-font-size-root: 37px;
 }
 .reveal .journey .arrow {
   font-size: 1.4em;
-  color: #BF5700;
+  color: #8f4100;
   line-height: 1;
   padding-bottom: 1.2em;
 }
@@ -130,7 +130,7 @@ $presentation-font-size-root: 37px;
   text-align: center;
 }
 .reveal .slides section.quarto-title-block h1.title {
-  color: #BF5700;
+  color: #8f4100;
   font-size: 1.42em;
   font-weight: 700;
   line-height: 1.15;
@@ -172,7 +172,7 @@ $presentation-font-size-root: 37px;
   color: #333;
   background: none;
   box-shadow: none;
-  border-left: 5px solid #BF5700;
+  border-left: 5px solid #8f4100;
   margin: 0.1em 0 0.5em 0.6em;
   padding: 0.1em 0 0.1em 0.7em;
   width: auto;
@@ -221,19 +221,17 @@ $presentation-font-size-root: 37px;
 // Boxed takeaway, for the sentence you want them to leave with.
 .reveal .takeaway {
   background: #FDF3EA;
-  border-left: 6px solid #BF5700;
+  border-left: 6px solid #8f4100;
   padding: 0.5em 0.8em;
   margin-top: 0.6em;
 }
 
 // Inline emphasis: *word* renders as accent-coloured bold, not italic.
 .reveal em {
-  color: #BF5700;
+  color: #8f4100;
   font-style: normal;
   font-weight: 700;
 }
-// On the cream takeaway panel the accent is only 4.19:1; use the darker orange.
-.reveal .takeaway em { color: #8f4100; }
 
 // Tighter list and table spacing, so a long list still fits at full size
 // rather than needing a smaller font on one slide.
@@ -274,7 +272,7 @@ $presentation-font-size-root: 37px;
   padding: 0.25em 0.4em;
 }
 // Header row bold (the default), first column bold in the accent (Div's call).
-.reveal .gridtable table td:first-child { color: #BF5700; font-weight: 700; }
+.reveal .gridtable table td:first-child { color: #8f4100; font-weight: 700; }
 // ::: {.gridtable .inkhead}: first column bold in ink, matching the header row.
 .reveal .gridtable.inkhead table td:first-child { color: inherit; }
 // A table in groups: ::: {.fixedtable .wide .grouptable}. A row whose only

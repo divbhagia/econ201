@@ -33,6 +33,13 @@ project:
     - exams/midterm2/midterm2-practice-a-solutions.pdf
     - exams/midterm2/midterm2-practice-b.pdf
     - exams/midterm2/midterm2-practice-b-solutions.pdf
+    # Module V notes and final exam materials, listed one by one for the same
+    # reason.
+    - notes/module5/notes-module5.pdf
+    - exams/final/final-study-guide.pdf
+    - exams/final/final-help-sheet.pdf
+    - exams/final/final-practice.pdf
+    - exams/final/final-practice-solutions.pdf
     # Writing assignment prompts, tagged and veraPDF checked
     - writing/writing1.pdf
     - writing/writing2.pdf

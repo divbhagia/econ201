@@ -1,0 +1,388 @@
+% !TEX program = lualatex
+% ECON 201, final exam study guide (Div, 2026-12-04). Parts I and II, which students
+% already reviewed for the midterms, get a shorter self-contained review: numbered
+% points that define each concept and apply it to an example, with references and
+% practice problems under each topic. Part I runs on its own firm, Rosa's burrito
+% truck (numbers and figures in figures/make_final.py); Part II reuses the Module IV
+% notes' egg market and figures. The third part (Lectures 21 to 24) is not in the
+% guide (Div, 2026-12-04): everything in the Module V notes is on the exam, and
+% page 1 sends students to those notes and to Practice 21 to 24. This repo is public: keep notes about the real
+% exam out of this file.
+% Build from the course root:
+%   latexmk -lualatex -cd exams/final/final-study-guide.tex && latexmk -c -cd exams/final/final-study-guide.tex
+\DocumentMetadata{
+  pdfstandard=UA-2,
+  pdfversion=2.0,
+  lang=en-US,
+  tagging=on
+}
+\documentclass[12pt]{article}
+\input{../midterm1/exam-style}
+% One accent throughout this guide (Div, 2026-12-04): the rust, #8F4100, in place of
+% the bright orange, for headings, rules, key terms, boxes, and links.
+\colorlet{accent}{accentdark}
+\hypersetup{pdftitle={ECON 201 Final Exam Study Guide}, pdfauthor={Div Bhagia}, colorlinks=true, linkcolor=accentdark, urlcolor=accentdark}
+\pagestyle{plain}
+
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2.5em}
+\geometry{margin=0.8in, top=0.7in, bottom=0.8in}
+\makeatletter
+\def\@listi{\leftmargin\leftmargini \topsep 2pt \partopsep 0pt \parsep 0pt \itemsep 2pt}
+\let\@listI\@listi
+\makeatother
+\setlength{\leftmargini}{1.5em}
+% Content flows without forced page breaks; this only stops a heading from sitting
+% alone at the foot of a page. Not \needspace, whose negative penalty pulls page
+% breaks to every heading (as in the module notes).
+% The outer test matters: when the last paragraph has just overflowed the page,
+% \pagetotal exceeds \pagegoal until TeX breaks the page, and a \newpage then
+% would strand the carried-over lines on a page of their own.
+\newcommand{\headroom}[1]{\par\ifdim\pagetotal<\pagegoal\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax\newpage\fi\fi}
+% Heading levels (Div, 2026-12-04): main sections in the dark accent over an accent
+% rule (18pt); numbered headings under a hairline (14pt). Both are in the rust.
+% A block is set by typography, not a box: a heading over a rule.
+\newcommand{\block}[1]{\headroom{6\baselineskip}\par\vspace{8pt}\noindent{\fontsize{18}{22}\selectfont\bfseries\color{accentdark}#1}\par\vspace{-5pt}\noindent{\color{accent}\rule{\linewidth}{0.8pt}}\par\vspace{1pt}}
+% A topic inside a part, then its reference line and its practice problems.
+% A numbered heading inside a part, with a line in the contents.
+\newcommand{\topic}[1]{\headroom{9\baselineskip}\par\vspace{10pt}\stepcounter{topicno}\phantomsection\addcontentsline{toc}{subsection}{\protect\numberline{\arabic{partno}.\arabic{topicno}}#1}\noindent{\color{rule}\rule{\linewidth}{0.5pt}}\par\vspace{-2pt}\noindent{\fontsize{14}{17}\selectfont\bfseries\color{accentdark}\arabic{partno}.\arabic{topicno}\enspace #1}\par\vspace{1pt}}
+% A part, or the closing section: a new page, and a line in the contents.
+\newcommand{\partblock}[2]{\clearpage\phantomsection\label{#2}\addcontentsline{toc}{section}{#1}\block{#1}}
+\newcommand{\reference}[1]{\noindent\textbf{Reference:} #1\par}
+\newcommand{\practice}[1]{\noindent\textbf{Practice:} #1\par\vspace{1pt}}
+% A key term: bold, in the rust (Div, 2026-12-04, tried it without bold and went back).
+\newcommand{\kw}[1]{\textbf{\textcolor{accent}{#1}}}
+
+% Links into the course site.
+\newcommand{\site}{https://dbhagia.com/econ201}
+\newcommand{\lecl}[2]{\href{\site/slides/lecture#1.html}{#2}}
+\newcommand{\pr}[3]{\href{\site/practice/practice#1.html\##2}{#3}}
+\newcommand{\mc}[2]{\href{\site/practice/practice#1.html\#multiple-choice}{#2}}
+% A practice page itself: page number, link text.
+\newcommand{\pg}[2]{\href{\site/practice/practice#1.html}{#2}}
+
+% One level of headings inside a part (Div, 2026-12-04): four or five numbered
+% headings, 1.1, 1.2, ..., each followed by its pointers. The first number is the part.
+\newcounter{partno}
+\newcounter{topicno}[partno]
+\newcommand{\newpart}{\stepcounter{partno}}
+% Pointers under a numbered heading sit close to it.
+\AddToHook{env/itemize/before}{\vspace{1pt}}
+
+% A numbered figure: scale, file, alt text, label, caption.
+\newcounter{nfig}
+\newcommand{\gfig}[5]{\par\vspace{4pt}{\centering\includegraphics[scale=#1, alt={#3}]{#2}\par}\refstepcounter{nfig}\label{fig:#4}{\centering\small\color{muted}Figure \thenfig: #5\par}\vspace{4pt}}
+\newcommand{\eggs}{../../notes/module4/figures}
+\newcommand{\mill}{../../notes/module5/figures}
+
+\begin{document}
+
+\docheader{Final Exam Study Guide}{ECON 201}
+
+\block{Exam Logistics}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Monday, December 14, 1:00 to 2:50 PM. You will have 90 minutes for the exam.
+\item The exam is worth 30 points: ten multiple-choice questions at 1 point each, and two long-form questions at 10 points each. The sheets are graded separately and matched by CWID, so \textbf{write your name and your CWID, one digit per box, at the top of every sheet.}
+\item Closed book, closed notes. Bring a basic calculator. You will be given the help sheet, which is posted on the course website.
+\end{itemize}
+
+\block{What the Exam Covers}
+The final is cumulative, but to make things easier, it covers only selected topics. They come from three parts of the course, weighted equally:
+\begin{itemize}
+\item Firms as Price Setters: Lectures 5 to 7 and 9 to 12.
+\item Markets with Many Buyers and Sellers: Lectures 15 to 18 and 20.
+\item Market Successes and Failures: Lectures 21 to 24, everything in the Module V notes.
+\end{itemize}
+For the first two parts, the topics are the ones listed in the contents below. \textbf{You can skip} Lectures 1 to 4, 8, 13, 14, and 19. Within the lectures above, you can also skip returns to scale and economies of scale (Lecture 6), the slope formula for price elasticity (Lecture 7), and natural monopoly, market structures, and competition policy (Lecture 12).
+
+\block{What This Guide Covers}
+You reviewed the material in the first two parts once already for the midterms, so this guide gives a shorter review of them, focused on the topics on the final. Under each numbered heading, the pointers define each concept and then apply it to an example. For more detail, use the references listed under each topic, and for practice, do the problems listed there.
+
+The last part, Lectures 21 to 24, is not in this guide: everything in the \href{\site/notes/module5/notes-module5.pdf}{Module V notes} is on the exam, so the notes are your review for it. For practice, do the problems on \pg{21}{Practice 21}, \pg{22}{Practice 22}, \pg{23}{Practice 23}, and \pg{24}{Practice 24}.
+
+If you get stuck at any point or need help with the material, feel free to send me an email.
+
+% The contents list stays in one piece, on its own page.
+\clearpage
+\block{Contents}
+Click any title below to jump to that part of the guide.
+
+\vspace{2pt}
+% The entries only, as in the module notes: \tableofcontents would add a second heading.
+{\hypersetup{linkcolor=black}\setlength{\parskip}{0pt}\setcounter{tocdepth}{2}\makeatletter\@starttoc{toc}\makeatother}
+
+% =====================================================================
+\partblock{Part I: Firms as Price Setters}{part:1}
+\newpart
+
+We will use the following example through this part.
+
+\begin{panel}{Example: Rosa's Burrito Truck}
+Rosa sells burritos from a truck near campus, the only burrito truck around. She pays \$60 a day for the truck and her permit, and each burrito costs her \$4 in ingredients. At a price of $P$ dollars, she sells $Q = 120 - 10P$ burritos a day.
+\end{panel}
+
+\topic{The Demand Curve and Willingness to Pay}
+\reference{\lecl{5}{Lecture 5} and \lecl{7}{Lecture 7}; \href{\site/exams/midterm1/midterm1-study-guide.pdf\#page=7}{Midterm 1 study guide}, pages 7 to 10.}
+\practice{\pg{07}{Practice 7}: \pr{07}{nadias-kayak-rentals}{\#1(a)}.}
+
+\begin{itemize}
+\item A firm's \kw{demand curve} shows how much it sells at each price. The higher the price, the less it sells, so the curve always slopes downward: this is the \kw{law of demand}. In our example, the demand curve is $Q = 120 - 10P$, so at \$10, Rosa sells $Q = 120 - 10 \times 10 = 20$ burritos.
+\item We usually plot a demand curve with the price on the vertical axis. To do so, rearrange it to put $P$ on the left. In our example, $10P = 120 - Q$, so $P = 12 - Q/10$. It is a straight line, so two points are enough to plot it: $P = 12$ at $Q = 0$, and $P = 0$ at $Q = 120$, as in Figure~\ref{fig:burritos-demand}.
+\end{itemize}
+
+\gfig{0.6}{figures/burritos-demand.pdf}{A graph with price P from 0 to 12 dollars on the vertical axis, with a labelled tick every 2 dollars, and quantity Q from 0 to 120 burritos on the horizontal, with a labelled tick every 20. A straight demand line falls from 12 dollars at zero burritos to zero dollars at 120 burritos. A point on the line at 20 burritos and 10 dollars, with dashed guides to both axes, is labelled 20th buyer, WTP equals 10 dollars.}{burritos-demand}{Rosa's demand curve. Its height at 20 burritos is the 20th buyer's willingness to pay.}
+
+\begin{itemize}
+\item A buyer's \kw{willingness to pay} (WTP) is the most they would pay for a good, and a buyer buys only if their WTP is at least the price. The height of the demand curve at any quantity $Q$ is the WTP of the $Q$th buyer. In our example, the height at 20 burritos is $12 - 20/10 = \$10$, the point marked in Figure~\ref{fig:burritos-demand}. To see why this is the 20th buyer's WTP, note that at any price above \$10 this buyer does not buy, since Rosa sells fewer than 20 burritos. Only when the price falls to \$10 do they buy. So \$10 is the most they would pay, which is their willingness to pay.
+\end{itemize}
+
+\topic{The Firm's Costs}
+\reference{\lecl{6}{Lecture 6}; \href{\site/exams/midterm1/midterm1-study-guide.pdf\#page=7}{Midterm 1 study guide}, pages 7 to 10.}
+\practice{\pg{06}{Practice 6}: \pr{06}{denises-bakery}{\#1(a)}, \pr{06}{fixed-or-variable-and-for-how-long}{\#2(a)}, \mc{06}{MCQ1}.}
+
+\begin{itemize}
+\item A \kw{fixed cost} does not change with how much the firm produces. In our example, Rosa pays \$60 a day for the truck and permit whether she sells 10 burritos or 20, so \$60 is her fixed cost.
+\item A \kw{variable cost} changes with how much the firm produces. In our example, it is the \$4 of ingredients in each burrito: \$40 for 10 burritos, \$80 for 20, and $4Q$ for $Q$ burritos.
+\item The total cost in this case can be written as the \kw{cost function}:
+\[
+  C(Q) = 60 + 4Q.
+\]
+\item The \kw{marginal cost} (MC) is the cost of one more unit. In our example, 10 burritos cost $C(10) = 100$ and 11 cost $C(11) = 104$, so the 11th burrito adds \$4. The same is true at any quantity, so here the marginal cost stays constant at \$4.
+\end{itemize}
+
+\topic{Revenue and Profit}
+\reference{\lecl{5}{Lecture 5} and \lecl{9}{Lecture 9}; \href{\site/exams/midterm1/midterm1-study-guide.pdf\#page=7}{Midterm 1 study guide}, pages 7 to 10.}
+\practice{\pg{09}{Practice 9}: \pr{09}{sierra-bikes}{\#1(a)--(b)}, \pr{09}{marisols-cakes}{\#2(a)}.}
+
+\begin{itemize}
+\item \kw{Revenue} is the price times the quantity sold. For each quantity, the demand curve gives the price at which the firm can sell it, so we can calculate the revenue at each quantity.\footnote{We could just as well start from the price: at \$10, the demand curve gives $Q = 120 - 10 \times 10 = 20$ burritos. The price and the quantity are tied together by the demand curve, so choosing one is the same as choosing the other.} In our example, to sell 20 burritos, Rosa has to charge $P = 12 - 20/10 = 10$ dollars, so
+\[
+  R = P \times Q = 10 \times 20 = 200.
+\]
+\item \kw{Marginal revenue} (MR) is what one more unit adds to revenue. In our example, to sell a 20th burrito instead of stopping at 19, Rosa has to lower her price from $12 - 19/10 = 10.10$ dollars to \$10, so
+\[
+  \text{MR} = R(20) - R(19) = 10 \times 20 - 10.10 \times 19 = 200 - 191.90 = 8.10.
+\]
+\item \kw{Profit} is revenue minus cost. In our example, at 20 burritos, with the cost function from 1.2,
+\[
+  \text{Profit} = R - C(Q) = 200 - (60 + 4 \times 20) = 200 - 140 = 60.
+\]
+\item We can find the revenue, the marginal revenue, and the profit at any other quantity in the same way. Try it at 30, 40, 50, and 60 burritos, and check your answers against the table, which also shows Rosa's marginal cost from 1.2.
+\end{itemize}
+
+\begin{center}
+\tagpdfsetup{table/header-rows={1}}
+\begin{tabular}{@{}r r r r r r r@{}}
+\toprule
+\textbf{Quantity} & \textbf{Price} & \textbf{Revenue} & \textbf{MR} & \textbf{Cost} & \textbf{MC} & \textbf{Profit} \\
+\midrule
+20 & \$10 & \$200 & \$8.10 & \$140 & \$4 & \$60 \\
+30 & \$9 & \$270 & \$6.10 & \$180 & \$4 & \$90 \\
+40 & \$8 & \$320 & \$4.10 & \$220 & \$4 & \$100 \\
+50 & \$7 & \$350 & \$2.10 & \$260 & \$4 & \$90 \\
+60 & \$6 & \$360 & \$0.10 & \$300 & \$4 & \$60 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two things in the table are always true for a firm that sets its price:
+\begin{itemize}
+\item MR is less than the price. To sell one more unit, the firm has to lower its price, not just on that unit but on all the others too. So the extra unit brings in its price, minus what the firm now loses on the others. In our example, the 20th burrito sells for \$10 but adds only \$8.10, because the other 19 now sell for 10 cents less each.
+\item MR falls as the firm sells more. Each extra unit needs a lower price, and the price cut applies to more and more units. In our example, MR falls from \$8.10 at 20 burritos to \$0.10 at 60.
+\end{itemize}
+
+\topic{The Profit-Maximizing Choice}
+\reference{\lecl{9}{Lecture 9}; \href{\site/exams/midterm1/midterm1-study-guide.pdf\#page=7}{Midterm 1 study guide}, pages 7 to 10.}
+\practice{\pg{09}{Practice 9}: \pr{09}{sierra-bikes}{\#1(c)--(d)}, \pr{09}{marisols-cakes}{\#2(b)}, \pr{09}{sorting}{\#3}, \mc{09}{MCQ4 to MCQ8}. \href{\site/exams/midterm1/midterm1-practice.pdf}{Midterm 1 practice exam}: Part 3(a)--(b) (\href{\site/exams/midterm1/midterm1-practice-solutions.pdf}{solutions}).}
+
+\begin{itemize}
+\item A firm maximizes profit by producing the quantity at which profit is highest, the \kw{profit-maximizing quantity}, and charging the price at which buyers will buy that quantity, read off the demand curve. To find it, the firm compares marginal revenue with marginal cost. If $\text{MR} > \text{MC}$, producing one more unit adds more to revenue than to cost, so profit rises. If $\text{MR} < \text{MC}$, it adds more to cost than to revenue, so profit falls. So profit is maximized at the quantity where \kw{MR = MC}.
+\item In our example, the table in 1.3 shows this. Up to 40 burritos, MR is above the \$4 MC, so profit rises, and beyond 40 it is below, so profit falls. More exactly, the 40th burrito adds \$4.10, more than its cost, and the 41st adds only $R(41) - R(40) = 323.90 - 320 = 3.90$, less than its cost. So profit is highest at 40 burritos.
+\item We can also see this on a graph. Since MR is less than the price and falls as Rosa sells more, the MR curve lies below the demand curve and slopes down, as in panel (a) of Figure~\ref{fig:burritos}. Drawing it exactly takes some math, but it always looks like this. The profit-maximizing quantity is where the MR curve crosses the MC curve: 40 burritos. Once we have the quantity, the price is found on the demand curve at that quantity, not on the MR curve: go straight up to point E, \$8.
+\end{itemize}
+
+\gfig{0.6}{figures/burritos.pdf}{Two panels, each with price P from 0 to 12 dollars on the vertical axis, with a labelled tick every 2 dollars, and quantity Q from 0 to 120 burritos on the horizontal, with a labelled tick every 20. In both, a straight demand line falls from 12 dollars at zero to zero at 120 burritos, a dashed marginal revenue line falls from 12 dollars at zero to zero at 60 burritos, and a horizontal marginal cost line sits at 4 dollars. Point E is on the demand line at 40 burritos and 8 dollars, with dashed guides to both axes. Panel a, the profit-maximizing choice: a dot marks where the marginal revenue line crosses the marginal cost line, at 40 burritos and 4 dollars, directly below E. Panel b, surplus and deadweight loss: the triangle between the demand line and the 8 dollar price, out to 40 burritos, is shaded blue and labelled CS. The rectangle between 4 and 8 dollars, out to 40 burritos, is shaded orange and labelled PS. The triangle between 40 and 80 burritos, below the demand line and above the marginal cost line, is shaded grey and labelled DWL, with a dashed guide down to 80 burritos.}{burritos}{Rosa's burrito truck: (a) the profit-maximizing choice, and (b) the surpluses at that choice.}
+
+\topic{Surplus and Deadweight Loss}
+\reference{\lecl{10}{Lecture 10} and \lecl{11}{Lecture 11}; \href{\site/exams/midterm1/midterm1-study-guide.pdf\#page=13}{Midterm 1 study guide}, pages 13 and 14.}
+\practice{\pg{10}{Practice 10}: \pr{10}{sierra-bikes}{\#1}, \pr{10}{escape-hour}{\#2}, \mc{10}{MCQ1 to MCQ3, MCQ5}. \pg{11}{Practice 11}: \pr{11}{sierra-bikes}{\#1}, \pr{11}{escape-hour}{\#2}, \mc{11}{MCQ3, MCQ4, MCQ6}. \href{\site/exams/midterm1/midterm1-practice.pdf}{Midterm 1 practice exam}: MCQ8, Part 3(c)--(h) (\href{\site/exams/midterm1/midterm1-practice-solutions.pdf}{solutions}).}
+
+\begin{itemize}
+\item A sale creates gains for both sides, and \kw{surplus} measures them. A buyer's gain from a purchase is their WTP minus the price they pay. In our example, at \$8, the 20th buyer, whose WTP is \$10, gains $10 - 8 = 2$ dollars, and the 10th buyer, whose WTP is \$11, gains $11 - 8 = 3$ dollars.
+\item \kw{Consumer surplus} (CS) adds up these gains over all the buyers who buy. On the graph, each buyer's gain is the gap between the demand curve and the price at that buyer, so adding up the gaps from the first buyer to the 40th gives the area between the demand curve and the price. In our example, it is the blue triangle in panel (b) of Figure~\ref{fig:burritos}:
+\[
+  \text{CS} = \tfrac{1}{2} \times \text{base} \times \text{height} = \tfrac{1}{2} \times 40 \times (12 - 8) = 80.
+\]
+\item The firm's gain on each unit it sells is the price minus the marginal cost. In our example, Rosa gains $8 - 4 = 4$ dollars on every burrito. Together, the buyer's and the firm's gains on a sale make up the \kw{joint surplus}, $\text{WTP} - \text{MC}$, and the price only splits it: on the 20th burrito, $2 + 4 = 6 = 10 - 4$.
+\item \kw{Producer surplus} (PS) adds up the firm's gains over all the units it sells. On the graph, these are the gaps between the price and the MC curve, from the first burrito to the 40th. In our example, they make up the orange rectangle:
+\[
+  \text{PS} = (P - \text{MC}) \times Q = (8 - 4) \times 40 = 160.
+\]
+\item The \kw{deadweight loss} (DWL) is the surplus lost on trades that would benefit both sides but do not happen. In our example, buyers 41 to 80 value a burrito at more than its \$4 cost but at less than \$8, so they do not buy. The surplus lost adds up the gaps between the demand curve and MC for those buyers, the grey triangle from 40 to 80 burritos:
+\[
+  \text{DWL} = \tfrac{1}{2} \times \text{base} \times \text{height} = \tfrac{1}{2} \times (80 - 40) \times (8 - 4) = 80.
+\]
+\item An outcome is \kw{Pareto efficient} if nobody can be made better off without making someone else worse off. In our example, Rosa's choice is not. The 60th buyer's WTP is $12 - 60/10 = \$6$, so selling them one burrito at \$5 would leave both \$1 better off and nobody worse off.
+\item Rosa does not sell to buyers 41 to 80 because she sets one price for everyone: to reach them, she would have to lower the price for all her buyers, which would lower her profit. Setting different prices for different buyers, based on their willingness to pay, is called \kw{price discrimination}. Student discounts and bargaining over the price of a car are examples. Firms do it to sell to buyers with a lower WTP without cutting the price for those who would pay more.
+\end{itemize}
+
+\topic{Market Power, Elasticity, and the Markup}
+\reference{\lecl{7}{Lecture 7} and \lecl{12}{Lecture 12}; \href{\site/notes/notes12.pdf}{Lecture 12 notes}; \href{\site/exams/midterm1/midterm1-study-guide.pdf\#page=11}{Midterm 1 study guide}, pages 11 and 15.}
+\practice{\pg{07}{Practice 7}: \pr{07}{two-coffee-shops}{\#2}, \pr{07}{which-demand-is-more-elastic}{\#4}, \pr{07}{beach-parking}{\#5(c)}. \pg{12}{Practice 12}: \pr{12}{canyon-kayaks}{\#1}, \pr{12}{phone-cases}{\#2}, \mc{12}{MCQ1, MCQ2, MCQ6}. \href{\site/exams/midterm1/midterm1-practice.pdf}{Midterm 1 practice exam}: MCQ4, Part 2 \#3 (\href{\site/exams/midterm1/midterm1-practice-solutions.pdf}{solutions}).}
+
+\begin{itemize}
+\item A firm has \kw{market power} if it can set its price above marginal cost without losing all its buyers to rivals. In our example, Rosa charges \$8 for a burrito that costs her \$4, and still sells 40 a day, because there is no other burrito truck.
+\item The \kw{profit margin} is the price minus marginal cost, $P - \text{MC}$. In our example, it is $8 - 4 = 4$ dollars a burrito.
+\item The \kw{markup} is the margin as a share of the price. In our example,
+\[
+  \text{Markup} = \frac{P - \text{MC}}{P} = \frac{8 - 4}{8} = 0.5.
+\]
+So 50\% of the price is margin.
+\item The \kw{price elasticity of demand}, $\varepsilon$, measures how sensitive buyers are to the price: it is the percentage by which the quantity demanded falls when the price rises by 1\%. Demand is \kw{elastic} when the elasticity is above 1, so that sales fall by a larger percentage than the price rises, and \kw{inelastic} when it is below 1. In our example, if Rosa raises her price from \$8 to \$9, her sales fall from $120 - 10 \times 8 = 40$ to $120 - 10 \times 9 = 30$, so
+\[
+  \%\,\Delta\text{ price} = \frac{9 - 8}{8} \times 100 = 12.5\%, \qquad \%\,\Delta\text{ demand} = \frac{30 - 40}{40} \times 100 = -25\%,
+\]
+\[
+  \varepsilon = -\frac{\%\,\Delta\text{ demand}}{\%\,\Delta\text{ price}} = -\frac{-25\%}{12.5\%} = 2.
+\]
+A 1\% rise in the price loses 2\% of her sales, so her demand is elastic.
+\item Some goods have more elastic demand than others. This depends mostly on two things. The first is whether the good has close substitutes: buyers who can easily switch to something similar respond more to the price. The second is whether the good is a necessity: people keep buying what they need even when its price rises, so demand for a necessity is less elastic.
+\item At the profit-maximizing choice, there is always a link between the markup and the elasticity. To see why, think about what happens when a firm raises its price a little. It earns more on every unit it still sells, but some buyers leave, and it loses its margin on each of them. How many leave depends on the elasticity. At the profit-maximizing price, the gain and the loss from a small price rise just balance, and this gives the \kw{markup rule}, also called the Lerner rule:
+\[
+  \frac{P - \text{MC}}{P} = \frac{1}{\varepsilon}.
+\]
+In our example, $1/2 = 0.5$, the markup we just found.
+\item So the less sensitive its buyers are to the price, the higher the markup a firm sets. In our example, suppose a second burrito truck parks next to Rosa. With a close substitute nearby, her demand becomes more elastic: say $\varepsilon = 5$. The rule gives a markup of $1/5 = 0.2$, so
+\[
+  \frac{P - 4}{P} = 0.2 \quad\Longrightarrow\quad P = 5.
+\]
+Her price falls from \$8 to \$5. The same happens to a brand-name drug when generic versions arrive.
+\end{itemize}
+
+% =====================================================================
+\partblock{Part II: Markets with Many Buyers and Sellers}{part:2}
+\newpart
+
+In Part I, a firm set its own price. This part is about a \kw{competitive market}: a market with many buyers and many sellers of the same good, where everyone knows the going price. In such a market everything sells at one price, and each buyer and seller is a \kw{price-taker}:
+\begin{itemize}
+\item A seller who charges more loses its buyers to other sellers of the same good. A seller who charges less only cuts its own profit, since it is small and could already sell all it wants at the going price.
+\item A buyer who offers less finds no seller, and a buyer who offers more just pays more.
+\end{itemize}
+We will use the following example of a competitive market through this part. The \href{\site/notes/module4/notes-module4.pdf}{Module IV notes} cover all of this part in more detail, with the same example.
+
+\begin{panel}{Example: The Egg Market}
+Many farms sell eggs to many shoppers at a large farmers market. The eggs are the same from farm to farm, and everyone can see the going price. Figure~\ref{fig:eggs-eq} shows the demand and supply curves in this market, with $P$ in dollars a dozen and $Q$ in dozens a week.
+\end{panel}
+
+\gfig{0.7}{\eggs/eggs-equilibrium.pdf}{The egg market, with a labelled tick every 40 dozen and every dollar. Demand falls from 8 dollars at zero. Supply rises from 2 dollars at zero. They cross at E, 160 dozen and 4 dollars, with dashed guides to both axes. A light orange dashed line at 5 dollars from 120 to 240 dozen is labelled Excess supply, 120, with light dashed drops to both quantities on the horizontal axis. A light blue dashed line at 2 dollars from zero to 240 dozen is labelled Excess demand, 240.}{eggs-eq}{The egg market clears at E. There is excess supply at \$5 and excess demand at \$2.}
+
+\topic{Supply, Demand, and Equilibrium}
+\reference{\lecl{15}{Lecture 15} and \lecl{16}{Lecture 16}; Module IV notes, sections 1 to 3.}
+\practice{\pg{16}{Practice 16}: \pr{16}{used-textbooks}{\#1}, \pr{16}{strawberries-at-the-farmers-market}{\#3}, \pr{16}{pumpkin-farms}{\#4}, \mc{16}{MCQ1, MCQ2, MCQ4, MCQ6, MCQ7, MCQ9, MCQ11}. \href{\site/exams/midterm2/midterm2-practice-a.pdf}{Midterm 2 Practice Exam A}: MCQ1, MCQ3, MCQ4 (\href{\site/exams/midterm2/midterm2-practice-a-solutions.pdf}{solutions}). \href{\site/exams/midterm2/midterm2-practice-b.pdf}{Midterm 2 Practice Exam B}: MCQ1 to MCQ3 (\href{\site/exams/midterm2/midterm2-practice-b-solutions.pdf}{solutions}).}
+
+\begin{itemize}
+\item The \kw{demand curve} shows how much buyers want at each price. It comes from willingness to pay: a buyer buys if their WTP is at least the price. In our example, in Figure~\ref{fig:eggs-eq}, at \$4 buyers want 160 dozen. Read the other way, the height of the demand curve at 160 is the WTP of the 160th buyer, \$4, for the reason given in 1.1.
+\item The \kw{supply curve} shows how much sellers offer at each price. It comes from marginal cost: a unit is offered if its MC is no more than the price. In our example, at \$4 farms offer 160 dozen. Read the other way, the height of the supply curve at 160 is the MC of the 160th dozen, \$4. To see why, note that at any price below \$4 this dozen is not offered. Only when the price rises to \$4, enough to cover its cost, is it offered.
+\item The \kw{equilibrium} is where the curves cross: the price at which buyers want exactly what sellers offer. In our example, it is point E, \$4 and 160 dozen.
+\item There is \kw{excess supply} when sellers offer more than buyers want, which happens at any price above the equilibrium. In our example, at \$5, farms offer 240 dozen and buyers want 120, an excess supply of 120. Farms left with unsold eggs would rather take a little less than sell nothing, so the price falls.
+\item There is \kw{excess demand} when buyers want more than sellers offer, which happens at any price below the equilibrium. In our example, at \$2, buyers want 240 dozen and no farm sells, an excess demand of 240. Buyers who go without would rather pay a little more, so the price rises. Only at \$4 does the price stop moving.
+\end{itemize}
+
+\topic{Surplus and Efficiency}
+\reference{\lecl{17}{Lecture 17}; Module IV notes, section 4.}
+\practice{\pg{17}{Practice 17}: \pr{17}{a-price-cap-on-bread}{\#1}, \pr{17}{hot-cider-at-the-fall-festival}{\#2}, \mc{17}{MCQ1 to MCQ6}. \href{\site/exams/midterm2/midterm2-practice-a.pdf}{Midterm 2 Practice Exam A}: MCQ5 (\href{\site/exams/midterm2/midterm2-practice-a-solutions.pdf}{solutions}). \href{\site/exams/midterm2/midterm2-practice-b.pdf}{Midterm 2 Practice Exam B}: MCQ4 (\href{\site/exams/midterm2/midterm2-practice-b-solutions.pdf}{solutions}).}
+
+\begin{itemize}
+\item As in Part I, a buyer gains $\text{WTP} - P$ and a seller gains $P - \text{MC}$. In our example, the 80th buyer is willing to pay \$6, so at the equilibrium price of \$4, their gain is $6 - 4 = 2$ dollars. The marginal cost of the 80th dozen is \$3, so the farm that sells it gains $4 - 3 = 1$ dollar, as in panel (a) of Figure~\ref{fig:eggs-surplus}.
+\end{itemize}
+
+\gfig{0.6}{\eggs/eggs-surplus.pdf}{Two panels of the egg market, with E at 160 dozen and 4 dollars. Panel a, one buyer and one seller: at 80 dozen, the demand curve is at 6 dollars and the supply curve at 3 dollars. A blue bar from 4 to 6 dollars is labelled Buyer gains 2 dollars, and an orange bar from 3 to 4 dollars is labelled Seller gains 1 dollar. Panel b, all buyers and sellers: the triangle between the demand curve and the 4 dollar price line, out to 160 dozen, is shaded blue and labelled CS, and the triangle between the 4 dollar line and the supply curve is shaded orange and labelled PS.}{eggs-surplus}{Gains from trade: (a) on the 80th dozen, and (b) added up over all buyers and sellers.}
+
+\begin{itemize}
+\item \kw{Consumer surplus} adds up the buyers' gains. It is the area between the demand curve and the price. In our example, it is the blue triangle in panel (b):
+\[
+  \text{CS} = \tfrac{1}{2} \times \text{base} \times \text{height} = \tfrac{1}{2} \times 160 \times (8 - 4) = 320.
+\]
+\item \kw{Producer surplus} adds up the sellers' gains. It is the area between the price and the supply curve. In our example, it is the orange triangle:
+\[
+  \text{PS} = \tfrac{1}{2} \times \text{base} \times \text{height} = \tfrac{1}{2} \times 160 \times (4 - 2) = 160.
+\]
+\item The \kw{total surplus} is their sum. In our example, $320 + 160 = 480$.
+\item The equilibrium is Pareto efficient. In our example, the 160th dozen is worth \$4 to its buyer and costs \$4 to produce. Every dozen before it is worth more than it costs, and is traded. Every dozen after it would cost more than it is worth, and is not. So total surplus is as large as it can be.
+\item Compare Rosa in Part I. Because she set her price above her marginal cost, some trades did not happen even though they had gains to be realized: buyers 41 to 80 were willing to pay more than the marginal cost of a burrito, but less than her price. That was a deadweight loss. Here there is none. But whenever the price is held above or below the equilibrium, as with a price floor or a price ceiling, some trades with gains are lost, and there is a deadweight loss (see 2.4).
+\end{itemize}
+
+\topic{Shifts in Demand and Supply}
+\reference{\lecl{18}{Lecture 18}; Module IV notes, section 5.}
+\practice{\pg{18}{Practice 18}: \pr{18}{the-bread-market}{\#1}, \pr{18}{which-curve-shifts}{\#2}, \mc{18}{MCQ1 to MCQ3, MCQ6}. \href{\site/exams/midterm2/midterm2-practice-a.pdf}{Midterm 2 Practice Exam A}: MCQ2, MCQ7, MCQ8 (\href{\site/exams/midterm2/midterm2-practice-a-solutions.pdf}{solutions}). \href{\site/exams/midterm2/midterm2-practice-b.pdf}{Midterm 2 Practice Exam B}: MCQ5, MCQ7, Part 2(a)--(e) (\href{\site/exams/midterm2/midterm2-practice-b-solutions.pdf}{solutions}).}
+
+\begin{itemize}
+\item A curve shifts when something other than the price changes what buyers want or what it costs sellers to supply. A change for buyers shifts demand, and a change in sellers' costs shifts supply. In our example, a high-protein diet catches on, and buyers want 120 more dozen at every price, as in Figure~\ref{fig:eggs-shift}. Demand shifts right. Supply does not shift, since farms' costs have not changed.
+\item At the old price of \$4, buyers now want 280 dozen and farms offer 160: an excess demand of 120. Buyers cannot find enough eggs, and farms see that they can charge more. As the price rises, farms supply more, and some buyers decide eggs are no longer worth it. This goes on until buyers again want what farms offer, at B: 240 dozen at \$5. The market moved along the supply curve: the quantity supplied rose, but supply did not shift.
+\end{itemize}
+
+\gfig{0.6}{\eggs/eggs-shift-a.pdf}{The egg market, dozens a week from 0 to 320 and dollars a dozen from 0 to 8. Demand falls from 8 dollars and supply rises from 2 dollars, crossing at A, 160 dozen at 4 dollars. A dashed new demand curve runs 120 dozen to the right. A light dashed line at 4 dollars from 160 to 280 dozen is labelled Excess demand, 120, with a light dashed drop to 280 on the horizontal axis. B marks 240 dozen at 5 dollars, where new demand meets supply, and small arrows run along the supply curve from A to B. Dashed guides run from A and B to both axes.}{eggs-shift}{Demand shifts right, and the market moves up the supply curve from A to B.}
+
+\begin{itemize}
+\item The other three shocks work the same way, and the table puts all four side by side. A shift in demand moves the price and the quantity in the same direction, and a shift in supply moves them in opposite directions. So if you see the price rise and the quantity fall, supply shifted left.
+\end{itemize}
+
+\begin{center}
+\tagpdfsetup{table/header-rows={1}}
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+\textbf{Shock} & \textbf{At the old price} & \textbf{Price} & \textbf{Quantity} \\
+\midrule
+Demand shifts right (a diet trend) & Excess demand & Rises & Rises \\
+Demand shifts left (a health scare) & Excess supply & Falls & Falls \\
+Supply shifts right (cheaper feed) & Excess supply & Falls & Rises \\
+Supply shifts left (bird flu) & Excess demand & Rises & Falls \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Taxes and Price Controls}
+\reference{\lecl{20}{Lecture 20}; Module IV notes, section 6.}
+\practice{\pg{20}{Practice 20}: \pr{20}{a-per-pack-tax-on-cigarettes}{\#1(a)--(e)}, \pr{20}{a-minimum-price-on-wine}{\#2}, \mc{20}{MCQ2, MCQ3, MCQ6, MCQ7}. \href{\site/exams/midterm2/midterm2-practice-a.pdf}{Midterm 2 Practice Exam A}: Part 2 (\href{\site/exams/midterm2/midterm2-practice-a-solutions.pdf}{solutions}). \href{\site/exams/midterm2/midterm2-practice-b.pdf}{Midterm 2 Practice Exam B}: MCQ9, MCQ10 (\href{\site/exams/midterm2/midterm2-practice-b-solutions.pdf}{solutions}).}
+
+\begin{itemize}
+\item A \kw{tax} on sellers raises the cost of supplying each unit, so the supply curve moves up by the tax. In our example, Figure~\ref{fig:eggs-tax} shows a 20\% tax. The market moves from A to B, where demand meets supply with the tax: 140 dozen. Buyers pay \$4.50, the height of demand at 140. Sellers keep \$3.75, the height of the old supply curve at 140. The \$0.75 between them goes to the government.
+\end{itemize}
+
+\gfig{0.6}{\eggs/eggs-tax.pdf}{The egg market with a tax, dozens from 0 to 200. Demand falls from 8 dollars. Supply rises from 2 dollars, and a dashed line labelled Supply with tax runs 20 percent above it, from 2 dollars 40. A marks 160 dozen at 4 dollars. B marks 140 at 4 dollars 50, where demand meets supply with tax, and a dot on the supply curve at 140 marks 3 dollars 75, what sellers keep. The triangle between demand and 4 dollars 50 out to 140 is shaded blue, labelled CS. The rectangle between 3 dollars 75 and 4 dollars 50 out to 140 is shaded green, labelled Tax. The triangle between 3 dollars 75 and supply out to 140 is shaded orange, labelled PS. The small triangle from 140 to 160 between the curves is shaded grey, labelled DWL.}{eggs-tax}{A 20\% tax: buyers pay \$4.50, sellers keep \$3.75, and the grey triangle is lost.}
+
+\begin{itemize}
+\item The government collects the tax on every unit sold, and the units no longer sold are a deadweight loss. In our example, it collects \$0.75 on each of the 140 dozen, and the 20 dozen no longer sold were worth more than they cost:
+\[
+  \text{Tax revenue} = \text{tax} \times \text{quantity} = 0.75 \times 140 = 105,
+\]
+\[
+  \text{DWL} = \tfrac{1}{2} \times \text{base} \times \text{height} = \tfrac{1}{2} \times 20 \times 0.75 = 7.50.
+\]
+\item Each side's share of a tax is how far its price moves, whoever the law says pays. In our example, buyers pay \$0.50 more than before and sellers keep \$0.25 less:
+\[
+  \text{Buyers' share} = \frac{\text{rise in the price buyers pay}}{\text{tax}} = \frac{0.50}{0.75} = 67\%,
+\]
+\[
+  \text{Sellers' share} = \frac{\text{fall in the price sellers keep}}{\text{tax}} = \frac{0.25}{0.75} = 33\%.
+\]
+The side that responds less to the price, the less elastic side, bears more of a tax. Here buyers have few alternatives and keep buying at a higher price, so sellers can pass most of the tax on to them.
+\end{itemize}
+
+A price control holds the price away from the equilibrium by law. Either way, fewer units are traded than at the equilibrium, since nobody can be made to buy or sell more than they want. Figure~\ref{fig:eggs-dwl} shows the two kinds in our example.
+
+\gfig{0.6}{\eggs/eggs-dwl.pdf}{Two panels of the egg market with E at 160 dozen and 4 dollars. In the first, titled Price held at 6 dollars, a dashed line at 6 dollars meets demand at 80 dozen, where supply is at 3 dollars. The area between demand and 6 dollars out to 80 is shaded blue, labelled CS; the area between 6 dollars and supply out to 80 is shaded orange, labelled PS; the triangle between demand and supply from 80 to 160 is shaded grey, labelled DWL. In the second, titled Price held at 3 dollars 50, a dashed line at 3 dollars 50 meets supply at 120 dozen, where demand is at 5 dollars. The area between demand and 3 dollars 50 out to 120 is shaded blue, labelled CS; the thin area between 3 dollars 50 and supply out to 120 is shaded orange, labelled PS; and a smaller grey triangle between demand and supply from 120 to 160 is labelled DWL. Both panels have gridlines every 50 cents.}{eggs-dwl}{A price (a) floor at \$6 or (b) ceiling at \$3.50 loses the trades in the grey triangle.}
+
+\begin{itemize}
+\item A \kw{price floor} is a minimum price set above the equilibrium, like a minimum wage. In our example, with a floor at \$6, as in panel (a), buyers want only 80 dozen, so 80 are sold. The dozens from 80 to 160 are worth more to buyers than they cost to produce, but go unsold:
+\[
+  \text{DWL} = \tfrac{1}{2} \times \text{base} \times \text{height} = \tfrac{1}{2} \times 80 \times (6 - 3) = 120.
+\]
+\item A \kw{price ceiling} is a maximum price set below the equilibrium, like rent control. In our example, with a ceiling at \$3.50, as in panel (b), farms offer 120 dozen and buyers want 180, an excess demand of 60. Only 120 are sold, and the dozens from 120 to 160 are lost:
+\[
+  \text{DWL} = \tfrac{1}{2} \times \text{base} \times \text{height} = \tfrac{1}{2} \times 40 \times (5 - 3.50) = 30.
+\]
+Buyers who get eggs at \$3.50 gain, and farms lose. The price cannot rise to settle who gets the 120 dozen, so something else does, such as who arrives first, and the eggs need not go to the buyers who value them most.
+\end{itemize}
+
+\end{document}

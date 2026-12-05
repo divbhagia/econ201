@@ -16,6 +16,17 @@ A two-part economic naturalist assignment: find a pattern of events or behavior 
 -   [Part 2: Essay (PDF)](writing/writing2.pdf): due Monday, December 7, worth 10%. An essay of no more than 400 words that answers your question, following that feedback.
 -   [What the class asked](class-questions.qmd): the topics you chose, the course concepts used most often, and five highlighted questions.
 
+## Final Exam
+
+Monday, December 14, 1:00 to 2:50 PM. You will have 90 minutes for the exam. The final is cumulative, but it covers selected topics: from the first two parts of the course, the topics listed in the study guide, and from the last part (Lectures 21 to 24), everything in the Module V notes.
+
+The exam has three parts worth 10 points each: ten multiple-choice questions and two long-form questions, each on its own sheet, printed front and back. **Write your name and your CWID, one digit per box, at the top of every sheet.** Closed book and closed notes; bring a basic calculator. You will be given the help sheet below.
+
+-   [Study guide (PDF)](exams/final/final-study-guide.pdf): what the exam covers, with a shorter review of the first two parts of the course.
+-   [Module V notes (PDF)](notes/module5/notes-module5.pdf): your review for Lectures 21 to 24. Everything in them is on the exam.
+-   [Practice exam (PDF)](exams/final/final-practice.pdf), with [solutions (PDF)](exams/final/final-practice-solutions.pdf): the same format as the real exam. Take it timed, with only the help sheet, then check your answers.
+-   [Help sheet (PDF)](exams/final/final-help-sheet.pdf): the sheet you will be given with the exam, printed front and back. You do not need to print it.
+
 ## Midterm 2
 
 Monday, November 9, in class, 60 minutes, covering Lectures 15 to 20. The exam has two parts worth 10 points each: ten multiple-choice questions and one long-form question. It is closed book and closed notes. Bring a basic calculator; there is no help sheet.

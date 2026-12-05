@@ -58,7 +58,7 @@ PREAMBLE = r"""% !TEX program = lualatex
 \usepackage{etoolbox}
 \usepackage{xcolor}
 \usepackage{graphicx}
-\definecolor{accent}{HTML}{BF5700}
+\definecolor{accent}{HTML}{8F4100}
 % pandoc emits \tightlist on compact lists
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \usepackage{titlesec}

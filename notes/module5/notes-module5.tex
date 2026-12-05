@@ -1,0 +1,283 @@
+% !TEX program = lualatex
+% ECON 201, Module V notes: market successes and failures. Div's first draft
+% (2026-11-17), changed only as he asked on 2026-11-18: one example throughout
+% (a hypothetical paper mill upstream of a town, straight lines, every area a
+% dollar amount; the decks use CORE's banana island), the Lecture 21 slide 4
+% material (markets and market failure) as the introduction, reminders of
+% marginal reasoning and of Pareto efficiency, negative versus positive
+% externalities at the end as in the lectures, and the Lecture 22 slide edits.
+% The last two sections (CORE 10.6 to 10.11, Lectures 23 and 24) were added on
+% 2026-12-04 in the decks' order, with no figures: public goods on the park from
+% Lecture 23 (a riverside trail until 2026-12-04), and the market for lemons with numbers of our own.
+% Structure and manner (Div, 2026-12-04): the introduction is section 1, on its own
+% page after the contents; then three main sections, each on a new page, External Effects,
+% Public Goods (open-access resources were cut on 2026-12-04), and Asymmetric Information, each opening
+% directly on its content. Written like the Module IV notes: pointers, question
+% leads, and a figure for each worked example, not long blocks of text.
+% Numbers are asserted in figures/make_notes_module5.py. Unpublished: in its own
+% folder so the notes/*.pdf glob does not reach it, and not listed anywhere.
+% Build from the course root:
+%   TEXINPUTS=../: latexmk -lualatex -cd notes/module5/notes-module5.tex && latexmk -c -cd notes/module5/notes-module5.tex
+\DocumentMetadata{
+  pdfstandard=UA-2,
+  pdfversion=2.0,
+  lang=en-US,
+  tagging=on
+}
+\documentclass[11pt]{article}
+\usepackage{notes}
+% One accent throughout (Div, 2026-12-04): the rust, #8F4100, in place of the bright orange.
+\colorlet{accent}{accentdark}
+\usepackage{graphicx}
+% Tighter lists than article's default.
+\makeatletter
+\def\@listi{\leftmargin\leftmargini \topsep 3pt \partopsep 0pt \parsep 0pt \itemsep 2pt}
+\let\@listI\@listi
+\makeatother
+\hypersetup{pdftitle={ECON 201 Module V notes: Market Successes and Failures},
+            pdfauthor={Div Bhagia}}
+% A numbered figure, every one at the same scale so every panel prints the same
+% size: unused, file, alt text, label, caption.
+\newcounter{nfig}
+\newcommand{\figs}[5]{\par\vspace{2pt}{\centering\includegraphics[scale=0.6, alt={#3}]{figures/#2.pdf}\par}\refstepcounter{nfig}\label{fig:#4}{\centering\fontsize{10.5}{13}\selectfont\color{muted}Figure \thenfig: #5\par}\vspace{4pt}}
+\setlength{\leftmargini}{1.6em}
+
+% Numbered subsections, in the darker accent.
+% Larger headings than notes.sty gives (Div, 2026-12-04: he could not see where a
+% section started): main sections well above the text size over an accent rule,
+% subsections one step above it.
+\titleformat{\section}{\LARGE\bfseries\color{accent}}{\thesection.}{0.5em}{}[{\color{accent}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{14pt plus 2pt}{7pt}
+\titleformat{\subsection}{\large\bfseries\color{accentdark}}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt}{3pt}
+
+% Under each heading: the lectures and textbook sections it draws on.
+\newcommand{\secinfo}[1]{{\small\color{muted}#1\par}\vspace{2pt}}
+% Content flows without forced page breaks (Div, 2026-11-03); this only stops a
+% heading from sitting alone at the foot of a page. Not \needspace, whose negative
+% penalty pulls page breaks to every heading.
+% The outer test matters: when the last paragraph has just overflowed the page,
+% \pagetotal exceeds \pagegoal until TeX breaks the page, and a \newpage then
+% would strand the carried-over lines on a page of their own.
+\newcommand{\headroom}[1]{\par\ifdim\pagetotal<\pagegoal\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax\newpage\fi\fi}
+\AddToHook{cmd/section/before}{\headroom{7\baselineskip}}
+\AddToHook{cmd/subsection/before}{\headroom{4\baselineskip}}
+
+\begin{document}
+\fancyfoot[C]{\small\hyperlink{contents}{\textcolor{accent}{Back to contents}}}
+
+\notestitle{Module V}{Market Successes and Failures}{The concepts of this module, with worked examples. Reading: CORE sections 10.1--10.10. Click any title in the contents below to jump to it.}
+
+\setcounter{tocdepth}{2}
+\hypertarget{contents}{}
+{\setlength{\parskip}{0pt}\tableofcontents}
+
+% The introduction is section 1, on a page of its own (Div, 2026-12-04).
+\newpage
+\section{Introduction}
+
+In Module IV, we found that a competitive market at its equilibrium is \key{Pareto efficient}: no one can be made better off without making someone else worse off. The reason is that firms keep producing until the price equals their marginal cost, $P = \text{MC}$, and buyers keep buying as long as their willingness to pay is at least the price. So every unit that is worth more to a buyer than it costs to make gets made and sold, and there is nothing left to gain.
+
+Before that, we saw one way a market can fall short of this: a firm with market power sets its price above marginal cost, so some buyers who value the good at more than its cost go without. The surplus lost on those missing trades is the \key{deadweight loss}. But even in a market with many buyers and many sellers, the outcome may not be Pareto efficient. When it is not, we call it a \key{market failure}. These notes discuss three cases:
+\begin{enumerate}
+\item \key{External effects}. A decision by one person or firm affects other people, and the one deciding does not take that into account. For example, a factory that pollutes a river ignores the cost to the people who live downstream, so it produces more than it should.
+\item \key{Public goods}. Once a public good exists, one more person can use it at no extra cost, like a street light. Often nobody can be kept from using it, so it is hard to get anyone to pay for it. And even when people can be kept out, charging for it leaves out some who would benefit at no cost to anyone.
+\item \key{Asymmetric information}. One side of a trade knows more than the other. Sometimes one side cannot see what the other does: an insurer cannot see how carefully its customers drive. Sometimes one side cannot see what it is buying: a buyer cannot tell a good used car from a bad one. In both cases, some trades that both sides would want do not happen.
+\end{enumerate}
+
+\newpage
+\section{External Effects}\label{sec:external}
+\secinfo{CORE 10.1 to 10.5. Lectures 21 and 22.}
+
+An \key{external effect}, also called an \key{externality}, occurs when a person's action confers a benefit or imposes a cost on others, which is not taken into account by the individual taking the action. For example, banana plantations in the French Caribbean used a pesticide called chlordecone from 1972 to 1993. It was cheap and raised their profits. But it washed into the rivers and the sea, where it ruined fishing communities and damaged the islanders' health.
+
+We already know from the earlier modules that a firm decides how much to produce by comparing the marginal benefit and the marginal cost of each unit. With an external effect, there are three marginal costs to keep apart:
+\begin{itemize}
+\item \key{Marginal private cost (MPC)}: the cost to the decision-maker of one more unit.
+\item \key{Marginal external cost (MEC)}: the cost one more unit imposes on others.
+\item \key{Marginal social cost (MSC)}: the full cost of one more unit, $\text{MSC} = \text{MPC} + \text{MEC}$.
+\end{itemize}
+
+\subsection{External Costs and Overproduction}\label{sec:toomuch}
+\secinfo{CORE 10.2. Lecture 21.}
+
+The example for the rest of this section is a paper mill. It sits upstream of a town, which takes its drinking water from the river. The mill's waste pollutes the river, and the town bears the cost of cleaning the water. We assume paper cannot be made without the waste. The mill is a price-taker, so it takes the market price of paper, \$120 a unit, as given. Figure~\ref{fig:costs} shows that price, along with the mill's marginal private cost and the marginal social cost.
+
+\figs{}{mill-setup}{The setup of the paper mill example, with price P from 0 to 240 dollars on the vertical axis, with a labelled tick every 40 dollars, and quantity Q from 0 to 100 units on the horizontal, with a labelled tick every 20 units. A horizontal price line sits at 120 dollars. The MPC line rises from 40 dollars at zero to 80 dollars at 40 units and 120 dollars at 80 units, where it meets the price line at point A. The MSC line rises from 40 dollars at zero to 120 dollars at 40 units, where it meets the price line at point B, and to 200 dollars at 80 units. Dashed guides drop from A to 80 units and from B to 40 units.}{costs}{The setup of the example. The price meets the MPC at A and the MSC at B.}
+
+\key{The private choice.} If the mill thinks only about its own profit, it produces up to the point where the price, its marginal benefit from one more unit, equals its marginal private cost. That point is A in Figure~\ref{fig:costs}: 80 units a week. Each unit before A adds to the mill's profit, since the price is above its MPC, and each unit after A would lose it money, since its MPC is above the price. So it stops at A.
+
+\key{The external cost.} The external cost of any unit is the gap between the MSC line and the MPC line at that unit. For example, the 80th unit costs the mill \$120 and society \$200, so its external cost is $200 - 120 = 80$, as shown in Figure~\ref{fig:external}. The \key{total external cost} of the mill's choice adds up the external cost of each of the 80 units it sells. So it is given by the shaded triangle in the figure below: $\tfrac{1}{2} \times 80 \times 80 = 3{,}200$, or \$3,200 a week.
+
+\figs{}{mill-external}{The paper mill, with price P from 0 to 240 dollars and quantity Q from 0 to 100 units. The MPC line rises from 40 dollars at zero to 120 dollars at 80 units, where it meets the horizontal price line at 120 dollars at point A. The MSC line rises from 40 dollars at zero to 120 dollars at 40 units, where it meets the price line at point B, and to 200 dollars at 80 units. At 80 units, a double-headed arrow between the price line and the MSC line at 200 dollars is labelled 80 dollars. At 40 units, a double-headed arrow between the MPC line at 80 dollars and the MSC line at 120 dollars is labelled 40 dollars. The triangle between the MPC line and the MSC line, from zero to 80 units, is shaded and labelled Total external cost. Dashed guides drop from A to 80 units and from B to 40 units.}{external}{The external cost of a unit at A and at B, and the total external cost at A (shaded).}
+
+\key{The Pareto-efficient output.} The mill's choice at A is not Pareto efficient. To see this, suppose the mill made 79 units instead of 80. It would lose almost nothing, since on the 80th unit the price only just covers its marginal cost. But the town would save \$80, the external cost of that unit. If the town paid the mill \$10 of that and kept the other \$70, both would be better off.
+
+The same deal works for the next unit, and the one after, but by less each time. As output falls, the external cost of the last unit shrinks, so the town saves less by cutting it. And the mill's profit on the last unit, $P - \text{MPC}$, grows, so the mill gives up more. The two meet at B, 40 units a week: the external cost of the 40th unit is \$40, as Figure~\ref{fig:external} shows, and the mill's profit on it is $120 - 80 = 40$. Cutting output below B would cost the mill more than it saves the town, so no payment could leave both better off. So B is the Pareto-efficient output. It is where the price equals the marginal social cost, $P = \text{MSC}$.
+
+The price can be thought of as the \key{marginal social benefit (MSB)}, since it is what buyers are willing to pay for one more unit. So the Pareto-efficient output is where $\text{MSB} = \text{MSC}$, and with an external cost there is \key{overproduction}: the mill makes 80 units where 40 would be efficient. Another way to see this is to suppose one company owned both the mill and the town's waterworks. The cost of cleaning the water would then be its own cost, so it would take that cost into account and choose B. In that case, the external effect would be \key{internalized}. The rest of this section is about how to get from A to B.
+
+\subsection{Private Bargaining}
+\secinfo{CORE 10.3. Lecture 21.}
+
+One way to get from A to B is to let the two sides bargain. Moving from A to B gains the town more than it costs the mill, so there is a deal that leaves both better off. A bargain needs something to trade. Here it is a \key{property right}, a claim protected by law: the mill's right to pollute the river, or the town's right to clean water.
+
+The economist Ronald Coase argued that when property rights are clear, the two sides can negotiate their way to an efficient outcome, whoever holds the right, and may do it better than a government could, since they know more about the harm. This is called \key{Coasean bargaining}.
+
+The idea is this. Whoever holds the right will give it up for a payment greater than what giving it up costs them, and the other side will pay as long as what it gains is more than that. So if a unit of paper costs the town more than it earns the mill, the two will agree not to make it: either the town pays the mill to stop, or the mill finds the town's permission too expensive to buy. And if a unit earns the mill more than it costs the town, it gets made. Either way they end up at B, and the right only decides who pays whom. Figure~\ref{fig:bargain} shows the two ways the right can be allocated.
+
+\figs{}{mill-bargain}{Two panels of the paper mill with the MPC line, the MSC line and the price line at 120 dollars, each with a key in its top left corner. Panel a, the mill holds the right, from A to B: between 40 and 80 units, the triangle below the price line and above the MPC line is shaded orange, keyed Mill's lost profit, 800 dollars, and the triangle above the price line and below the MSC line is shaded blue, keyed Net social gain, 1,600 dollars. Points B at 40 units and A at 80 units are on the price line. Panel b, the town holds the right, from C to B: point C is at zero units on the price line and point B at 40 units. From zero to 40 units, the triangle between the MPC line and the MSC line is shaded green, keyed Town's pollution cost, 800 dollars, and the triangle above the MSC line and below the price line is shaded blue, keyed Net social gain, 1,600 dollars.}{bargain}{Bargaining when (a) the mill has a right to pollute, and (b) the town has a right to clean water.}
+
+\key{If the mill has a right to pollute}, it starts at A, and the town has to pay it to cut back to B, as in panel (a). The mill will not accept less than the profit it loses, the orange area: $\tfrac{1}{2} \times 40 \times (120 - 80) = 800$. The town will not pay more than the external cost it is spared, which is the two shaded areas together: $800 + 1{,}600 = 2{,}400$.
+
+\key{If the town has a right to clean water}, there is no paper to begin with, point C, and the mill has to pay the town to allow 40 units, as in panel (b). The town will not accept less than the pollution cost of those units, the green area: $\tfrac{1}{2} \times 40 \times 40 = 800$. The mill will not pay more than its profit on them, which is again the two shaded areas together: $800 + 1{,}600 = 2{,}400$.
+
+In both cases, any payment between \$800 and \$2,400 leaves both sides better off, and the outcome is B. The blue area, \$1,600, is the \key{net social gain}, and bargaining power decides how it is split.
+
+\key{Does it matter who holds the right?}
+\begin{itemize}
+\item For \key{efficiency}, no. Bargaining reaches the Pareto-efficient output, 40 units, in both cases.
+\item For \key{equity}, very much. When the mill holds the right, the town starts with pollution and has to pay to reduce it. When the town holds the right, it starts with clean water and is paid to allow some pollution.
+\end{itemize}
+
+\key{Why are so many external effects left unresolved?} Because reaching and enforcing a bargain is itself costly. These \key{transaction costs} are often too high: property rights may be unclear, many people may have to act together, the harm may be hard to measure, and the agreement has to be enforced. So bargaining suits cases with few parties, clear rights, and harm that is easy to measure.
+
+\subsection{Government Solutions}
+\secinfo{CORE 10.4 and 10.5. Lecture 22.}
+
+When a bargain is out of reach, the government can step in. Each of the three solutions below moves output from A to B. They differ in who bears the cost of getting there. Figure~\ref{fig:policies} shows the mill's profit and the external cost at the starting point, in panel (a), and then under each solution. In all three, the external cost falls from \$3,200 to \$800.
+
+\figs{}{mill-policies}{Four panels of the paper mill, each with the MPC line, the MSC line and the price line at 120 dollars, and a key in its top left corner. Panel a, no policy, the mill at A: the triangle below the price line and above the MPC line, from zero to 80 units, is shaded orange, keyed Mill's profit, 3,200 dollars. The triangle between the MPC line and the MSC line, from zero to 80 units, is hatched in green, keyed External cost, 3,200 dollars. Panel b, a cap at 40 units: a thick green vertical line at 40 units is labelled Cap. The area below the price line and above the MPC line, from zero to 40 units, is shaded orange, keyed Mill's profit, 2,400 dollars, and the triangle between the MPC line and the MSC line, from zero to 40 units, is hatched in green, keyed External cost, 800 dollars. Panel c, a tax of 40 dollars a unit: a dashed horizontal line at 80 dollars is labelled After-tax price. From zero to 40 units, the triangle below that line and above the MPC line is shaded orange, keyed Mill's profit, 800 dollars, the rectangle between 80 and 120 dollars is shaded purple, keyed Tax paid, 1,600 dollars, and the triangle between the MPC line and the MSC line is hatched in green, keyed External cost, 800 dollars. Panel d, compensation: from zero to 40 units, the triangle below the price line and above the MSC line is shaded orange, keyed Mill's profit, 1,600 dollars, and the triangle between the MPC line and the MSC line is shaded green, keyed Compensation paid, 800 dollars.}{policies}{Profit and external cost with (a) no policy, (b) a cap, (c) a tax, and (d) compensation.}
+
+\begin{itemize}
+\item \key{Regulation.} The government caps the mill's output at 40 units, as in panel (b). The mill loses its profit on the units between B and A, \$800, and nobody pays it for that. John Wayne Airport, for example, caps its passengers each year to limit noise for its neighbors. The challenge is setting and enforcing the right quota for each firm.
+\item \key{A Pigouvian tax.} This is a tax on each unit equal to the MEC at the efficient output. At B, the MEC is $120 - 80 = 40$, so the tax is \$40. The mill then keeps \$80 a unit, and stops where that equals its MPC: at 40 units, as in panel (c). It loses the same \$800, and also pays $40 \times 40 = 1{,}600$ in tax, which goes to the government. Sweden's carbon tax and New York City's \$9 congestion toll work this way. The challenge is that the government must know the MEC at B.
+\item \key{Compensation.} The mill must pay the town for the harm from each unit, its MEC. The mill's cost of one more unit is then $\text{MPC} + \text{MEC} = \text{MSC}$, so it stops where $P = \text{MSC}$, at B. It pays the green area in panel (d), \$800, so the town is paid in full for the pollution that remains. This usually works through liability law: a firm that causes harm must pay for it, like BP after the 2010 Gulf oil spill. The challenge is measuring the harm and enforcing the payment.
+\end{itemize}
+
+\key{What should the policy target?} All of this assumed that paper cannot be made without the waste. Often a good can be made without the harm: there were other ways to grow bananas than with chlordecone, so the problem was the pesticide, not the bananas. A cap or a tax on output gives a firm no reason to produce differently. A tax or a limit on the thing that causes the harm does, and so does compensation, since polluting less means less to pay. So it is better to target the cause of the harm than the output.
+
+\subsection{External Benefits}\label{sec:benefits}
+\secinfo{CORE 10.5. Lecture 22.}
+
+Everything so far was about an external cost, also called a \key{negative externality}. A decision can also help others. An \key{external benefit}, or \key{positive externality}, is an uncompensated benefit conferred on others: a firm's research can be used by other firms, a worker it trains can move to another employer, and a vaccination protects the people you would have infected. Here the decision-maker bears the whole cost but receives only part of the benefit, so too little is done, the opposite of the mill.
+
+The remedies for an external benefit mirror those for an external cost:
+\begin{itemize}
+\item \key{Regulation.} A requirement takes the place of a cap, like the vaccines required to attend school.
+\item \key{A subsidy.} A payment takes the place of a tax, such as a \key{subsidy} for worker training.
+\item \key{Property rights.} Patents and copyrights let inventors and authors earn from their work, so more of the benefit comes back to them. The drawback is that they limit competition.
+\end{itemize}
+
+% Each main section starts on a new page (Div, 2026-12-04).
+\newpage
+\section{Public Goods}\label{sec:public}
+\secinfo{CORE 10.6. Lecture 23.}
+
+So far every good has been a \key{private good}, like food, clothes, or the mill's paper. This section is about \key{public goods}. Two features separate them from private goods:
+\begin{itemize}
+\item A good is \key{rival} if one person's use leaves less for everyone else: if you eat a slice of pizza, nobody else can eat it. A private good is rival. A public good is \key{non-rival}: a street light lights your way just as well if a hundred others walk under it. So once a public good exists, the marginal cost of one more user is zero.
+\item A good is \key{excludable} if people who do not pay can be kept from using it. A private good is excludable. A public good may be excludable, like a toll bridge, or \key{non-excludable}, like a street light.
+\end{itemize}
+The two features together give four kinds of goods:
+
+\begin{center}
+\tagpdfsetup{table/header-rows={1}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}p{0.35\textwidth} >{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+\toprule
+ & \textbf{Rival} & \textbf{Non-rival} \\
+\midrule
+Excludable & \key{Private goods}: food, clothes, phones, houses & \key{Excludable public goods}, also called club goods: a toll bridge, a park with an entrance fee \\
+\addlinespace
+Non-excludable & \key{Open-access resources}: ocean fish, wildlife, rainforests & \key{Pure public goods}: street lights, national defense, a public park \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These two features make it hard for markets to provide public goods. To see this, think about a city park that costs \$36,000 to run, however many people use it. The demand line in Figure~\ref{fig:park} shows the visitors' willingness to pay: \$15 for the keenest visitor, falling to zero at 10,000 visitors.
+
+\figs{}{park}{Two panels, each with price P from 0 to 15 dollars on the vertical axis, with a labelled tick every 3 dollars, and quantity Q from 0 to 12,000 visitors on the horizontal, with a labelled tick every 2,000. In both, a straight demand line falls from 15 dollars at zero visitors to zero dollars at 10,000 visitors, and a thick line along the horizontal axis is labelled MC equals 0. Panel a, open to everyone: a point marks 10,000 visitors at zero dollars, and the whole triangle under the demand line is shaded blue, keyed Benefit to visitors, 75,000 dollars. Panel b, with a 6 dollar entry fee: a horizontal line at 6 dollars, labelled Entry fee, meets the demand line at a point at 6,000 visitors, with a dashed guide down to the horizontal axis. The triangle above the fee line and below the demand line is shaded blue, keyed Benefit to visitors, 27,000 dollars. The rectangle below the fee line, out to 6,000 visitors, is shaded orange, keyed Revenue, 36,000 dollars. The triangle below the demand line between 6,000 and 10,000 visitors is shaded grey, keyed Deadweight loss, 12,000 dollars.}{park}{The park: (a) open to everyone, and (b) with a \$6 entry fee.}
+
+\key{As a pure public good.} Suppose anybody can use the park, as in panel (a). The park is not crowded, so one more visitor costs nothing, and nobody is kept out. So it is non-rival and non-excludable:
+\begin{itemize}
+\item Since one more visitor costs nothing, everyone who values a visit at more than zero should use the park: all 10,000.
+\item The benefit to them is the triangle under the demand line, $\tfrac{1}{2} \times 10{,}000 \times 15 = 75{,}000$. After the \$36,000 cost, the net social benefit is \$39,000.
+\item But no firm would build it. Anyone can use the park whether they paid or not, so each person would rather let others pay. This is the \key{free-rider problem}, the same one as in a group project, where everyone gets the same grade whoever did the work. So the city pays for the park with taxes, which nobody can opt out of.
+\end{itemize}
+
+\key{As an excludable public good.} Suppose instead that people can be kept out. A firm could put up a gate and charge \$6 a visit, as in panel (b):
+\begin{itemize}
+\item 6,000 people pay, and the firm's revenue is $6 \times 6{,}000 = 36{,}000$, just enough to cover the cost.
+\item The other 4,000, the visitors from 6,000 to 10,000, value a visit at more than it costs to let them in, which is nothing, but at less than the \$6 price. So they stay out, and the gains from those visits are not realized. This is a \key{deadweight loss}, the grey triangle: $\tfrac{1}{2} \times 4{,}000 \times 6 = 12{,}000$.
+\item So the outcome is not Pareto efficient. The efficient price is zero, but at a price of zero no firm would run the park, since it could not cover the \$36,000 it takes to run it.
+\end{itemize}
+
+So markets either cannot provide public goods or under-provide them.
+
+% Each main section starts on a new page (Div, 2026-12-04).
+\newpage
+\section{Asymmetric Information}\label{sec:information}
+\secinfo{CORE 10.8 to 10.10. Lecture 24.}
+
+\key{Asymmetric information} means that one party to an economic interaction has relevant information that the other party does not have. There are two kinds of problems, which lead to different consequences:
+\begin{itemize}
+\item \key{Hidden actions}: one side does something the other cannot see, after the deal is made. For example, a car insurer cannot see how careful its customers are.
+\item \key{Hidden attributes}: one side knows more about the good being traded, before the deal is made. For example, the seller of a used car knows its condition, and the buyer does not.
+\end{itemize}
+
+\subsection{Hidden Actions and Moral Hazard}
+
+Hidden action problems all have the same two sides, so we describe them as \key{principal-agent} problems. The \key{agent} is the person who takes the action, and the \key{principal} is the person affected by it. There is a conflict of interest between them: what benefits the principal is costly for the agent. And because the principal cannot observe the agent's action, the agent can benefit themselves at the expense of the principal. We call this problem \key{moral hazard}.
+
+Here are three examples:
+\begin{itemize}
+\item \key{Car insurance.} The insurer is the principal, and the car's owner is the agent. Whether a car is stolen depends partly on luck, and partly on how careful its owner is: where they park it, and whether they keep it garaged. The insurer cannot see that care. So once the car is insured, the owner has less reason to take it, more cars are stolen, and insurance costs more.
+\item \key{Loans.} A bank lends money to someone starting a business. The bank is the principal, and the borrower is the agent. If the business does well, the borrower keeps the profit, and if it fails, the bank bears the loss. So the borrower takes more risk than the bank would like, and the bank cannot see how the money is used. More loans go unpaid, so banks charge higher interest rates and make fewer loans.
+\item \key{Jobs.} A firm pays an employee a fixed wage. The employer is the principal, and the employee is the agent. Working hard is tiring, the wage is the same either way, and the employer cannot see how hard the employee works. So the employee may work less than the employer would like.
+\end{itemize}
+
+\key{Why is this a market failure?} In each of these cases, if the principal could see the action, the two sides could agree on it: the insurer could charge less for a garaged car, the bank could lend more cheaply for a careful project, and the employer could pay more for more work. Both sides would gain. Because the action is hidden, those deals cannot be written, so trades that would benefit both sides do not happen. Some people go without insurance, some projects worth funding are never funded, and some work worth doing is not done. The outcome is not Pareto efficient.
+
+\key{What can the principal do?} Give the agent a stake in the outcome. An insurer sets a \key{deductible}, an amount the owner pays on any claim. A bank asks for \key{equity}, some of the borrower's own money in the project, or for \key{collateral}, something it keeps if the loan is not repaid, like the house in a mortgage. An employer pays a bonus for good results. One consequence is that people with little wealth, who can offer neither equity nor collateral, may be refused a loan even for a good project.
+
+\subsection{Hidden Attributes and Adverse Selection}
+
+To see what a hidden attribute does to a market, take used cars. A ``lemon'' is slang for a used car with hidden problems that show up only after you buy it. A lemon is not a different kind of car: it can be the same make, model, and year as a good one, and look just the same. Its owner knows it is a lemon, and a buyer cannot tell.
+
+To make things concrete, take a simple example: a market in which half the used cars for sale are good and half are lemons. The table below shows, for each kind of car, the least its seller is willing to accept and the most a buyer is willing to pay if they know which kind it is.
+
+\begin{center}
+\tagpdfsetup{table/header-rows={1}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}p{0.3\textwidth} >{\raggedright\arraybackslash}p{0.3\textwidth}@{}}
+\toprule
+ & \textbf{Seller accepts at least} & \textbf{Buyer pays up to} \\
+\midrule
+Good car & \$8,000 & \$10,000 \\
+\addlinespace
+Lemon & \$2,000 & \$4,000 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{If buyers can see quality}, both types sell. A good car sells for somewhere between \$8,000 and \$10,000, and a lemon for somewhere between \$2,000 and \$4,000. Either way, the buyer values the car at \$2,000 more than its seller does, so every sale creates a gain of \$2,000, shared between the two.
+
+\key{If buyers cannot see quality}, a buyer does not know which type they are getting. There is one chance in two that the car is good, worth \$10,000 to them, and one chance in two that it is a lemon, worth \$4,000. So the most they will pay is the average of the two values:
+\[
+  \tfrac{1}{2} \times 10{,}000 + \tfrac{1}{2} \times 4{,}000 = 5{,}000 + 2{,}000 = 7{,}000.
+\]
+\begin{itemize}
+\item At \$7,000, the owner of a good car will not sell, since they accept no less than \$8,000. Only lemons are offered.
+\item Buyers work this out: any car still for sale must be a lemon, so they pay at most \$4,000.
+\item In the end, only lemons are sold, for between \$2,000 and \$4,000. The good cars are worth \$2,000 more to buyers than to their owners, but they are not traded. Those gains from trade are lost, so the outcome is not Pareto efficient.
+\end{itemize}
+This is \key{adverse selection}: the price decides which goods stay in the market, and the ones that stay are the worst. The market for good cars has disappeared.
+
+\key{Unraveling with many kinds of cars.} With many qualities of car, the same thing happens in steps, and we say the market \key{unravels}. The price reflects the average quality of the cars on offer. At that price, the owners of the best cars drop out. Buyers realize that the cars left are worse on average, so the price falls. At the lower price, the best of the remaining cars drop out too, and the price falls again. In the end, only the worst cars are sold.
+
+If you have bought a used car, you know that real markets do not end up like this. People find ways to deal with the problem. They buy from friends, or from dealers with a reputation to protect. They ask for a vehicle history report, such as Carfax. And some sellers offer a guarantee: Carvana, for example, lets a buyer return a car within seven days. Each of these lets a buyer trust that a car is good, which keeps good cars in the market.
+
+Also, a market does not always unravel. A few lemons are not enough, as long as there are plenty of good cars around. In the example, if three in four cars were good, the average value would be $\tfrac{3}{4} \times 10{,}000 + \tfrac{1}{4} \times 4{,}000 = 8{,}500$. That is more than the \$8,000 the owner of a good car needs, so every car would sell. The market breaks down only when fewer than two in three cars are good.
+
+\key{Adverse selection in health insurance.} Adverse selection is a big problem in health insurance. People know more about their own health than an insurer does, so the insurer cannot set each person's premium by how likely they are to be ill. In the United States, it is not allowed to either: under the Affordable Care Act, an insurer may not charge a person more because of a medical condition. So to break even, the insurer has to set a premium that covers the medical costs of the average person. For healthy people, that is more than the care they expect to need, so left to themselves, many of them would not buy. But if the healthy drop out, there is adverse selection in who buys: the people left are less healthy than average. They cost more to cover, so the premium has to rise, and then more of the healthy drop out. The market unravels like the market for cars, and many people end up uninsured. This is why many countries require everyone to enroll, so that the healthy cannot drop out, or provide coverage paid for by taxes.
+
+\end{document}

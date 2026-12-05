@@ -125,6 +125,7 @@ MODULE_PRACTICE = {
 # their content page.
 MODULE_NOTES = {
     "Markets with Many Buyers and Sellers": "notes/module4/notes-module4.pdf",
+    "Market Successes and Failures": "notes/module5/notes-module5.pdf",
 }
 
 # \multirow cannot span a page break: a merge that would straddle one is

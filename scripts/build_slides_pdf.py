@@ -36,7 +36,7 @@ PREAMBLE = r"""\DocumentMetadata{pdfstandard=UA-2,pdfversion=2.0,lang=en-US,tagg
 \setmainfont{Lato}[Ligatures=TeX]
 \setsansfont{Lato}[Ligatures=TeX]
 \newfontfamily\headingfont{Fira Sans Condensed}[Ligatures=TeX]
-\DeclareColor{accent}[HTML]{BF5700}
+\DeclareColor{accent}[HTML]{8F4100}
 \DeclareColor{ink}[HTML]{1A1A1A}
 \DeclareColor{muted}[HTML]{595A5B}
 \DeclareColor{structure}[HTML]{1A1A1A}

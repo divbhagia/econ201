@@ -76,7 +76,7 @@ table {
 .qcard {
   height: 100%;
   border: 1px solid #e3e3e3;
-  border-top: 4px solid #BF5700;
+  border-top: 4px solid #8f4100;
   border-radius: 6px;
   padding: 1.1rem 1.25rem 1.25rem 1.25rem;
   background: #fff;
@@ -112,7 +112,7 @@ table {
    inside its own container rather than forcing the page sideways, and it is
    keyboard-focusable so scrolling works without a mouse. */
 .table-scroll { overflow-x: auto; max-width: 100%; }
-.table-scroll:focus-visible { outline: 3px solid #BF5700; outline-offset: 2px; }
+.table-scroll:focus-visible { outline: 3px solid #8f4100; outline-offset: 2px; }
 
 .materials-legend { font-size: 0.9em; color: #393A3B; margin: 0.25em 0 1em 0; }
 
@@ -238,7 +238,7 @@ table.schedule-table tbody tr:last-child > * { border-bottom: none; }
     color: #8f4100;   /* 6.6:1 on the cream assessment card; #BF5700 fails there */
     padding-bottom: 0.35em !important;
     margin-bottom: 0.55em;
-    border-bottom: 2px solid #BF5700 !important;
+    border-bottom: 2px solid #8f4100 !important;
   }
   table.schedule-table th[scope="rowgroup"] a { color: inherit; }
 
@@ -293,7 +293,7 @@ table.schedule-table tbody tr:last-child > * { border-bottom: none; }
 /* ---------- Lecture blocks on module content pages ---------- */
 
 div.lecture {
-  border-left: 4px solid #BF5700;
+  border-left: 4px solid #8f4100;
   background-color: #fdfaf7;
   border-radius: 4px;
   padding: 0.9em 1.1em;
@@ -312,9 +312,9 @@ p.lecture-links .btn {
   font-size: 0.95rem;
   padding: 0.35em 0.9em;
   color: #8f4100;         /* on the tinted lecture block; #BF5700 is 4.4:1 there */
-  border-color: #BF5700;
+  border-color: #8f4100;
 }
-p.lecture-links .btn:hover { background-color: #BF5700; color: #fff; }
+p.lecture-links .btn:hover { background-color: #8f4100; color: #fff; }
 p.lecture-links.dim { color: #6b6b6b; font-style: italic; }
 
 /* ---------- Reflow and equations (WCAG 1.4.10) ---------- */
@@ -363,7 +363,7 @@ details.solution > summary:focus-visible {
   outline-offset: 2px;
 }
 details.solution[open] {
-  border-left: 3px solid #BF5700;
+  border-left: 3px solid #8f4100;
   background-color: #FDF3EA;
   padding: 0.25em 1em 0 1em;
 }
@@ -401,7 +401,7 @@ div.mcq fieldset.mcq-options input {
   width: 1.15em;
   height: 1.15em;
   margin: 0.2em 0 0 0;
-  accent-color: #BF5700; /* navbar band color; 4.6:1 on white */
+  accent-color: #8f4100; /* navbar band color; 7.2:1 on white */
 }
 div.mcq fieldset.mcq-options input:focus-visible {
   outline: 3px solid #8f4100;
@@ -413,7 +413,7 @@ div.mcq fieldset.mcq-options input:focus-visible {
 button.mcq-check {
   background-color: #fff;
   color: #8f4100;
-  border: 1.5px solid #BF5700;
+  border: 1.5px solid #8f4100;
   border-radius: 4px;
   padding: 0.4em 1em;
   font-weight: 700;
@@ -421,7 +421,7 @@ button.mcq-check {
   cursor: pointer;
 }
 button.mcq-check:hover {
-  background-color: #BF5700;
+  background-color: #8f4100;
   color: #fff;
 }
 button.mcq-check:focus-visible {
@@ -436,7 +436,7 @@ button.mcq-check:focus-visible {
 /* Solution body revealed on a correct answer; same panel as details.solution. */
 .mcq-controls > .mcq-solution {
   margin-top: 0.7em;
-  border-left: 3px solid #BF5700;
+  border-left: 3px solid #8f4100;
   background-color: #FDF3EA;
   padding: 0.8em 1em;
 }
