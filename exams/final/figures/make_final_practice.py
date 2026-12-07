@@ -115,6 +115,8 @@ assert (P_STAR - MC) / P_STAR == F(2, 5) and 1 / F(2, 5) == F(5, 2)
 assert P_STAR / Q_STAR * (1 / SLOPE) == F(5, 2)              # the same 2.5 from the demand curve
 assert (MC - MC) / MC == 0                                   # a price-taker's markup
 assert P_STAR - MC == 20                                     # the shop's margin, $20 a hoodie
+assert F(P_STAR, Q_STAR) * 5 == F(5, 2)                      # market demand elasticity at the shop's choice
+assert F(MC, quantity(MC)) * 5 == F(3, 4)                    # market demand elasticity at $30, against a flat demand for each shop
 # Part 2 (e): the marginal cost of a hoodie rises from $30 to $50. Students draw the new MC
 # line on a reprint of the first figure, so every value is on its grid.
 MC1 = F(50)

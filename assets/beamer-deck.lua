@@ -164,7 +164,7 @@ local function slide_fig_height(blocks)
   return out
 end
 
--- Columns under a lead sentence (::: plain, or a bare paragraph): the paragraph
+-- Columns under a lead sentence (::: plain, ::: eqgroup, or a bare paragraph): the paragraph
 -- break, the columns row and the list's own top space stacked up to nearly two
 -- blank lines, so the text looked detached from its lead (Div, lecture 22).
 -- Pull the row up to about the gap between two bullets. Keep in step with
@@ -174,7 +174,8 @@ local function lead_above_columns(blocks)
   for _, b in ipairs(blocks) do
     local prev = out[#out]
     if b.t == 'Div' and b.classes:includes('columns') and prev
-       and (prev.t == 'Para' or (prev.t == 'Div' and prev.classes:includes('plain'))) then
+       and (prev.t == 'Para' or (prev.t == 'Div' and (prev.classes:includes('plain')
+            or prev.classes:includes('eqgroup')))) then
       out:insert(pandoc.RawBlock('latex', '\\vspace{-1.1em}'))
     end
     out:insert(b)

@@ -1,0 +1,263 @@
+---
+title: "Review and Synthesis I"
+subtitle: "ECON 201: Principles of Microeconomics<br>Lecture 25"
+author: "Div Bhagia"
+format:
+  revealjs:
+    theme: [default, ../assets/slides.scss]
+    slide-number: true
+    footer: "ECON 201 · Lecture 25"
+    filters:
+      - ../assets/strip-notes.lua
+# Review class built on questions (Div, 2026-12-07): exam logistics, then one
+# example throughout, Christmas trees in a small town. Part 1: Pine Hollow is
+# the only tree lot (a firm that sets its price). Part 2: next year many lots sell
+# trees (a competitive market), with the same demand. Each topic opens with a
+# short reminder in the study guide's words, with questions and no answers,
+# then a question slide and its answer slide. Formulas are display math (Div). Numbers are ours, checked
+# in slides/figures/make_lecture25.py, and differ from the study guide, the
+# practice exam, and the decks.
+---
+
+## The Final Exam
+
+::: plain
+Monday, December 14, 1:00 to 2:50 PM. You will have 90 minutes.
+:::
+
+-   Ten multiple-choice and two long-form questions, 10 points per part.
+-   Closed book and notes, with a basic calculator and the help sheet.
+-   The exam covers three parts, weighted equally: (1) firms as price setters, (2) markets with many buyers and sellers, and (3) market successes and failures.
+-   Review parts 1 and 2 with the study guide, and part 3 with the Module V notes. The study guide, practice exam, and help sheet are on the Assessments page.
+
+::: plain
+*Today*: we review parts 1 and 2. *Next class*: we review part 3.
+:::
+
+## Pine Hollow's Demand
+
+::: eqgroup
+Pine Hollow is the only Christmas tree lot in town. Its demand curve is given by
+
+$$Q = 180 - 2P \quad\Longleftrightarrow\quad P = 90 - Q/2.$$
+:::
+
+:::::: columns
+:::: {.column width="46%"}
+-   The *demand curve* gives how many trees Pine Hollow sells at each price. How many does it sell at \$60?
+-   Its height at any quantity is the *willingness to pay* (WTP) of that buyer. What is the 40th buyer's WTP?
+::::
+
+::: {.column width="54%"}
+![](img/lot-demand.svg){fig-alt="A graph with trees a week from 0 to 180 on the horizontal axis and dollars a tree from 0 to 90 on the vertical axis, with gridlines every 20 trees and every 10 dollars. A straight demand line falls from 90 dollars at zero trees to zero at 180 trees."}
+:::
+::::::
+
+## Revenue and Marginal Revenue
+
+::: eqgroup
+Profit is revenue ($R$) minus cost ($C$):
+
+$$\text{Profit} = R - C(Q), \qquad R = P \times Q.$$
+:::
+
+::: tighteq
+-   A higher price earns more on each tree, but by the *law of demand* it sells fewer.
+-   To maximize its profit, a firm compares its *marginal revenue* (MR) with its *marginal cost* (MC).
+    -   MR is what one more tree adds to revenue. From the demand curve ($P = 90 - Q/2$), 20 trees sell at \$80 and 21 at \$79.50:
+        $$\text{MR} = R(21) - R(20) = 79.50 \times 21 - 80 \times 20 = 69.50.$$
+    -   MR is less than the price, since the price falls on every tree. It falls as more trees are sold, because each extra tree sells for less and the price cut applies to more trees.
+:::
+
+## Pine Hollow's Choice
+
+::: plain
+Each tree costs Pine Hollow \$30. The graph shows its MC and MR curves, along with its demand curve. What are the profit-maximizing price and quantity?
+:::
+
+:::::: {.columns .tighteq}
+:::: {.column width="46%"}
+-   Each tree adds to its profit while its MR is above its MC, so it sells up to where MR meets MC: 60 trees.
+-   The price is on the demand curve straight above:
+    $$P = 90 - 60/2 = 60.$$
+::::
+
+::: {.column width="54%"}
+![](img/lot-choice.svg){fig-alt="A graph with trees a week from 0 to 180 on the horizontal axis and dollars a tree from 0 to 90 on the vertical axis, with gridlines every 20 trees and every 10 dollars. A straight demand line falls from 90 dollars at zero trees to zero at 180 trees, a dashed marginal revenue line falls from 90 dollars at zero to zero at 90 trees, and marginal cost is a flat line at 30 dollars. A dot marks where the marginal revenue line meets the marginal cost line, at 60 trees and 30 dollars. Straight above it, point E is on the demand line at 60 trees and 60 dollars, with dashed guides to both axes."}
+:::
+::::::
+
+## Surplus and Deadweight Loss
+
+::: plain
+When a tree is sold, both sides gain: the buyer gains $\text{WTP} - P$, and the seller gains $P - \text{MC}$.
+:::
+
+:::::: columns
+:::: {.column width="46%"}
+-   *Consumer surplus*: the buyers' gains, between demand and the price.
+-   *Producer surplus*: the seller's gains, between the price and MC.
+-   *Deadweight loss*: surplus lost on trees worth more than they cost but not sold.
+-   Calculate each with the area of a triangle or a rectangle.
+::::
+
+::: {.column width="54%"}
+![](img/lot-surplus.svg){fig-alt="The graph of Pine Hollow's choice with three shaded areas. The 60 dollar price is a solid black line out to 60 trees. The triangle between the demand line and the price line is shaded blue and labelled CS. The rectangle between 30 and 60 dollars, out to 60 trees, is shaded orange and labelled PS. The triangle between the demand line and the marginal cost line, from 60 to 120 trees, is shaded grey and labelled DWL."}
+:::
+::::::
+
+## Pareto Efficiency
+
+::: plain
+An outcome is *Pareto efficient* if nobody can be made better off without making someone else worse off.
+:::
+
+:::::: columns
+:::: {.column width="46%"}
+-   Is Pine Hollow's choice Pareto efficient?
+-   Think about the buyers who go without a tree. Could a trade make one of them and Pine Hollow both better off?
+::::
+
+::: {.column width="54%"}
+![](img/lot-surplus.svg){fig-alt="The graph of Pine Hollow's choice with three shaded areas. The 60 dollar price is a solid black line out to 60 trees. The triangle between the demand line and the price line is shaded blue and labelled CS. The rectangle between 30 and 60 dollars, out to 60 trees, is shaded orange and labelled PS. The triangle between the demand line and the marginal cost line, from 60 to 120 trees, is shaded grey and labelled DWL."}
+:::
+::::::
+
+## Price Discrimination
+
+::: plain
+*Price discrimination*: setting different prices for different buyers, based on their WTP.
+:::
+
+:::::: columns
+:::: {.column width="46%"}
+-   Pine Hollow does not sell to buyers 61 to 120, though they value a tree above its \$30 cost. Why not?
+-   How could price discrimination let it sell to them?
+-   Where do we see price discrimination around us?
+::::
+
+::: {.column width="54%"}
+![](img/lot-surplus.svg){fig-alt="The graph of Pine Hollow's choice with three shaded areas. The 60 dollar price is a solid black line out to 60 trees. The triangle between the demand line and the price line is shaded blue and labelled CS. The rectangle between 30 and 60 dollars, out to 60 trees, is shaded orange and labelled PS. The triangle between the demand line and the marginal cost line, from 60 to 120 trees, is shaded grey and labelled DWL."}
+:::
+::::::
+
+## Market Power, Elasticity, and the Markup
+
+::: plain
+A firm has *market power* if it can set its price above MC without losing all its buyers.
+:::
+
+::: tighteq
+-   The *price elasticity of demand* $\varepsilon$ is the percentage fall in the quantity demanded when the price rises by 1%. It is higher when buyers have close substitutes, and lower for a necessity.
+-   The *markup* is the margin as a share of the price. At the profit-maximizing price, the *markup rule* gives it as follows:
+    $$\text{Markup} = \frac{P - \text{MC}}{P} = \frac{1}{\varepsilon}.$$
+    -   So the more elastic the demand, the lower the markup.
+-   Pine Hollow charges \$60 for a tree that costs it \$30. If that is its profit-maximizing choice, what does it tell us about the elasticity of demand it faces?
+:::
+
+## Competitive Markets
+
+::: plain
+So far, one lot sold all the trees in town. Some markets are instead *competitive*: many buyers and many sellers of the same good, so each one is a *price-taker*.
+:::
+
+:::::: columns
+:::: {.column width="46%"}
+-   Now consider a town with many tree lots, each with its own costs.
+-   The market *supply curve* comes from the lots' MCs: at each price, lots offer every tree whose MC is at or below the price.
+-   Its height is the MC of that tree. What is the MC of the 80th tree?
+::::
+
+::: {.column width="54%"}
+![](img/trees.svg){fig-alt="A graph with trees a week from 0 to 180 on the horizontal axis and dollars a tree from 0 to 90 on the vertical axis, with gridlines every 20 trees and every 10 dollars. A straight demand line falls from 90 dollars at zero trees to zero at 180 trees. A straight supply line rises from 30 dollars at zero trees to 75 dollars at 180 trees."}
+:::
+::::::
+
+## Equilibrium
+
+::: plain
+The *equilibrium* is where demand meets supply. Above it there is *excess supply* and the price falls; below it, *excess demand* and the price rises.
+:::
+
+:::::: columns
+:::: {.column width="46%"}
+-   What are the equilibrium price and quantity? Compare them with Pine Hollow's choice.
+-   What happens if the price is \$70? If it is \$40?
+-   What are the consumer surplus, producer surplus, and deadweight loss? Is the equilibrium Pareto efficient?
+::::
+
+::: {.column width="54%"}
+![](img/trees.svg){fig-alt="The tree market: demand falls from 90 dollars at zero trees to zero at 180 trees, and supply rises from 30 dollars at zero trees to 75 dollars at 180 trees, with gridlines every 20 trees and every 10 dollars."}
+:::
+::::::
+
+## A Demand Shift
+
+::: plain
+A snowy December brings more families out to buy trees: at every price, buyers want 60 more trees.
+:::
+
+:::::: columns
+:::: {.column width="46%"}
+-   Which curve shifts, and which way?
+-   What happens at the old price of \$50?
+-   Where does the market end up, and how does it get there?
+::::
+
+::: {.column width="54%"}
+![](img/trees.svg){fig-alt="The tree market: demand falls from 90 dollars at zero trees to zero at 180 trees, and supply rises from 30 dollars at zero trees to 75 dollars at 180 trees, with gridlines every 20 trees and every 10 dollars."}
+:::
+::::::
+
+## Shifts in Demand and Supply
+
+::: plain
+A curve shifts when something other than the price changes what buyers want or what it costs sellers to supply. Fill in what happens in each case.
+:::
+
+::: {.fixedtable .wide .gridtable .fullsize}
+| Shift | For example | At the old price | Price | Quantity |
+|:--|:--|:--|:--|:--|
+| Demand shifts right | A snowy December | &nbsp; | &nbsp; | &nbsp; |
+| Demand shifts left | Artificial trees get cheaper | &nbsp; | &nbsp; | &nbsp; |
+| Supply shifts right | Cheaper trucking from farms | &nbsp; | &nbsp; | &nbsp; |
+| Supply shifts left | A pest destroys trees | &nbsp; | &nbsp; | &nbsp; |
+
+: {tbl-colwidths="[24,33,20,10,13]"}
+:::
+
+## A Tax on Trees
+
+::: plain
+Back to the original market. The town puts a \$30 tax on each tree, paid by the lots. A tax on sellers moves the supply curve up by the tax.
+:::
+
+:::::: columns
+:::: {.column width="46%"}
+-   How many trees are sold, what do buyers pay, and what do lots keep?
+-   Who bears more of the tax?
+-   What are the tax revenue and the deadweight loss?
+::::
+
+::: {.column width="54%"}
+![](img/trees.svg){fig-alt="The tree market: demand falls from 90 dollars at zero trees to zero at 180 trees, and supply rises from 30 dollars at zero trees to 75 dollars at 180 trees, with gridlines every 20 trees and every 10 dollars."}
+:::
+::::::
+
+## A Price Ceiling on Trees
+
+::: plain
+Instead of the tax, the town caps the price of a tree at \$40, a *price ceiling*.
+:::
+
+:::::: columns
+:::: {.column width="46%"}
+-   How many trees are sold, and is there excess demand?
+-   What is the deadweight loss?
+-   How does this compare with the tax?
+::::
+
+::: {.column width="54%"}
+![](img/trees.svg){fig-alt="The tree market: demand falls from 90 dollars at zero trees to zero at 180 trees, and supply rises from 30 dollars at zero trees to 75 dollars at 180 trees, with gridlines every 20 trees and every 10 dollars."}
+:::
+::::::

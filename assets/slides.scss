@@ -304,6 +304,8 @@ $presentation-font-size-root: 37px;
 // and 0.4em above every list item; both go here, so the first bullet sits as
 // far below the sentence as one bullet sits below another.
 .reveal .slide .plain + div.columns { align-items: flex-start; margin-block-start: 0; }
+// The same for columns under a lead sentence with its display equation (lecture 25).
+.reveal .slide .eqgroup + div.columns { align-items: flex-start; margin-block-start: 0; }
 .reveal .slide .plain + div.columns .column > ul > li:first-child,
 .reveal .slide .plain + div.columns .column > ol > li:first-child { margin-top: 0; }
 // A lone image in a column arrives wrapped in a paragraph with a top margin;

@@ -404,6 +404,8 @@ MATERIALS = {
          "practice": "practice/practice23.html"},
     24: {"slides": "slides/lecture24.html", "slides_pdf": "slides/lecture24.pdf",
          "practice": "practice/practice24.html"},
+    25: {"slides": "slides/lecture25.html", "slides_pdf": "slides/lecture25.pdf",
+         "worksheet": "worksheets/worksheet25.pdf"},
 }
 
 # Lecture 2's practice page bundles guided reading; from lecture 3 on the

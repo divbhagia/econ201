@@ -1,0 +1,159 @@
+% !TEX program = lualatex
+% ECON 201, Worksheet 25: Review I. A fill-in sheet for the review class
+% (Div, 2026-12-07): the deck's questions on the same example, with the setup
+% and blank graphs in front of the students and room to write, so the slides
+% need not carry the answers. Every number comes from
+% slides/figures/make_lecture25.py; the grids are drawn by
+% slides/figures/make_worksheet25.py. Printed front and back.
+% Compile with LuaLaTeX so the PDF is tagged. Build from the course root:
+%   latexmk -lualatex -cd worksheets/worksheet25.tex && latexmk -c -cd worksheets/worksheet25.tex
+\DocumentMetadata{
+  pdfstandard=UA-2,
+  pdfversion=2.0,
+  lang=en-US,
+  tagging=on
+}
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper, margin=0.75in, top=0.45in, bottom=0.4in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Fira Sans}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{needspace}
+\definecolor{accent}{HTML}{8F4100}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\usepackage{hyperref}
+\hypersetup{pdftitle={ECON 201 Worksheet: Review I}, pdfauthor={Div Bhagia}, hidelinks}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+% Ruled answer space: n lines. Plain TeX loop; pgffor's \foreach breaks the
+% enumerate counter when used inside an item.
+\newcount\answerlinecount
+\newcommand{\answerlines}[1]{%
+  \par\vspace{1pt}\answerlinecount=#1
+  \loop\ifnum\answerlinecount>0
+    \rule{\linewidth}{0.3pt}\par\vspace{9pt}%
+    \advance\answerlinecount by -1
+  \repeat
+  \vspace{-7pt}}
+% A short blank to write a number in.
+\newcommand{\blank}{\rule[-1pt]{0.7in}{0.3pt}}
+
+\begin{document}
+
+{\LARGE\bfseries\color{accent} Worksheet: Review I}\hfill{\large ECON 201}
+
+\section{Pine Hollow, the only tree lot in town}
+
+Pine Hollow is the only Christmas tree lot in town. Its demand curve is
+$Q = 180 - 2P$, or $P = 90 - Q/2$. Each tree costs it \$30. The graph shows
+its demand, marginal revenue (MR), and marginal cost (MC).
+
+\begin{center}
+\includegraphics[width=0.58\textwidth, alt={A plotting grid, dollars a tree
+on the vertical axis from 0 to 90 with gridlines every 10 dollars, and trees a
+week on the horizontal axis from 0 to 180 with gridlines every 20 trees. A
+straight demand line falls from 90 dollars at zero trees to zero at 180 trees.
+A dashed marginal revenue line falls from 90 dollars at zero to zero at 90
+trees. Marginal cost is a flat line at 30 dollars.}]{figures/lot-grid.pdf}
+\end{center}
+
+\vspace{-6pt}
+1. How many trees are sold at \$60? \blank\qquad What is the 40th buyer's WTP? \blank
+
+2. Profit is $R - C(Q)$, and $R = P \times Q$. What is the MR of the 21st tree? Why is MR below
+the price?
+\answerlines{2}
+
+3. Mark Pine Hollow's profit-maximizing choice, E, on the graph.\\
+Quantity \blank\quad Price \blank\quad Why does it stop there?
+\answerlines{1}
+
+4. Shade and label the consumer surplus, producer surplus, and deadweight loss. Calculate each, using the
+area of a triangle, $\tfrac{1}{2} \times \text{base} \times \text{height}$, or of a rectangle, $\text{base} \times \text{height}$.\\[2pt]
+CS \blank\qquad PS \blank\qquad DWL \blank
+
+5. Is Pine Hollow's choice Pareto efficient? Think about the buyers who go without a tree.
+\answerlines{1}
+
+6. Why does Pine Hollow not sell to buyers 61 to 120? How could price discrimination help?
+\answerlines{1}
+
+7. Pine Hollow's markup is $(P - \text{MC})/P = $ \blank. By the markup rule, what is the
+elasticity of demand it faces? What would a second lot next door do to its markup and price?
+\answerlines{2}
+
+\newpage
+
+\section{A town with many tree lots}
+
+Now consider a town with many tree lots, each a price-taker, with the same demand. Market supply,
+from the lots' marginal costs, is $Q = 4P - 120$, or $P = 30 + Q/4$.
+
+\begin{center}
+\begin{minipage}[t]{0.48\textwidth}\centering
+{\small\bfseries Graph A: equilibrium and a demand shift}\par\vspace{2pt}
+\includegraphics[width=\linewidth, alt={A plotting grid, dollars a tree on the
+vertical axis from 0 to 90 with gridlines every 10 dollars, and trees a week on
+the horizontal axis from 0 to 180 with gridlines every 20 trees. A straight
+demand line falls from 90 dollars at zero trees to zero at 180 trees. A
+straight supply line rises from 30 dollars at zero trees to 75 dollars at 180
+trees.}]{figures/trees-grid.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering
+{\small\bfseries Graph B: a tax and a price ceiling}\par\vspace{2pt}
+\includegraphics[width=\linewidth, alt={A second copy of the same grid, with
+the same demand and supply lines.}]{figures/trees-grid.pdf}
+\end{minipage}
+\end{center}
+
+8. MC of the 80th tree \blank\quad Equilibrium price \blank\quad quantity \blank\quad vs.\ Pine Hollow?
+\answerlines{1}
+
+9. What happens if the price is \$70? If it is \$40?
+\answerlines{2}
+
+10. CS \blank\qquad PS \blank\qquad DWL \blank\qquad Is the equilibrium Pareto efficient?
+\answerlines{1}
+
+11. A snowy December: buyers want 60 more trees at every price. Draw the new demand on Graph A.
+What happens at the old \$50? Where does the market end up, and how?
+\answerlines{2}
+
+12. Fill in each case.
+
+\begin{center}
+\tagpdfsetup{table/header-rows={1}}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{1.35in}|>{\raggedright\arraybackslash}p{2.1in}|>{\raggedright\arraybackslash}p{1.3in}|>{\centering\arraybackslash}p{0.55in}|>{\centering\arraybackslash}p{0.7in}|}
+\hline
+\textbf{Shift} & \textbf{For example} & \textbf{At the old price} & \textbf{Price} & \textbf{Quantity} \\
+\hline
+Demand shifts right & A snowy December & & & \\
+\hline
+Demand shifts left & Artificial trees get cheaper & & & \\
+\hline
+Supply shifts right & Cheaper trucking from farms & & & \\
+\hline
+Supply shifts left & A pest destroys trees & & & \\
+\hline
+\end{tabular}
+\end{center}
+
+13. The town puts a \$30 tax on each tree, paid by the lots. On Graph B, draw the supply curve with the tax.\\
+Trees sold \blank\quad Buyers pay \blank\quad Lots keep \blank\quad Tax revenue \blank\\
+DWL \blank\quad Who bears more of the tax, and why?
+\answerlines{1}
+
+14. Instead, the town caps the price at \$40. Trees sold? Excess demand? DWL? Compare with the tax.
+\answerlines{1}
+
+\end{document}
