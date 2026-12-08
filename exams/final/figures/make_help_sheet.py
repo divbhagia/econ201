@@ -120,7 +120,7 @@ def market():
     label(ax, 6, 70, "CS", DEMAND, ha="center", va="center")
     label(ax, 6, 50, "PS", COST, ha="center", va="center")
     label(ax, 36, 30, "Demand", DEMAND, ha="left", va="bottom")
-    label(ax, 37, 100, "Supply", COST, ha="left", va="center")
+    label(ax, 38, 84, "Supply", COST, ha="left", va="center")   # below the line, clear of it (Div, 12/8)
     save(fig, "help-market.pdf")
 
 
