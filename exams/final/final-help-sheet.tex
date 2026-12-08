@@ -4,7 +4,8 @@
 % (../midterm1/midterm1-help-sheet.tex) and is kept in step with the final study
 % guide (final-study-guide.tex): every formula here is one the guide uses,
 % the surplus formulas cover both a price-setting firm and a competitive market
-% (graphs of both on the back, from figures/make_help_sheet.py),
+% and sit under each market's graph (figures/make_help_sheet.py). One page
+% (Div, 12/8), with a key of only the symbols no row defines,
 % and nothing the guide skips (average cost, the slope form of elasticity) is
 % here. Taxes and External Effects were added for the final; an
 % average-value row for lemons did not fit on the page. Layout, macros, and
@@ -22,12 +23,12 @@
 % One accent throughout (Div, 2026-12-04): the rust, #8F4100, in place of the bright orange.
 \colorlet{accent}{accentdark}
 \hypersetup{pdftitle={ECON 201 Final Exam Help Sheet}, pdfauthor={Div Bhagia}}
-\geometry{margin=0.6in, top=0.55in, bottom=0.45in}
+\geometry{margin=0.6in, top=0.5in, bottom=0.4in}
 \pagestyle{empty}
 \usepackage{colortbl}
 
 % Section heading: accent title over a thin accent rule, as in the study guide.
-\newcommand{\hs}[1]{\par\vspace{14pt}\noindent{\large\bfseries\color{accent}#1}\par\vspace{-1pt}\noindent{\color{accent}\rule{\linewidth}{0.6pt}}\par\vspace{-1pt}}
+\newcommand{\hs}[1]{\par\vspace{7pt}\noindent{\large\bfseries\color{accent}#1}\par\vspace{-1pt}\noindent{\color{accent}\rule{\linewidth}{0.6pt}}\par\vspace{-1pt}}
 % One table shape for every section: name, formula. Every row is built by
 % \R (one line) or \F (a stacked fraction), which put the same strut in both
 % cells, so the name sits on the formula's baseline, level with a fraction
@@ -36,34 +37,44 @@
 \newlength{\namecol}\setlength{\namecol}{3.5cm}
 \newenvironment{sheettable}
   {\par\noindent\arrayrulecolor{rule}%
-   \begin{tabular}{@{}>{\raggedright\arraybackslash}p{\namecol}@{\hspace{8pt}}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-\namecol-8pt\relax}@{}}}
+   \begin{tabular}[t]{@{}>{\raggedright\arraybackslash}p{\namecol}@{\hspace{8pt}}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-\namecol-8pt\relax}@{}}}
   {\end{tabular}\arrayrulecolor{black}\par}
 % The height strut opens a cell and the depth strut closes it, so a cell
 % that wraps keeps its normal line spacing.
 \newcommand{\up}[1]{\rule{0pt}{#1}}
 \newcommand{\dn}[1]{\rule[-#1]{0pt}{#1}}
-\newcommand{\R}[2]{\up{15pt}#1\dn{8pt} & \up{15pt}#2\dn{8pt}}
-\newcommand{\F}[2]{\up{22pt}#1\dn{14pt} & \up{22pt}#2\dn{14pt}}
+\newcommand{\R}[2]{\up{13pt}#1\dn{6pt} & \up{13pt}#2\dn{6pt}}
+\newcommand{\F}[2]{\up{20pt}#1\dn{12pt} & \up{20pt}#2\dn{12pt}}
 % A fraction row whose name takes two lines: the two lines straddle the bar.
 \newcommand{\W}[2]{\up{16pt}#1 & \up{22pt}#2\dn{14pt}}
 \newcommand{\rs}{\\\hline}
+% One column of formulas under a graph, ruled like the tables above.
+\newenvironment{formtable}
+  {\par\noindent\arrayrulecolor{rule}%
+   \begin{tabular}{@{}>{\raggedright\arraybackslash}p{\linewidth}@{}}}
+  {\end{tabular}\arrayrulecolor{black}\par}
+\newcommand{\Fm}[1]{\up{13pt}#1\dn{6pt}}
 % A label grouping the rows below it, spanning both cells.
 \newcommand{\grp}[1]{\multicolumn{2}{@{}l@{}}{\rule{0pt}{16pt}\small\bfseries\color{muted}#1}\\}
 
 \begin{document}
 \docheader{Final Exam Help Sheet}{ECON 201}
 
-% Symbol key in three columns.
+% Symbol key, read down the columns (Div, 12/8): price, quantity, and WTP;
+% the cost symbols; the surplus areas; the external-effect costs. R, C(Q), and
+% MC have their own rows, and the graphs label their own points.
 {\small
-\renewcommand{\arraystretch}{1.3}
-\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{2.1cm}@{\hspace{14pt}}>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{3.9cm}@{\hspace{14pt}}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
-$P$ & price & $C(Q)$ & total cost & $Q^*$, $P^*$ & quantity and price sold (profit-maximizing, or at equilibrium) \\
-$Q$ & quantity & $F$ & fixed cost & $P_0$ & price at which nobody buys \\
-$R$ & revenue & $c$ & cost of one more unit & $Q_F$ & quantity where demand meets MC \\
-$\Delta$ & change in & WTP & willingness to pay & $P_S$ & price at which sellers start to sell \\
+\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabular}{@{}*{3}{>{\raggedright\arraybackslash}p{0.9cm}@{\hspace{4pt}}>{\raggedright\arraybackslash}p{3.2cm}@{\hspace{10pt}}}>{\raggedright\arraybackslash}p{0.9cm}@{\hspace{4pt}}>{\raggedright\arraybackslash}p{3.2cm}@{}}
+$P$ & price & $F$ & fixed cost & CS & consumer surplus & MPC & marginal private cost \\
+$Q$ & quantity & $c$ & cost of one more unit & PS & producer surplus & MEC & marginal external cost \\
+WTP & willingness to pay & $\Delta$ & change in & DWL & deadweight loss & MSC & marginal social cost \\
 \end{tabular}\par}
 \vspace{2pt}{\color{rule}\rule{\linewidth}{0.5pt}}\par
 
+% One page (Div, 12/8). Left: the firm's formulas, taxes, and the areas.
+% Right: surplus on one sale, then each market's graph with its areas shaded
+% (no formulas under them: the areas give them), then external effects.
 \noindent
 \begin{minipage}[t]{0.475\linewidth}
 \hs{Costs}
@@ -95,52 +106,38 @@ $\Delta$ & change in & WTP & willingness to pay & $P_S$ & price at which sellers
 \hs{Taxes}
 \begin{sheettable}
 \R{Tax revenue}{$\text{tax} \times \text{quantity}$} \rs
-\R{Buyers' share}{$\Delta$ price buyers pay $\div$ tax} \rs
-\R{Sellers' share}{$\Delta$ price sellers keep $\div$ tax} \\
+\F{Buyers' share}{$\dfrac{\text{rise in the price buyers pay}}{\text{tax}}$} \rs
+\F{Sellers' share}{$\dfrac{\text{fall in the price sellers keep}}{\text{tax}}$} \\
 \end{sheettable}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.475\linewidth}
-\hs{Surplus}
+
+\hs{Areas}
 \begin{sheettable}
-\grp{On one sale}
-\R{Buyer's gain}{$\text{WTP} - P$} \rs
-\R{Firm's gain}{$P - \text{MC}$} \rs
-\R{Joint surplus}{$\text{WTP} - \text{MC}$} \\
-\grp{For a firm that sets its price}
-\R{Consumer surplus}{$\text{CS} = \tfrac{1}{2} \times Q^* \times (P_0 - P^*)$} \rs
-\R{Producer surplus}{$\text{PS} = (P^* - \text{MC}) \times Q^*$} \rs
-\R{Deadweight loss}{$\text{DWL} = \tfrac{1}{2} \times (Q_F - Q^*) \times (P^* - \text{MC})$} \\
-\grp{In a competitive market}
-\R{Consumer surplus}{$\text{CS} = \tfrac{1}{2} \times Q^* \times (P_0 - P^*)$} \rs
-\R{Producer surplus}{$\text{PS} = \tfrac{1}{2} \times Q^* \times (P^* - P_S)$} \rs
-\R{Total surplus}{$\text{CS} + \text{PS}$} \\
-\grp{Areas}
 \R{Triangle}{$\tfrac{1}{2} \times \text{base} \times \text{height}$} \rs
 \R{Rectangle}{$\text{base} \times \text{height}$} \\
 \end{sheettable}
-\par\vspace{3pt}{\small\color{muted}Both kinds of market are drawn on the back.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.475\linewidth}
+\hs{Surplus on One Sale}
+\begin{sheettable}
+\R{Buyer's gain}{$\text{WTP} - P$} \rs
+\R{Firm's gain}{$P - \text{MC}$} \rs
+\R{Joint surplus}{$\text{WTP} - \text{MC}$} \\
+\end{sheettable}
+
+\hs{Surplus for a Firm That Sets Its Price}
+\vspace{1pt}
+{\centering\includegraphics[width=0.92\linewidth, alt={A graph of price P against quantity Q for a firm that sets its price. Price is marked, from bottom to top, MC, P star, and P zero; quantity is marked Q star and Q F. A straight demand curve falls from P zero. A dashed marginal revenue line falls twice as steeply from the same point, and marginal cost is a flat line. Marginal revenue meets marginal cost at Q star, where the demand curve is at P star. Consumer surplus is the shaded triangle between P star and the demand curve, out to Q star. Producer surplus is the shaded rectangle between MC and P star, out to Q star. Deadweight loss is the shaded triangle between the demand curve and MC, from Q star to Q F, where demand meets MC.}]{figures/help-setter.pdf}\par}
+
+\hs{Surplus in a Competitive Market}
+\vspace{1pt}
+{\centering\includegraphics[width=0.92\linewidth, alt={A graph of price P against quantity Q for a competitive market. Price is marked, from bottom to top, P S, P star, and P zero; quantity is marked Q star. A straight demand curve falls from P zero, and a straight supply curve rises from P S. They cross at the equilibrium, Q star and P star. Consumer surplus is the shaded triangle between P star and the demand curve, out to Q star. Producer surplus is the shaded triangle between the supply curve and P star, out to Q star.}]{figures/help-market.pdf}\par}
 
 \hs{External Effects}
 \begin{sheettable}
 \R{Marginal social cost}{$\text{MSC} = \text{MPC} + \text{MEC}$} \rs
-\R{Social benefit}{$\text{MSB} = P$, what buyers pay for one more unit} \rs
 \R{Private choice}{$P = \text{MPC}$} \rs
-\R{Efficient output}{$\text{MSB} = \text{MSC}$, so $P = \text{MSC}$} \rs
-\R{Pigouvian tax}{MEC at the efficient output} \\
+\R{Efficient output}{$P = \text{MSC}$} \\
 \end{sheettable}
-\par\vspace{3pt}{\small\color{muted}MPC is the marginal private cost, MEC the marginal external cost, and MSB the marginal social benefit, which here is the price.\par}
 \end{minipage}
 
-\newpage
-\hs{Surplus on a Graph}
-\vspace{6pt}
-\noindent
-\begin{minipage}[t]{0.48\linewidth}
-{\centering\textbf{A firm that sets its price}\par\vspace{4pt}
-\includegraphics[width=\linewidth, alt={A graph of price P against quantity Q for a firm that sets its price. Price is marked, from bottom to top, MC, P star, and P zero; quantity is marked Q star and Q F. A straight demand curve falls from P zero. A dashed marginal revenue line falls twice as steeply from the same point, and marginal cost is a flat line. Marginal revenue meets marginal cost at Q star, where the demand curve is at P star. Consumer surplus is the shaded triangle between P star and the demand curve, out to Q star. Producer surplus is the shaded rectangle between MC and P star, out to Q star. Deadweight loss is the shaded triangle between the demand curve and MC, from Q star to Q F, where demand meets MC.}]{figures/help-setter.pdf}\par}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\linewidth}
-{\centering\textbf{A competitive market}\par\vspace{4pt}
-\includegraphics[width=\linewidth, alt={A graph of price P against quantity Q for a competitive market. Price is marked, from bottom to top, P S, P star, and P zero; quantity is marked Q star. A straight demand curve falls from P zero, and a straight supply curve rises from P S. They cross at the equilibrium, Q star and P star. Consumer surplus is the shaded triangle between P star and the demand curve, out to Q star. Producer surplus is the shaded triangle between the supply curve and P star, out to Q star.}]{figures/help-market.pdf}\par}
-\end{minipage}
 \end{document}
