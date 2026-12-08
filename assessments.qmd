@@ -25,7 +25,8 @@ The exam has three parts worth 10 points each: ten multiple-choice questions and
 -   [Study guide (PDF)](exams/final/final-study-guide.pdf): what the exam covers, with a shorter review of the first two parts of the course.
 -   [Module V notes (PDF)](notes/module5/notes-module5.pdf): your review for Lectures 21 to 24. Everything in them is on the exam.
 -   [Practice exam (PDF)](exams/final/final-practice.pdf), with [solutions (PDF)](exams/final/final-practice-solutions.pdf): the same format as the real exam. Take it timed, with only the help sheet, then check your answers.
--   [Help sheet (PDF)](exams/final/final-help-sheet.pdf): the sheet you will be given with the exam, printed front and back. You do not need to print it.
+-   [Review slides](content/review.html): Lectures 25 and 26, Review and Synthesis I and II, questions on each part of the course.
+-   [Help sheet (PDF)](exams/final/final-help-sheet.pdf): the sheet you will be given with the exam, printed on the back of Part 3. You do not need to print it.
 
 ## Midterm 2
 
