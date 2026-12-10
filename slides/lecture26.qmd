@@ -1,0 +1,215 @@
+---
+title: "Review and Synthesis II"
+subtitle: "ECON 201: Principles of Microeconomics<br>Lecture 26"
+author: "Div Bhagia"
+format:
+  revealjs:
+    theme: [default, ../assets/slides.scss]
+    slide-number: true
+    footer: "ECON 201 · Lecture 26"
+    filters:
+      - ../assets/strip-notes.lua
+# The second review class, on part 3 of the final (market successes and
+# failures). Drafted as questions in the format of Lecture 25, then set in
+# lecture format with the answers on the slides (Div, 2026-12-09). A realistic
+# example for each topic, with a holiday theme where it fits, not one town
+# throughout (Div). External effects: a strawberry farm whose pesticide drifts
+# onto the organic farm next door (Div, 2026-12-09, in place of a Christmas tree
+# farm). Public goods: the holiday lights in the town square. Asymmetric
+# information: one slide each for moral hazard (three examples) and adverse
+# selection (used phones worked out), each with the solution and why it is a
+# market failure (Div, 2026-12-09). No exam logistics slide (Div). Numbers are
+# ours, checked in slides/figures/make_lecture26.py, and differ from the
+# notes, the practice exam, and the decks. Private bargaining stays on the
+# farm example (Div).
+---
+
+## Market Failure
+
+::: plain
+A competitive market at its equilibrium is *Pareto efficient*. When a market's outcome is not Pareto efficient, we call it a *market failure*.
+:::
+
+-   *External effects*: a decision affects other people, and the one deciding does not take that into account.
+-   *Public goods*: one more person can use the good at no extra cost, and often nobody can be kept from using it.
+-   *Asymmetric information*: one side of a trade knows more than the other.
+
+::: plain
+In each case, what goes wrong, and what can be done about it?
+:::
+
+## External Costs
+
+::: plain
+A strawberry farm sells at the market price, \$30 a box. Its pesticide drifts onto the organic farm next door, which then cannot sell those crops as organic.
+:::
+
+:::::: columns
+:::: {.column width="46%"}
+-   *Marginal private cost* (MPC): the strawberry farm's cost of one more box.
+-   *Marginal external cost* (MEC): what that box costs the organic farm.
+-   *Marginal social cost* (MSC): $\text{MPC} + \text{MEC}$.
+::::
+
+::: {.column width="54%"}
+![](img/farm-mec.svg){fig-alt="A graph with boxes a day from 0 to 180 on the horizontal axis and dollars a box from 0 to 60 on the vertical axis, with gridlines every 20 boxes and every 10 dollars. A horizontal line at 30 dollars is labelled Price. The MPC line rises from 10 dollars at zero boxes to 20 dollars at 80 boxes and 30 dollars at 160 boxes. The MSC line rises from 10 dollars at zero boxes to 30 dollars at 80 boxes and 50 dollars at 160 boxes. At 80 boxes, a vertical double-headed arrow runs from the MPC line at 20 dollars up to the MSC line at 30 dollars, labelled MEC of the 80th box equals 10 dollars."}
+:::
+::::::
+
+## Private Choice and Pareto-Efficient Output
+
+:::::: columns
+:::: {.column width="46%"}
+-   A firm that thinks only about its own profit produces up to where $P = \text{MPC}$, point A.
+-   The *Pareto-efficient output* is where $P = \text{MSC}$, point B.
+-   Past B, each box costs the organic farm its MEC, more than it adds to the farm's profit, $P - \text{MPC}$. So paying the farm to cut back to B helps both, which is why A is not Pareto efficient.
+::::
+
+::: {.column width="54%"}
+![](img/farm-ab.svg){fig-alt="The strawberry farm: a horizontal price line at 30 dollars, the MPC line rising from 10 dollars at zero boxes to 30 dollars at 160 boxes, and the MSC line rising from 10 dollars at zero boxes to 30 dollars at 80 boxes and 50 dollars at 160 boxes, with gridlines every 20 boxes and every 10 dollars. Point B, where the price line meets MSC at 80 boxes, and point A, where it meets MPC at 160 boxes, each have a dashed guide down to the horizontal axis."}
+:::
+::::::
+
+## Private Bargaining
+
+::: plain
+*Coasean bargaining*, after Ronald Coase, with clear property rights:
+:::
+
+1.  *Strawberry farm has the right to spray*: from default A (160) to B (80):
+    -   *Strawberry farm* loses its profit on boxes 81 to 160.
+    -   *Organic farm* gains: no external cost on boxes 81 to 160.
+    -   The gain is bigger: past B, each box's harm exceeds its profit.
+2.  *Organic farm has the right to clean crops*: from default 0 to B (80):
+    -   *Strawberry farm* gains its profit on boxes 1 to 80.
+    -   *Organic farm* loses: the external cost of boxes 1 to 80.
+    -   The gain is bigger: up to B, each box's profit exceeds its harm.
+
+::: plain
+So in both cases, the gainer can pay the loser, and they trade to B.
+:::
+
+## Government Solutions
+
+::: plain
+Each of these moves the strawberry farm from A to B. They differ in who bears the cost of getting there.
+:::
+
+:::::: columns
+:::: {.column width="46%"}
+-   *Regulation*: a cap of 80 boxes. The farm loses its profit on boxes 81 to 160, \$400.
+-   *A Pigouvian tax* of \$10 a box, the MEC at B. The farm keeps \$20 a box, so it stops at 80, and pays \$800 in tax.
+-   *Compensation*: paying the organic farm the MEC of each box makes the farm's cost the MSC, so it stops at B.
+::::
+
+::: {.column width="54%"}
+![](img/farm-ab.svg){fig-alt="The strawberry farm: a horizontal price line at 30 dollars, the MPC line rising from 10 dollars at zero boxes to 30 dollars at 160 boxes, and the MSC line rising from 10 dollars at zero boxes to 30 dollars at 80 boxes and 50 dollars at 160 boxes, with gridlines every 20 boxes and every 10 dollars. Point B, where the price line meets MSC at 80 boxes, and point A, where it meets MPC at 160 boxes, each have a dashed guide down to the horizontal axis."}
+:::
+::::::
+
+## External Benefits
+
+::: plain
+A decision can also help others. With an *external benefit*, the one deciding bears the whole cost but gets only part of the benefit.
+:::
+
+-   A flu shot also protects the people around you. The person getting it does not count that benefit, so people get too few.
+-   The remedies mirror those for an external cost: a requirement in place of a cap, like the vaccines required for school, and a *subsidy* in place of a tax.
+-   Patents and copyrights let inventors and authors earn from their work, so more of the benefit comes back to them, and they do more of it. The drawback is that they limit competition.
+
+## Classifying Goods
+
+::: plain
+A good is *rival* if one person's use leaves less for everyone else, and *excludable* if people who do not pay can be kept from using it.
+:::
+
+::: {.fixedtable .wide .gridtable .fullsize}
+| Good | Rival? | Excludable? | Kind of good |
+|:--|:--|:--|:--|
+| A cup of hot cocoa at the holiday market | Yes | Yes | Private good |
+| The holiday lights in the town square | No | No | Pure public good |
+| The same lights in a fenced square, with tickets | No | Yes | Excludable public good (club good) |
+
+: {tbl-colwidths="[40,14,18,28]"}
+:::
+
+::: plain
+Nobody can be kept from a *pure public good*, so people free-ride. Even if they can be, a price keeps out people who cost nothing to serve.
+:::
+
+## The Free-Rider Problem
+
+::: plain
+Every December the town strings lights around its square. They cost \$2,700 for the season, however many families come to see them.
+:::
+
+:::::: columns
+:::: {.column width="46%"}
+-   One more family costs nothing, so all 1,200 families who value the lights should see them.
+-   The total benefit is the area under demand: $\tfrac{1}{2} \times 1{,}200 \times 12 = \$7{,}200$.
+-   Nobody can be kept from looking, so families free-ride and no firm puts up the lights. The town pays with taxes.
+::::
+
+::: {.column width="54%"}
+![](img/lights-benefit.svg){fig-alt="A graph with families from 0 to 1,200 on the horizontal axis and dollars a family from 0 to 12 on the vertical axis, with gridlines every 300 families and every 3 dollars. A straight demand line, the families' willingness to pay to see the lights, falls from 12 dollars at zero families to zero at 1,200 families, where a point is marked. A thick line along the horizontal axis is labelled MC equals 0. The whole triangle under the demand line is shaded blue and labelled Benefit to families, 7,200 dollars."}
+:::
+::::::
+
+## What If People Can Be Kept Out?
+
+::: plain
+Suppose the square is fenced off, and a firm puts up the lights and sells tickets at \$3 a family.
+:::
+
+:::::: columns
+:::: {.column width="46%"}
+-   900 families buy a ticket: those willing to pay at least \$3.
+-   The other 300 stay out, though they cost nothing. Their lost benefit is the *deadweight loss*: $\tfrac{1}{2} \times 300 \times 3 = \$450$.
+-   The Pareto-efficient price is the MC, zero, but a firm would then earn nothing.
+::::
+
+::: {.column width="54%"}
+![](img/lights-ticket.svg){fig-alt="The holiday lights: the demand line falls from 12 dollars at zero families to zero at 1,200 families, and a thick line along the horizontal axis is labelled MC equals 0, with gridlines every 300 families and every 3 dollars. A horizontal line at 3 dollars, labelled Ticket price, meets the demand line at 900 families, marked with a point and a dashed guide down to the axis. The triangle under the demand line from 900 to 1,200 families is shaded grey and labelled Deadweight loss, 450 dollars."}
+:::
+::::::
+
+## Asymmetric Information: Hidden Actions
+
+::: plain
+*Asymmetric information* causes two types of problems:
+:::
+
+-   A *hidden action* leads to *moral hazard*.
+-   A *hidden attribute* leads to *adverse selection*.
+
+::: plain
+*Moral hazard*: after the deal, the *principal* cannot see what the *agent* does.
+:::
+
+-   *Examples*: an insured phone owner takes less care, a borrower takes more risks, and a worker on a fixed wage slacks off.
+-   *Partial solution*: give the agent something to lose, like a deductible, collateral, or a bonus.
+-   *Market failure*: expecting less care, insurers and lenders charge more or offer less, so deals that would benefit both sides never happen.
+
+## Hidden Attributes and Adverse Selection
+
+::: plain
+A *hidden attribute* leads to *adverse selection*: buyers pay only for average quality, so the best goods leave the market.
+:::
+
+::: plain
+*Example*: half the used phones are worn out, and buyers cannot tell which.
+:::
+
+::: {.fixedtable .wide .gridtable .fullsize}
+| &nbsp; | Seller accepts at least | Buyer pays up to |
+|:--|:-:|:-:|
+| Good phone | \$320 | \$400 |
+| Worn-out phone | \$100 | \$160 |
+
+: {tbl-colwidths="[28,36,36]"}
+:::
+
+-   Buyers pay up to the average, $\tfrac{1}{2} \times 400 + \tfrac{1}{2} \times 160 = \$280$.
+    -   Good phones exit, leaving only worn-out ones: the market *unravels*.
+-   *Market failure*: trades that would benefit both sides do not happen.
+-   *Other examples*: used cars, health insurance, and car insurance.
